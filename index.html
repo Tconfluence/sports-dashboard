@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>赛事中枢 · 足球 / 乒乓球 / NBA 实时看板</title>
+  <style>
+    :root {
+      --bg: #f3f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fa;
+      --ink: #17231f;
+      --muted: #68756f;
+      --line: #e3e8e5;
+      --green: #087b55;
+      --green-soft: #e9f6f0;
+      --lime: #c9f269;
+      --navy: #142a25;
+      --red: #b94545;
+      --amber: #9a6814;
+      --blue: #346aa5;
+      --shadow: 0 12px 35px rgba(23, 35, 31, 0.055);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    .shell { width: min(1480px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--navy); position: relative; }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; background: var(--lime); border-radius: 2px; }
+    .brand-mark::before { width: 14px; height: 4px; left: 8px; top: 8px; box-shadow: 0 7px 0 var(--lime); }
+    .brand-mark::after { width: 4px; height: 17px; left: 8px; top: 8px; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .18em; font-weight: 650; margin-top: 2px; }
+    .nav { display: flex; gap: 6px; }
+    .nav a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 650; padding: 9px 13px; border-radius: 9px; }
+    .nav a:hover { color: var(--ink); background: #e9eeeb; }
+    .hero {
+      background: var(--navy);
+      color: white;
+      border-radius: 26px;
+      padding: 42px 44px 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .hero::after { content: ""; position: absolute; width: 380px; height: 380px; border: 1px solid rgba(201,242,105,.16); border-radius: 50%; right: -90px; top: -190px; box-shadow: 0 0 0 65px rgba(201,242,105,.035), 0 0 0 130px rgba(201,242,105,.025); pointer-events: none; }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .hero .eyebrow { color: var(--lime); }
+    .hero-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; position: relative; z-index: 1; }
+    h1 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.12; margin: 13px 0 14px; letter-spacing: -.045em; font-weight: 780; }
+    .hero p { margin: 0; color: #b9c8c2; font-size: 14px; line-height: 1.8; }
+    .refresh-btn { border: 0; border-radius: 12px; background: var(--lime); color: #183027; font-weight: 800; padding: 13px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; transition: transform .18s, opacity .18s; }
+    .refresh-btn:hover { transform: translateY(-2px); }
+    .refresh-btn:disabled { opacity: .65; cursor: wait; transform: none; }
+    .refresh-btn svg { width: 17px; height: 17px; }
+    .refresh-btn.loading svg { animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); color: #b9c8c2; font-size: 12px; position: relative; z-index: 1; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(201,242,105,.12); }
+    .dashboard { display: grid; gap: 24px; padding: 28px 0 20px; }
+    .section { background: var(--surface); border: 1px solid rgba(227,232,229,.9); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 18px; }
+    .section-head { padding: 25px 28px 21px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+    .section-title { display: flex; align-items: center; gap: 14px; }
+    .league-badge { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 850; letter-spacing: -.02em; }
+    .league-badge.purple { background: #f0ebf8; color: #68428a; }
+    .league-badge.red { background: #fbedec; color: #a64444; }
+    .league-badge.blue { background: #eaf0f8; color: #356aa3; }
+    .league-badge.gold { background: #fbf1dc; color: #9a7118; }
+    .league-badge.tt { background: #eaeef5; color: #37548c; }
+    h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .section-sub { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .source-status { color: var(--muted); font-size: 11px; text-align: right; line-height: 1.6; }
+    .source-status.ok { color: var(--green); }
+    .source-status.error { color: var(--red); }
+    .section-body { padding: 24px 28px 28px; }
+    .split { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(360px, .88fr); gap: 28px; }
+    .split.serie { grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr); }
+    .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+    .panel-title h3 { margin: 0; font-size: 14px; }
+    .panel-title span { color: var(--muted); font-size: 11px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
+    th { background: var(--surface-soft); color: var(--muted); font-size: 10px; letter-spacing: .04em; font-weight: 700; text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--line); }
+    td { padding: 10px; border-bottom: 1px solid #edf0ee; text-align: right; }
+    tr:last-child td { border-bottom: 0; }
+    th:first-child, td:first-child { text-align: center; width: 38px; }
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
+    tbody tr:hover { background: #fafcfb; }
+    .rank { color: var(--muted); font-weight: 700; position: relative; }
+    .rank::before { content: ""; display: inline-block; width: 3px; height: 14px; margin-right: 7px; vertical-align: -2px; border-radius: 2px; background: transparent; }
+    .rank.ucl::before { background: #4d7fc0; }
+    .rank.euro::before { background: #d39532; }
+    .rank.drop::before { background: #cf6767; }
+    .team-cell { display: flex; align-items: center; gap: 9px; font-weight: 650; min-width: 140px; }
+    .team-cell img { width: 22px; height: 22px; object-fit: contain; flex: 0 0 auto; }
+    .points { font-weight: 850; color: var(--ink); }
+    .milan-row { background: #fff8f7; }
+    /* 欧战 36 队全量榜：三档分区着色（1–8 直接晋级 / 9–24 附加赛 / 25–36 淘汰） */
+    .zone-direct { background: #eaf2fb; }
+    .zone-playoff { background: #fdf5e4; }
+    .zone-out { background: #fdf0ef; }
+    tr.milan-row { background: #fff8f7; }
+    .como-row { background: #f0f7ff; }
+    tr.como-row { background: #f0f7ff; }
+    /* 降级区：积分榜下方倒数三名 */
+    .relegation-block { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+    .rel-title { color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
+    .rel-title span { color: var(--muted); font-weight: 600; font-size: 10px; letter-spacing: 0; margin-left: auto; }
+    .rel-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; align-items: center; gap: 9px; background: #fdf0ef; border-radius: 9px; padding: 7px 10px; margin-bottom: 6px; font-size: 12px; }
+    .rel-row:last-child { margin-bottom: 0; }
+    .rel-row .team-cell { min-width: 0; font-weight: 650; }
+    .rel-row .team-cell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rel-gp { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .rel-pts { font-weight: 800; color: #b04a44; white-space: nowrap; }
+    .rel-row.milan-row { background: #fff8f7; outline: 1.5px solid #ecc8c8; }
+    .rel-row.como-row { background: #f0f7ff; outline: 1.5px solid #bcd4ee; }
+    .europe-table td { padding: 6px 10px; }
+    .europe-table .team-cell { min-width: 150px; }
+    .europe-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .lg { font-size: 10px; font-weight: 750; border-radius: 7px; padding: 4px 10px; }
+    .lg-direct { background: #eaf2fb; color: #3a67a8; }
+    .lg-playoff { background: #fdf5e4; color: #a5761f; }
+    .lg-out { background: #fdf0ef; color: #b04a44; }
+    .club-block { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
+    .rm-round { color: var(--muted); font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .china-row { background: #f0f8f3; }
+    /* 前六球队本轮 / 下一轮对阵：与左侧积分榜同款圆角框 + 相近行高，视觉对齐 */
+    .round-groups { display: grid; gap: 14px; align-content: start; }
+    .round-group { border: 1px solid var(--line); border-radius: 13px; background: var(--surface); padding: 3px 14px; }
+    .round-head { display: flex; align-items: center; gap: 8px; padding: 11px 0 9px; border-bottom: 1px solid var(--line); }
+    .round-head b { font-size: 13px; white-space: nowrap; }
+    .round-tag { color: var(--green); background: var(--green-soft); font-size: 10px; font-weight: 750; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+    .round-head .round-range { color: var(--muted); font-size: 10px; margin-left: auto; white-space: nowrap; }
+    .round-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, auto) minmax(0, 1fr); align-items: center; gap: 9px; padding: 9px 0; border-bottom: 1px dashed #e1e8e4; }
+    .round-match:last-child { border-bottom: 0; }
+    .rm-team { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 12px; font-weight: 650; }
+    .rm-team img { width: 20px; height: 20px; object-fit: contain; flex: 0 0 auto; }
+    .rm-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rm-home { justify-content: flex-end; text-align: right; }
+    .rm-mid { text-align: center; color: var(--muted); font-size: 10px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+    .rm-score { display: block; font-size: 14px; font-weight: 850; color: var(--ink); letter-spacing: .03em; }
+    .rm-score.vs { font-size: 12px; font-weight: 750; color: var(--muted); letter-spacing: .12em; }
+    .featured-match { border-radius: 16px; background: var(--navy); color: white; padding: 24px; position: relative; overflow: hidden; }
+    .featured-match::after { content: "MIL"; position: absolute; right: -7px; bottom: -26px; font-size: 100px; font-weight: 900; color: rgba(255,255,255,.035); letter-spacing: -.08em; }
+    .featured-label { color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+    .featured-teams { display: grid; grid-template-columns: 1fr 45px 1fr; align-items: center; gap: 8px; margin: 25px 0 22px; position: relative; z-index: 1; }
+    .featured-team { text-align: center; font-size: 13px; font-weight: 750; }
+    .featured-team img { display: block; width: 52px; height: 52px; object-fit: contain; margin: 0 auto 10px; }
+    .versus { color: #91a69d; text-align: center; font-size: 11px; font-weight: 800; }
+    .featured-time { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: -.02em; position: relative; z-index: 1; }
+    .featured-venue { text-align: center; color: #aebfb8; font-size: 11px; margin-top: 8px; position: relative; z-index: 1; }
+    .next-list { margin-top: 13px; display: grid; gap: 8px; }
+    .next-row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding: 10px 2px; font-size: 12px; }
+    .next-row:last-child { border-bottom: 0; }
+    .next-row span:last-child { color: var(--muted); white-space: nowrap; }
+    .u17-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; }
+    .group-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .group-tab { width: 31px; height: 29px; padding: 0; border: 1px solid var(--line); background: white; color: var(--muted); border-radius: 8px; font-size: 11px; font-weight: 750; cursor: pointer; }
+    .group-tab:hover { border-color: #9eb5a9; }
+    .group-tab.active { background: var(--navy); border-color: var(--navy); color: white; }
+    .flag { width: 23px; height: 16px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    .china-next { border: 1px solid var(--line); border-radius: 15px; padding: 22px; background: var(--surface-soft); }
+    .china-next h3 { margin: 7px 0 20px; font-size: 18px; }
+    .next-info { display: grid; gap: 0; }
+    .next-info-row { padding: 13px 0; border-top: 1px solid var(--line); }
+    .next-info-row label { display: block; color: var(--muted); font-size: 10px; margin-bottom: 6px; }
+    .next-info-row strong { font-size: 14px; }
+    .blank-value { color: #9aa69f; font-weight: 500; }
+    .auto-note { color: var(--muted); font-size: 11px; line-height: 1.7; margin: 16px 0 0; }
+    .text-btn { border: 0; background: transparent; color: var(--green); padding: 0; font-size: 11px; font-weight: 750; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .manual-form { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+    .manual-form[hidden] { display: none; }
+    .manual-form label { color: var(--muted); font-size: 10px; display: grid; gap: 5px; }
+    .manual-form input { width: 100%; border: 1px solid #cfd8d3; background: white; border-radius: 8px; padding: 8px 9px; color: var(--ink); font-size: 12px; }
+    .manual-actions { display: flex; align-items: center; gap: 14px; }
+    .small-btn { border: 0; background: var(--navy); color: white; padding: 8px 13px; border-radius: 8px; font-size: 11px; font-weight: 750; cursor: pointer; }
+    .nba-games { margin-bottom: 25px; }
+    .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; }
+    .game-card { border: 1px solid var(--line); border-radius: 13px; padding: 15px; }
+    .game-time { color: var(--green); font-size: 10px; font-weight: 750; margin-bottom: 13px; }
+    .game-team { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-size: 12px; font-weight: 650; }
+    .game-team span:first-child { display: flex; align-items: center; gap: 8px; }
+    .game-team img { width: 24px; height: 24px; object-fit: contain; }
+    .game-score { font-size: 16px; font-weight: 850; }
+    /* 主客场标注 + 连续客场提示 */
+    .venue-tag { flex: none; font-size: 9px; font-weight: 800; letter-spacing: .08em; border-radius: 5px; padding: 2px 5px; background: #edf1f6; color: #5b6b7f; }
+    .venue-tag.home { background: var(--green-soft); color: var(--green); }
+    .roadtrip-tag { flex: none; font-size: 9px; font-weight: 800; letter-spacing: .04em; border-radius: 6px; padding: 2px 6px; background: #fff3e0; color: #c26a1b; }
+    .roadtrip-strip { margin-bottom: 11px; font-size: 11px; font-weight: 750; color: #b25e17; background: #fff8ef; border: 1px dashed #eccfa4; border-radius: 9px; padding: 7px 11px; }
+    /* ---- NBA 球队薪资浮框 ---- */
+    .team-cell.clickable { cursor: pointer; padding: 2px 7px 2px 0; border-radius: 7px; transition: background .15s; }
+    .team-cell.clickable:hover, .team-cell.clickable:focus-visible { background: var(--green-soft); outline: none; }
+    .team-cell.clickable::after { content: "薪资 ↗"; font-size: 9px; font-weight: 750; color: var(--green); margin-left: 4px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+    .team-cell.clickable:hover::after, .team-cell.clickable:focus-visible::after { opacity: 1; }
+    .salary-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .salary-modal[hidden] { display: none; }
+    .sm-backdrop { position: absolute; inset: 0; background: rgba(14,30,25,.55); backdrop-filter: blur(3px); }
+    .sm-card { position: relative; z-index: 1; width: min(940px, 100%); max-height: min(88vh, 920px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 28px 80px rgba(0,0,0,.38); overflow: hidden; }
+    .sm-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--navy); color: #fff; }
+    .sm-head img { width: 42px; height: 42px; object-fit: contain; }
+    .sm-head h3 { font-size: 17px; margin: 0 0 3px; }
+    .sm-head .sm-sub { color: #aebfb8; font-size: 11px; font-weight: 500; margin: 0; }
+    .sm-close { margin-left: auto; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; border-radius: 10px; font-size: 17px; cursor: pointer; line-height: 1; flex-shrink: 0; }
+    .sm-close:hover { background: var(--lime); color: #183027; border-color: var(--lime); }
+    .sm-body { padding: 20px 22px; overflow-y: auto; }
+    .sm-summary { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: start; margin-bottom: 18px; }
+    .sm-total { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; white-space: nowrap; }
+    .sm-total .num { font-size: 26px; font-weight: 900; letter-spacing: -.03em; margin-top: 6px; }
+    .sm-total .cap-line { font-size: 10px; color: var(--muted); margin-top: 7px; line-height: 1.9; }
+    .cap-delta.over { color: var(--red); font-weight: 800; }
+    .cap-delta.under { color: var(--green); font-weight: 800; }
+    .sm-scale { position: relative; height: 26px; border-radius: 9px; margin: 30px 6px 52px; }
+    .sm-scale .mark { position: absolute; top: -7px; bottom: -7px; width: 2px; background: rgba(20,42,37,.42); transform: translateX(-1px); }
+    .sm-scale .mark small { position: absolute; top: 100%; margin-top: 5px; transform: translateX(-50%); font-size: 9px; color: var(--muted); font-weight: 700; white-space: nowrap; text-align: center; line-height: 1.5; }
+    .sm-scale .total-pin { position: absolute; top: -10px; bottom: -10px; width: 3px; background: var(--navy); border-radius: 2px; transform: translateX(-1.5px); }
+    .sm-scale .total-pin small { position: absolute; bottom: 100%; margin-bottom: 4px; transform: translateX(-50%); font-size: 10px; font-weight: 850; color: #183027; background: var(--lime); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    .sm-scale-legend { color: var(--muted); font-size: 10px; line-height: 1.7; margin: 0 4px; }
+    .sm-table table { min-width: 660px; }
+    .player-cell { display: flex; align-items: center; gap: 9px; min-width: 118px; font-weight: 700; }
+    .player-cell img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; background: #f0f3f1; }
+    .ctag { display: inline-block; font-size: 9px; font-weight: 750; padding: 2px 7px; border-radius: 6px; background: var(--green-soft); color: var(--green); margin: 1px 4px 1px 0; white-space: nowrap; }
+    .ctag.muted { background: #f0f2f1; color: var(--muted); font-weight: 600; }
+    .ctag.tier-top { background: #fdf3d8; color: #9a6d00; }
+    .ctag.tier-min { background: #eef1f4; color: #4a6478; }
+    .sm-note { color: var(--muted); font-size: 10px; line-height: 1.8; margin: 14px 0 0; }
+    body.modal-open { overflow: hidden; }
+    .conferences { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .conference-tag { display: inline-flex; align-items: center; gap: 7px; }
+    .conference-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4d7fc0; }
+    .conference-tag.west::before { background: #c46850; }
+    .playoff::before { background: #4d7fc0; }
+    .playin::before { background: #d39532; }
+    /* ---- 观赛入口 / U17 淘汰赛对阵图 ---- */
+    .watch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; position: relative; z-index: 2; }
+    .watch-actions.compact { grid-column: 1 / -1; margin-top: 1px; padding-top: 8px; border-top: 1px solid var(--line); }
+    .watch-label { color: var(--muted); font-size: 10px; font-weight: 700; margin-right: 2px; }
+    .watch-link { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cddbd3; border-radius: 7px; padding: 4px 8px; color: var(--green); background: #f5faf7; text-decoration: none; font-size: 10px; font-weight: 750; line-height: 1.4; }
+    .watch-link::after { content: "↗"; font-size: 10px; }
+    .watch-link:hover, .watch-link:focus-visible { border-color: var(--green); background: var(--green-soft); outline: none; }
+    .featured-match .watch-link, .ttbl-next-card .watch-link { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.24); }
+    .featured-match .watch-label, .ttbl-next-card .watch-label { color: #aebfb8; }
+    .featured-match .watch-link:hover, .ttbl-next-card .watch-link:hover { color: #183027; background: var(--lime); border-color: var(--lime); }
+    /* ---- U17 淘汰赛对阵图 ---- */
+    .ko-section { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 24px; }
+    .ko-match { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+    .ko-match:hover { border-color: #b8c9c0; }
+    .ko-match.is-live { border-color: #d7a94a; background: #fffaf0; }
+    .ko-match.is-done { background: var(--surface-soft); }
+    .ko-team-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 650; padding: 3px 0; }
+    .ko-team-name { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; }
+    .ko-team-name img { width: 20px; height: 15px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); flex: 0 0 auto; }
+    .ko-team-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ko-team-name .tbd { color: #9aa69f; font-weight: 500; }
+    .ko-team-score { font-weight: 850; font-size: 13px; white-space: nowrap; }
+    .ko-team-score.win { color: var(--green); }
+    .ko-meta { color: var(--muted); font-size: 10px; margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ko-live { background: #c85a3c; color: #fff; border-radius: 5px; padding: 1px 6px; font-size: 9px; font-weight: 800; }
+    .ko-done-tag { color: var(--green); font-weight: 750; }
+    /* ---- 组织架构图式对阵树：两侧 1/16 决赛向中央决赛汇合 ---- */
+    .bracket-scroll { overflow-x: auto; padding: 6px 0 12px; }
+    .bracket-root { display: flex; align-items: center; width: max-content; min-width: 100%; }
+    .bnode { display: flex; align-items: center; }
+    .bkids { display: flex; flex-direction: column; }
+    .bkid { position: relative; padding: 7px 30px 7px 0; }
+    .bkid::before { content: ""; position: absolute; right: 0; top: 50%; width: 30px; border-top: 1.5px solid #c6d3cb; }
+    .bkid::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; border-right: 1.5px solid #c6d3cb; }
+    .bkid:first-child::after { top: 50%; }
+    .bkid:last-child::after { bottom: 50%; }
+    .bkid:only-child::after { display: none; }
+    .bparent { position: relative; padding-left: 30px; }
+    .bparent::before { content: ""; position: absolute; left: 0; top: 50%; width: 30px; border-top: 1.5px solid #c6d3cb; }
+    /* 右半区镜像：父级在左、子级在右，连接线方向反转 */
+    .bnode.rev { flex-direction: row-reverse; }
+    .bnode.rev .bkid { padding: 7px 0 7px 30px; }
+    .bnode.rev .bkid::before { right: auto; left: 0; }
+    .bnode.rev .bkid::after { right: auto; left: 0; }
+    .bnode.rev .bparent { padding-left: 0; padding-right: 30px; }
+    .bnode.rev .bparent::before { left: auto; right: 0; }
+    .bhalf { position: relative; padding-right: 36px; }
+    .bhalf::after { content: ""; position: absolute; right: 0; top: 50%; width: 36px; border-top: 1.5px solid #c6d3cb; }
+    .bhalf.rev { padding-right: 0; padding-left: 36px; }
+    .bhalf.rev::after { right: auto; left: 0; }
+    .bcenter { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 4px; }
+    .final-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .final-tag { color: #183027; background: var(--lime); font-size: 10px; font-weight: 850; letter-spacing: .14em; border-radius: 7px; padding: 3px 12px; margin-bottom: 8px; }
+    .final-tag.bronze-tag { background: #f3e3c8; color: #8a6516; }
+    .bracket-scroll .ko-match { width: 210px; padding: 8px 11px; flex-shrink: 0; }
+    .bracket-scroll .ko-team-row { font-size: 11px; padding: 2px 0; }
+    .bracket-scroll .ko-team-name img { width: 18px; height: 13px; }
+    .bracket-scroll .ko-meta { margin-top: 5px; padding-top: 5px; }
+    .italy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 14px; row-gap: 6px; border-bottom: 1px solid var(--line); padding: 12px 2px 11px; font-size: 12px; }
+    .italy-row:last-child { border-bottom: 0; }
+    .italy-row .ir-team { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 750; }
+    .italy-row .ir-home { justify-content: flex-end; text-align: right; }
+    .italy-row .ir-team span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .italy-row .ir-team img { width: 22px; height: 22px; object-fit: contain; flex: 0 0 auto; }
+    .italy-row .ita-side { color: #1c6b4a; }
+    .italy-row .ir-score { font-weight: 850; white-space: nowrap; color: var(--ink); }
+    .italy-row .ir-meta { grid-column: 1 / -1; color: var(--muted); font-size: 10px; text-align: center; }
+    .featured-match.ita::after { content: "ITA"; }
+    /* ---- TTBL / 樊振东 ---- */
+    .ttbl-split { display: grid; grid-template-columns: minmax(320px, .86fr) minmax(0, 1.14fr); gap: 28px; }
+    .ttbl-next-card { border-radius: 16px; background: var(--navy); color: #fff; padding: 24px; position: relative; overflow: hidden; }
+    .ttbl-next-card::after { content: "BOR"; position: absolute; right: -8px; bottom: -30px; font-size: 92px; font-weight: 900; color: rgba(255,255,255,.04); letter-spacing: -.08em; }
+    .ttbl-next-card .tn-label { color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+    .ttbl-next-card .tn-vs { margin: 20px 0 18px; font-size: 14px; font-weight: 750; line-height: 1.6; position: relative; z-index: 1; }
+    .ttbl-next-card .tn-vs span { color: #9fb6ac; font-size: 11px; font-weight: 500; margin: 0 6px; }
+    .ttbl-next-card .tn-time { font-size: 22px; font-weight: 850; letter-spacing: -.02em; position: relative; z-index: 1; }
+    .ttbl-next-card .tn-meta { color: #aebfb8; font-size: 11px; margin-top: 9px; line-height: 1.7; position: relative; z-index: 1; }
+    .ttbl-following { margin-top: 26px; }
+    .ttbl-upcoming-row { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); padding: 10px 2px; font-size: 12px; }
+    .ttbl-upcoming-row:last-child { border-bottom: 0; }
+    .ttbl-upcoming-row span:last-child { color: var(--muted); white-space: nowrap; font-size: 11px; }
+    .ttbl-match-head { border: 1px solid var(--line); border-radius: 13px; padding: 15px 16px; margin-bottom: 14px; background: var(--surface-soft); }
+    .ttbl-match-head .tmh-score { font-size: 13px; font-weight: 750; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ttbl-match-head .tmh-score b { font-size: 18px; }
+    .ttbl-match-head .tmh-meta { color: var(--muted); font-size: 11px; margin-top: 8px; line-height: 1.6; }
+    .game-detail { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 9px; }
+    .game-detail.fan { border-color: #b6d8c5; background: #f3faf6; }
+    .game-detail.inactive { opacity: .62; }
+    .gd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
+    .gd-index { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .04em; }
+    .gd-index .fan-tag { background: var(--green); color: #fff; border-radius: 5px; padding: 1px 6px; margin-left: 7px; font-size: 9px; }
+    .gd-result { font-size: 13px; font-weight: 850; white-space: nowrap; }
+    .gd-players { font-size: 12px; font-weight: 650; line-height: 1.5; }
+    .gd-players .fan-name { color: var(--green); font-weight: 850; }
+    .gd-players .v { color: var(--muted); font-weight: 500; margin: 0 7px; font-size: 10px; }
+    .set-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .set-chip { background: #eef2ef; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .set-chip.win { background: #e0f2e8; color: #0a6b47; }
+    .set-chip.lose { background: #f7e8e7; color: #a33c3c; }
+    .set-chip .lbl { color: var(--muted); font-weight: 600; font-size: 9px; margin-right: 5px; }
+    .sn-result-tag { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 5px; margin-left: 5px; }
+    .sn-result-tag.win { background: var(--green-soft); color: var(--green); }
+    .sn-result-tag.lose { background: #fbedec; color: var(--red); }
+    .snapshot-note { color: var(--amber); font-size: 11px; line-height: 1.7; margin-top: 12px; }
+    .empty, .error-box, .loading-box { border: 1px dashed #ccd6d0; border-radius: 13px; padding: 28px 20px; color: var(--muted); text-align: center; font-size: 12px; line-height: 1.7; background: var(--surface-soft); }
+    .error-box { color: var(--red); border-color: #e7c8c8; background: #fffafa; }
+    .loading-box { position: relative; overflow: hidden; }
+    .loading-box::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.8) 50%, transparent 80%); animation: shimmer 1.4s infinite; transform: translateX(-100%); }
+    @keyframes shimmer { to { transform: translateX(100%); } }
+    .footer { display: flex; justify-content: space-between; gap: 30px; padding: 8px 2px 30px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .footer a { color: var(--green); text-decoration: none; font-weight: 700; }
+    .footer-note { max-width: 750px; }
+    .only-mobile { display: none; }
+    @media (max-width: 1100px) {
+      .split, .split.serie { grid-template-columns: 1fr; }
+      .u17-layout { grid-template-columns: minmax(0, 1fr) 300px; }
+      .ttbl-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 24px, 1480px); }
+      .topbar { height: 62px; }
+      .nav { display: none; }
+      .only-mobile { display: inline; color: var(--muted); font-size: 11px; }
+      .hero { padding: 28px 22px 24px; border-radius: 20px; }
+      .hero-main { display: block; }
+      .refresh-btn { margin-top: 22px; }
+      .hero-meta { gap: 10px 16px; }
+      .section-head { padding: 20px; align-items: flex-start; }
+      .section-body { padding: 18px; }
+      .source-status { max-width: 105px; }
+      .round-head .round-range { display: none; }
+      .u17-layout, .conferences { grid-template-columns: 1fr; }
+      .footer { display: block; }
+      .footer-sources { margin-top: 10px; }
+      .team-cell { min-width: 125px; }
+      .sm-summary { grid-template-columns: 1fr; }
+      .italy-row .ir-meta { text-align: left; }
+      .italy-row .ir-home { justify-content: flex-start; text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>赛事中枢<small>MATCHDAY PULSE</small></div>
+      </div>
+      <nav class="nav" aria-label="赛事导航">
+        <a href="#epl">英超</a><a href="#laliga">西甲</a><a href="#serie-a">意甲</a><a href="#uefa">欧战</a><a href="#italy">意大利</a><a href="#ttbl">樊振东</a><a href="#u17">U17</a><a href="#nba">NBA</a>
+      </nav>
+      <span class="only-mobile">FOOTBALL · TT · NBA</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-main">
+          <div>
+            <div class="eyebrow">YOUR DAILY SPORTS BRIEFING</div>
+            <h1>今日赛场，一屏掌握。</h1>
+            <p>英超、西甲、意甲积分榜与前六球队本轮 / 下一轮对阵，欧冠 / 欧联杯 36 队全量排名（三档分区），AC 米兰欧联全部场次，意大利国家队近期赛程，<br>樊振东德甲逐局战报，U17 世界杯淘汰赛对阵与 NBA 排行对阵。打开页面或点击刷新，即重新读取公开数据。</p>
+          </div>
+          <button class="refresh-btn" id="refresh-all" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
+            <span>立即刷新</span>
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span><i class="live-dot"></i><b id="global-status">等待更新</b></span>
+          <span>北京时间 <b id="beijing-clock">--</b></span>
+          <span>最近更新 <b id="last-updated">--</b></span>
+          <span>无需 API 密钥 · 数据归原平台所有</span>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <section class="section" id="epl">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge purple">EN</span><div><h2>英格兰超级联赛</h2><p class="section-sub">积分榜前六 + 降级区 · 本轮与下一轮前六球队对阵（保留完赛比分）</p></div></div>
+            <div class="source-status" id="epl-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split">
+            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>赛 / 胜 / 平 / 负 / 净胜 / 分</span></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div></div>
+            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="laliga">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge gold">ES</span><div><h2>西班牙甲级联赛</h2><p class="section-sub">积分榜前六 + 降级区 · 本轮与下一轮前六球队对阵（保留完赛比分）</p></div></div>
+            <div class="source-status" id="laliga-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split">
+            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>赛 / 胜 / 平 / 负 / 净胜 / 分</span></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div></div>
+            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="serie-a">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge">IT</span><div><h2>意大利甲级联赛</h2><p class="section-sub">积分榜前六（AC 米兰高亮）+ 降级区 · 本轮与下一轮前六球队对阵（保留完赛比分）</p></div></div>
+            <div class="source-status" id="serie-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split serie">
+            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>AC 米兰高亮</span></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div></div>
+            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="uefa">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">UCL</span><div><h2>欧冠 · 欧联杯联赛阶段</h2><p class="section-sub">36 队全量排名 · 三档分区着色 · 科莫欧冠 / AC 米兰欧联全部场次</p></div></div>
+            <div class="source-status" id="uefa-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body">
+            <div class="europe-legend"><span class="lg lg-direct">1–8 直接晋级十六强</span><span class="lg lg-playoff">9–24 附加赛</span><span class="lg lg-out">25–36 淘汰出局</span></div>
+            <div class="conferences">
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag">欧冠联赛阶段</h3><span>36 队全量（米兰 / 科莫高亮）</span></div><div id="ucl-table"><div class="loading-box">正在读取欧冠排名…</div></div>
+                <div class="club-block"><div class="panel-title"><h3 class="conference-tag">科莫 · 欧冠全部场次</h3><span>联赛阶段 8 轮 · 已赛带比分</span></div><div id="como-ucl"><div class="loading-box">正在读取科莫欧冠赛程…</div></div></div>
+              </div>
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag west">欧联杯联赛阶段</h3><span>36 队全量</span></div><div id="uel-table"><div class="loading-box">正在读取欧联杯排名…</div></div>
+                <div class="club-block"><div class="panel-title"><h3 class="conference-tag west">AC 米兰 · 欧联杯全部场次</h3><span>联赛阶段 8 轮 · 已赛带比分</span></div><div id="milan-uel"><div class="loading-box">正在读取米兰欧联赛程…</div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="italy">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge gold">ITA</span><div><h2>意大利国家队 · 近期比赛</h2><p class="section-sub">下一场预告（公布后自动显示）· 近期赛果</p></div></div>
+            <div class="source-status" id="italy-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split serie">
+            <div><div class="panel-title"><h3>下一场比赛</h3><span>欧国联 / 友谊赛等国家队赛事</span></div><div id="italy-next"><div class="loading-box">正在读取意大利国家队赛程…</div></div></div>
+            <div><div class="panel-title"><h3>近期赛果</h3><span>最近四场</span></div><div id="italy-results"><div class="loading-box">正在读取近期赛果…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="ttbl">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge tt">TTBL</span><div><h2>德甲乒乓球 · 杜塞尔多夫 / 樊振东</h2><p class="section-sub">下一场联赛预告 · 上一场逐盘对手与每局小分</p></div></div>
+            <div class="source-status" id="ttbl-status">TTBL · 等待加载</div>
+          </div>
+          <div class="section-body ttbl-split">
+            <div>
+              <div class="panel-title"><h3>下一场联赛</h3><span id="ttbl-next-label">Borussia Düsseldorf</span></div>
+              <div id="ttbl-next"><div class="loading-box">正在读取杜塞尔多夫赛程…</div></div>
+              <div class="panel-title ttbl-following"><h3>后续赛程</h3><span>德甲常规赛</span></div>
+              <div id="ttbl-upcoming"><div class="loading-box">正在读取后续轮次…</div></div>
+            </div>
+            <div>
+              <div class="panel-title"><h3>上一场 · 逐盘明细</h3><span id="ttbl-last-label">樊振东出场高亮</span></div>
+              <div id="ttbl-last"><div class="loading-box">正在读取上一场逐盘比分…</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="u17">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge red">U17</span><div><h2>FIFA U17 世界杯</h2><p class="section-sub">小组积分 · 淘汰赛对阵图（带比分）· 中国队下一场</p></div></div>
+            <div class="source-status" id="u17-status">FIFA · 等待加载</div>
+          </div>
+          <div class="section-body u17-layout">
+            <div>
+              <div class="panel-title"><h3>小组赛积分榜</h3><span>积分 / 净胜球 / 进球排序</span></div>
+              <div class="group-tabs" id="group-tabs" aria-label="选择小组"></div>
+              <div id="u17-table"><div class="loading-box">正在读取 FIFA 比赛并计算积分…</div></div>
+            </div>
+            <aside class="china-next">
+              <div class="eyebrow">CHINA PR · NEXT MATCH</div>
+              <h3>中国队下一场</h3>
+              <div class="next-info">
+                <div class="next-info-row"><label>对手</label><strong id="china-opponent" class="blank-value">—</strong></div>
+                <div class="next-info-row"><label>比赛时间（北京时间）</label><strong id="china-time" class="blank-value">—</strong></div>
+                <div class="next-info-row"><label>阶段 / 场地</label><strong id="china-stage" class="blank-value">—</strong></div>
+              </div>
+              <div id="china-watch" hidden></div>
+              <p class="auto-note" id="china-note">若官方尚未公布对阵，这里保持空白；赛程更新后会自动填入。</p>
+              <button class="text-btn" id="manual-toggle" type="button">手动补充</button>
+              <form class="manual-form" id="manual-form" hidden>
+                <label>对手<input id="manual-opponent" maxlength="40" placeholder="输入对手名称"></label>
+                <label>北京时间<input id="manual-time" type="datetime-local"></label>
+                <label>阶段 / 场地<input id="manual-stage" maxlength="80" placeholder="选填"></label>
+                <div class="manual-actions"><button class="small-btn" type="submit">保存到本机</button><button class="text-btn" id="manual-clear" type="button">清除手动信息</button></div>
+              </form>
+            </aside>
+          </div>
+          <div class="ko-section">
+            <div class="panel-title"><h3>淘汰赛对阵图</h3><span id="u17-ko-label">1/16 决赛 → 决赛</span></div>
+            <div id="u17-bracket"><div class="loading-box">正在读取淘汰赛对阵…</div></div>
+          </div>
+        </section>
+
+        <section class="section" id="nba">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">NBA</span><div><h2>NBA 美国职业篮球联赛</h2><p class="section-sub">东西部完整排名 · 北京时间当日对阵</p></div></div>
+            <div class="source-status" id="nba-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body">
+            <div class="nba-games"><div class="panel-title"><h3>今日对阵</h3><span id="nba-date-label">北京时间</span></div><div id="nba-games"><div class="loading-box">正在读取今日 NBA 对阵…</div></div></div>
+            <div class="nba-games"><div class="panel-title"><h3>明日对阵</h3><span id="nba-tomorrow-label">北京时间</span></div><div id="nba-tomorrow"><div class="loading-box">正在读取明日 NBA 对阵…</div></div></div>
+            <div class="conferences">
+              <div><div class="panel-title"><h3 class="conference-tag">东部联盟</h3><span>前六直通 / 7–10 附加赛</span></div><div id="nba-east"><div class="loading-box">正在读取东部排名…</div></div></div>
+              <div><div class="panel-title"><h3 class="conference-tag west">西部联盟</h3><span>胜 / 负 / 胜率 / 胜差</span></div><div id="nba-west"><div class="loading-box">正在读取西部排名…</div></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="salary-modal" id="salary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sm-title">
+      <div class="sm-backdrop" id="sm-backdrop"></div>
+      <div class="sm-card">
+        <div class="sm-head">
+          <img id="sm-logo" alt="" hidden>
+          <div><h3 id="sm-title">球队薪资</h3><p class="sm-sub" id="sm-sub">点击东部 / 西部排名中的球队名称查看</p></div>
+          <button class="sm-close" id="sm-close" type="button" aria-label="关闭薪资浮框">×</button>
+        </div>
+        <div class="sm-body" id="sm-body"><div class="loading-box">点击排名表中的球队名称，查看球员薪资、合同与工资帽对比。</div></div>
+      </div>
+    </div>
+  </main>
+
+    <footer class="footer">
+      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口指向各平台公开首页，具体场次与直播排期以平台当日公布为准。NBA 观赛入口仅在确认有转播的比赛上显示：当日进行中 / 未开赛的比赛（CCTV5、腾讯）与明日腾讯免费转播名单内的场次；已结束及无转播的比赛一律不带入口，CCTV5 网页端为浏览器直接播放，无需插件。</div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a><br>本地单文件看板 · 无需安装</div>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+
+    const ESPN = "https://site.api.espn.com/apis";
+    const FIFA = "https://api.fifa.com/api/v3";
+    const TZ = "Asia/Shanghai";
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const TEAM_NAMES = {
+      "Arsenal":"阿森纳","Brighton & Hove Albion":"布莱顿","Manchester City":"曼城","Liverpool":"利物浦","AFC Bournemouth":"伯恩茅斯","Brentford":"布伦特福德","Manchester United":"曼联","Tottenham Hotspur":"托特纳姆热刺","Chelsea":"切尔西","Newcastle United":"纽卡斯尔联","Aston Villa":"阿斯顿维拉","Crystal Palace":"水晶宫","Everton":"埃弗顿","Fulham":"富勒姆","West Ham United":"西汉姆联","Nottingham Forest":"诺丁汉森林","Leeds United":"利兹联","Sunderland":"桑德兰","Burnley":"伯恩利","Wolverhampton Wanderers":"狼队","Coventry City":"考文垂","Hull City":"赫尔城","Ipswich Town":"伊普斯维奇","Leicester City":"莱斯特城","Southampton":"南安普顿","Sheffield United":"谢菲尔德联","Norwich City":"诺维奇","Watford":"沃特福德","Middlesbrough":"米德尔斯堡","Wrexham":"雷克瑟姆",
+      "Lazio":"拉齐奥","AS Roma":"罗马","Internazionale":"国际米兰","AC Milan":"AC 米兰","Como":"科莫","Juventus":"尤文图斯","Napoli":"那不勒斯","Atalanta":"亚特兰大","Bologna":"博洛尼亚","Sassuolo":"萨索洛","Udinese":"乌迪内斯","Torino":"都灵","Genoa":"热那亚","Cagliari":"卡利亚里","Parma":"帕尔马","Lecce":"莱切","Hellas Verona":"维罗纳","Fiorentina":"佛罗伦萨","Pisa":"比萨","Cremonese":"克雷莫内塞","Frosinone":"弗罗西诺内","Venezia":"威尼斯","Empoli":"恩波利","Monza":"蒙扎","Salernitana":"萨勒尼塔纳","Spezia":"斯佩齐亚",
+      "Atlanta Hawks":"亚特兰大老鹰","Boston Celtics":"波士顿凯尔特人","Brooklyn Nets":"布鲁克林篮网","Charlotte Hornets":"夏洛特黄蜂","Chicago Bulls":"芝加哥公牛","Cleveland Cavaliers":"克利夫兰骑士","Detroit Pistons":"底特律活塞","Indiana Pacers":"印第安纳步行者","Miami Heat":"迈阿密热火","Milwaukee Bucks":"密尔沃基雄鹿","New York Knicks":"纽约尼克斯","Orlando Magic":"奥兰多魔术","Philadelphia 76ers":"费城 76 人","Toronto Raptors":"多伦多猛龙","Washington Wizards":"华盛顿奇才","Dallas Mavericks":"达拉斯独行侠","Denver Nuggets":"丹佛掘金","Golden State Warriors":"金州勇士","Houston Rockets":"休斯敦火箭","LA Clippers":"洛杉矶快船","Los Angeles Lakers":"洛杉矶湖人","Memphis Grizzlies":"孟菲斯灰熊","Minnesota Timberwolves":"明尼苏达森林狼","New Orleans Pelicans":"新奥尔良鹈鹕","Oklahoma City Thunder":"俄克拉荷马城雷霆","Phoenix Suns":"菲尼克斯太阳","Portland Trail Blazers":"波特兰开拓者","Sacramento Kings":"萨克拉门托国王","San Antonio Spurs":"圣安东尼奥马刺","Utah Jazz":"犹他爵士",
+      "Spain":"西班牙","Morocco":"摩洛哥","China PR":"中国","Fiji":"斐济","Qatar":"卡塔尔","Egypt":"埃及","Panama":"巴拿马","Greece":"希腊","Korea Republic":"韩国","Ecuador":"厄瓜多尔","New Caledonia":"新喀里多尼亚","Uganda":"乌干达","Argentina":"阿根廷","Australia":"澳大利亚","Denmark":"丹麦","Mozambique":"莫桑比克","France":"法国","Saudi Arabia":"沙特阿拉伯","Haiti":"海地","Uruguay":"乌拉圭","Italy":"意大利","Uzbekistan":"乌兹别克斯坦","Côte d’Ivoire":"科特迪瓦","Cote d'Ivoire":"科特迪瓦","Jamaica":"牙买加","Senegal":"塞内加尔","Croatia":"克罗地亚","Tajikistan":"塔吉克斯坦","Cuba":"古巴","Mali":"马里","Belgium":"比利时","New Zealand":"新西兰","Vietnam":"越南","Brazil":"巴西","Republic of Ireland":"爱尔兰","Ireland":"爱尔兰","Costa Rica":"哥斯达黎加","Tanzania":"坦桑尼亚","United States":"美国","USA":"美国","Chile":"智利","Montenegro":"黑山","Algeria":"阿尔及利亚","Mexico":"墨西哥","Venezuela":"委内瑞拉","Cameroon":"喀麦隆","Romania":"罗马尼亚","Japan":"日本","Colombia":"哥伦比亚","Honduras":"洪都拉斯","Serbia":"塞尔维亚","Dominican Republic":"多米尼加共和国","Türkiye":"土耳其","Turkey":"土耳其","Luxembourg":"卢森堡","Switzerland":"瑞士","Austria":"奥地利","Poland":"波兰","Czechia":"捷克","Hungary":"匈牙利","Slovakia":"斯洛伐克","Slovenia":"斯洛文尼亚","Bosnia and Herzegovina":"波黑","North Macedonia":"北马其顿","Bulgaria":"保加利亚","Georgia":"格鲁吉亚","Armenia":"亚美尼亚","Azerbaijan":"阿塞拜疆","Kazakhstan":"哈萨克斯坦","Israel":"以色列","Wales":"威尔士","Scotland":"苏格兰","Northern Ireland":"北爱尔兰","England":"英格兰","Faroe Islands":"法罗群岛","Kosovo":"科索沃","Ghana":"加纳","Nigeria":"尼日利亚","South Africa":"南非","DR Congo":"刚果民主共和国","Zambia":"赞比亚","Angola":"安哥拉","Benin":"贝宁","Burkina Faso":"布基纳法索","Guinea":"几内亚","Gabon":"加蓬","Botswana":"博茨瓦纳","Niger":"尼日尔","Libya":"利比亚","Tunisia":"突尼斯","Jordan":"约旦","Iraq":"伊拉克","UAE":"阿联酋","United Arab Emirates":"阿联酋","Oman":"阿曼","Bahrain":"巴林","Kuwait":"科威特","Lebanon":"黎巴嫩","Syria":"叙利亚","India":"印度","Indonesia":"印度尼西亚","Malaysia":"马来西亚","Thailand":"泰国","Myanmar":"缅甸","Turkmenistan":"土库曼斯坦","Kyrgyzstan":"吉尔吉斯斯坦","Chinese Taipei":"中国台北","Hong Kong, China":"中国香港","Paraguay":"巴拉圭","Peru":"秘鲁","Bolivia":"玻利维亚","Suriname":"苏里南","El Salvador":"萨尔瓦多","Guatemala":"危地马拉","Canada":"加拿大","Panama City":"巴拿马城",
+      "Barcelona":"巴塞罗那","Real Madrid":"皇家马德里","Atlético Madrid":"马德里竞技","Real Betis":"皇家贝蒂斯","Real Sociedad":"皇家社会","Sevilla":"塞维利亚","Racing Santander":"桑坦德竞技","Athletic Club":"毕尔巴鄂竞技","Alavés":"阿拉维斯","Villarreal":"比利亚雷亚尔","Espanyol":"西班牙人","Deportivo":"拉科鲁尼亚","Osasuna":"奥萨苏纳","Celta Vigo":"塞尔塔","Levante":"莱万特","Rayo Vallecano":"巴列卡诺","Valencia":"瓦伦西亚","Getafe":"赫塔菲","Elche":"埃尔切","Málaga":"马拉加","Girona":"赫罗纳",
+      "Paris Saint-Germain":"巴黎圣日耳曼","Marseille":"马赛","Olympique Marseille":"马赛","Monaco":"摩纳哥","AS Monaco":"摩纳哥","Lille":"里尔","Lyon":"里昂","Olympique Lyonnais":"里昂","Nice":"尼斯","Lens":"朗斯","Rennes":"雷恩","Toulouse":"图卢兹","Nantes":"南特","Strasbourg":"斯特拉斯堡","Brest":"布雷斯特","Le Havre":"勒阿弗尔","Auxerre":"欧塞尔","Angers":"昂热","Lorient":"洛里昂","Metz":"梅斯","Paris FC":"巴黎FC",
+      "Bayern München":"拜仁慕尼黑","Bayern Munich":"拜仁慕尼黑","Borussia Dortmund":"多特蒙德","Bayer Leverkusen":"勒沃库森","Eintracht Frankfurt":"法兰克福","RB Leipzig":"RB 莱比锡","VfB Stuttgart":"斯图加特","Stuttgart":"斯图加特","SC Freiburg":"弗赖堡","Freiburg":"弗赖堡","Werder Bremen":"云达不来梅","1. FSV Mainz 05":"美因茨","Mainz 05":"美因茨","FSV Mainz":"美因茨","Borussia Mönchengladbach":"门兴格拉德巴赫","Borussia M'gladbach":"门兴格拉德巴赫","VfL Wolfsburg":"沃尔夫斯堡","Wolfsburg":"沃尔夫斯堡","1. FC Union Berlin":"柏林联合","Union Berlin":"柏林联合","FC Augsburg":"奥格斯堡","Augsburg":"奥格斯堡","1899 Hoffenheim":"霍芬海姆","TSG Hoffenheim":"霍芬海姆","Hoffenheim":"霍芬海姆","Hamburger SV":"汉堡","Hamburg":"汉堡","1. FC Köln":"科隆","FC Köln":"科隆","FC St. Pauli":"圣保利","St. Pauli":"圣保利","1. FC Heidenheim":"海登海姆","Heidenheim":"海登海姆",
+      "Ajax":"阿贾克斯","PSV Eindhoven":"PSV 埃因霍温","PSV":"PSV 埃因霍温","Feyenoord":"费耶诺德","AZ Alkmaar":"阿尔克马尔","AZ":"阿尔克马尔","FC Twente":"特温特","Twente":"特温特","Utrecht":"乌得勒支","FC Utrecht":"乌得勒支","Go Ahead Eagles":"前进之鹰","NEC Nijmegen":"奈梅亨","NEC":"奈梅亨","Sparta Rotterdam":"鹿特丹斯巴达","Telstar":"泰尔斯达","Zwolle":"兹沃勒","PEC Zwolle":"兹沃勒","Groningen":"格罗宁根","FC Groningen":"格罗宁根","Heracles":"赫拉克勒斯","NAC Breda":"布雷达","Fortuna Sittard":"福图纳锡塔德","Volendam":"沃伦丹","Excelsior":"精英队","Heerenveen":"海伦芬","SC Heerenveen":"海伦芬",
+      "Benfica":"本菲卡","FC Porto":"波尔图","Porto":"波尔图","Sporting CP":"葡萄牙体育","Sporting Lisbon":"葡萄牙体育","Braga":"布拉加","SC Braga":"布拉加","Vitória SC":"吉马良斯","Vitoria Guimaraes":"吉马良斯","Moreirense":"莫雷伦斯","Santa Clara":"圣克拉拉","Estoril":"埃什托里尔","Aves":"阿维斯","Tondela":"通德拉","Farense":"法伦斯","Rio Ave":"里奥阿维","Nacional":"国民队","Famalicão":"法马利康","Gil Vicente":"吉尔维森特","Casa Pia":"卡萨皮亚","AVS":"AVS",
+      "Club Brugge":"布鲁日","Club Bruges":"布鲁日","Union Saint-Gilloise":"圣吉罗斯联合","Genk":"亨克","Royal Antwerp":"皇家安特卫普","Antwerp":"安特卫普","Anderlecht":"安德莱赫特","Gent":"根特","Standard Liège":"标准列日","Cercle Brugge":"色格拉布鲁日","Mechelen":"梅赫伦","OH Leuven":"鲁汶","Dender":"登德尔","La Louvière":"拉卢维耶尔","Westerlo":"韦斯特洛",
+      "Galatasaray":"加拉塔萨雷","Fenerbahçe":"费内巴切","Fenerbahce":"费内巴切","Beşiktaş":"贝西克塔斯","Besiktas":"贝西克塔斯","Trabzonspor":"特拉布宗体育","Göztepe":"居兹特佩","Samsunspor":"萨姆松体育","Kasımpaşa":"卡森柏沙","Rizespor":"里泽体育","Kayserispor":"开塞利体育","Alanyaspor":"阿拉尼亚体育","Antalyaspor":"安塔利亚体育","Konyaspor":"科尼亚体育","Eyüpspor":"埃尤普体育","Başakşehir":"伊斯坦布尔",
+      "Olympiacos":"奥林匹亚科斯","Olympiacos FC":"奥林匹亚科斯","Olympiacos Piraeus":"奥林匹亚科斯","PAOK":"塞萨洛尼基PAOK","AEK Athens":"雅典AEK","Panathinaikos":"帕纳辛奈科斯","Aris":"阿里斯","OFI":"OFI克里特","Levadiakos":"莱瓦迪亚科斯","Volos":"沃洛斯","Atromitos":"阿特罗米托斯","Panserraikos":"潘塞拉科斯","Kifisia":"基菲西亚",
+      "Copenhagen":"哥本哈根","FC Copenhagen":"哥本哈根","FC København":"哥本哈根","Midtjylland":"中日德兰","Brøndby":"布隆德比","Brondby":"布隆德比","Silkeborg":"锡尔克堡","AGF":"奥胡斯","Randers":"兰讷斯","Fredericia":"腓特烈西亚","Viborg":"维堡","Sønderjyske":"森德里斯克","Vejle":"瓦埃勒","Odense":"欧登塞","Lyngby":"灵比",
+      "Slavia Praha":"布拉格斯拉维亚","Slavia Prague":"布拉格斯拉维亚","Viktoria Plzeň":"比尔森胜利","Viktoria Plzen":"比尔森胜利","Sparta Praha":"布拉格斯巴达","Sparta Prague":"布拉格斯巴达","Baník Ostrava":"俄斯特拉发","Sigma Olomouc":"奥洛穆茨","Jablonec":"亚布洛内茨","Mladá Boleslav":"姆拉达博莱斯拉夫","Teplice":"特普利采","Hradec Králové":"赫拉德茨",
+      "Rangers":"流浪者","Celtic":"凯尔特人","Aberdeen":"阿伯丁","Heart of Midlothian":"哈茨","Hearts":"哈茨","Hibernian":"希伯尼安","Dundee United":"邓迪联","Motherwell":"马瑟韦尔","Kilmarnock":"基尔马诺克","St Mirren":"圣米伦","Livingston":"利文斯顿","Falkirk":"福尔柯克",
+      "Bodo/Glimt":"博多格林特","Bodø/Glimt":"博多格林特","Molde":"莫尔德","Viking":"维京","Brann":"布兰","Rosenborg":"罗森博格","Tromsø":"特罗姆瑟","Sarpsborg 08":"萨尔普斯堡","KFUM Oslo":"奥斯陆KFUM","Fredrikstad":"腓特烈斯塔","HamKam":"哈姆卡姆","Kristiansund":"克里斯蒂安松","Strømsgodset":"斯特罗姆斯哥德塞",
+      "Maccabi Tel Aviv":"特拉维夫马卡比","Maccabi Haifa":"海法马卡比","Beitar Jerusalem":"贝塔尔耶路撒冷","Hapoel Tel Aviv":"特拉维夫夏普尔","Hapoel Be'er Sheva":"贝尔谢巴夏普尔","Ashdod":"阿什杜德","Maccabi Netanya":"内坦亚马卡比",
+      "Pafos":"帕福斯","AEK Larnaca":"拉纳卡AEK","Apollon Limassol":"阿波罗利马索尔","Omonia Nicosia":"奥莫尼亚","AEL Limassol":"利马索尔AEL","Anorthosis":"阿诺托西斯","Aris Limassol":"阿里斯利马索尔",
+      "Qarabağ":"卡拉巴赫","Qarabag":"卡拉巴赫","Qarabağ FK":"卡拉巴赫","Zira":"济拉","Sabah":"萨巴赫","Neftçi":"纳夫奇","Sumqayıt":"苏姆盖特","Turan Tovuz":"图兰托乌兹",
+      "Kairat":"凯拉特","Kairat Almaty":"阿拉木图凯拉特","Tobol":"托博尔","Astana":"阿斯塔纳","Yelimay":"叶利迈","Öskemen":"厄斯克门",
+      "Crvena zvezda":"贝尔格莱德红星","Red Star Belgrade":"贝尔格莱德红星","Partizan":"贝尔格莱德游击","Vojvodina":"伏伊伏丁那","Čukarički":"丘卡里奇基","TSC":"TSC巴奇卡托波拉","Radnički 1923":"拉德尼基1923","Napredak":"纳普里达克","Spartak Subotica":"苏博蒂察斯巴达克","Novi Pazar":"新帕扎尔","Mladost Lučani":"卢查尼青年","IMT":"IMT贝尔格莱德","Železničar":"铁路工人","OFK Beograd":"OFK贝尔格莱德",
+      "Dinamo Zagreb":"萨格勒布迪纳摩","Hajduk Split":"斯普利特战士","Rijeka":"里耶卡","Osijek":"奥西耶克","Varaždin":"瓦拉日丁","Lokomotiva":"火车头","Istra 1961":"伊斯特拉1961","Slaven Belupo":"斯拉文贝卢波","Vukovar":"武科瓦尔","Croatia Zmijavci":"兹米亚夫奇",
+      "Shakhtar Donetsk":"顿涅茨克矿工","Dynamo Kyiv":"基辅迪纳摩","LNZ Cherkasy":"切尔卡瑟LNZ","Kolos Kovalivka":"科洛斯","Veres Rivne":"韦雷斯","Karpaty Lviv":"喀尔巴阡","Polessya":"波列西耶","Kryvbas":"克里夫巴斯","Obolon":"奥博隆","Cherkasy":"切尔卡瑟",
+      "Legia Warszawa":"华沙莱吉亚","Raków Częstochowa":"拉库夫","Motor Lublin":"卢布林发动机","Cracovia":"克拉科维亚","Lech Poznań":"波兹南莱赫","Lechia Gdańsk":"格但斯克莱吉亚","Górnik Zabrze":"扎布热矿工","Jagiellonia":"亚盖隆尼亚","Pogoń Szczecin":"什切青波贡","Widzew Łódź":"维德zew罗兹","Warta Poznań":"波兹南瓦尔塔","Piast Gliwice":"格利维采皮亚斯特","Zagłębie Lubin":"卢宾扎格莱比","Arka Gdynia":"格丁尼亚阿尔卡",
+      "FCSB":"布加勒斯特星","Steaua București":"布加勒斯特星","Rapid București":"布加勒斯特快速","Universitatea Craiova":"克拉约瓦大学","CFR Cluj":"克卢日","Botoşani":"博托沙尼","Farul":"法鲁尔","Sepsi":"瑟普西","Oțelul":"加拉茨钢铁","Petrolul":"普洛耶什蒂石油","Hermannstadt":"赫尔曼施塔特","Dinamo București":"布加勒斯特迪纳摩",
+      "Ferencvaros":"费伦茨瓦罗斯","Ferencváros":"费伦茨瓦罗斯","Újpest":"新佩斯","Kisvárda":"基什瓦尔达","Paks":"包克什","Diósgyőr":"迪欧斯哲尔","Zalaegerszeg":"佐洛埃格塞格","Győri ETO":"杰尔ETO","MTK Budapest":"布达佩斯MTK","Debrecen":"德布勒森","Fehérvár":"费赫尔瓦尔",
+      "Malmö":"马尔默","Malmö FF":"马尔默","Hammarby":"哈马比","Djurgården":"尤尔加登","AIK":"索尔纳AIK","IFK Göteborg":"哥德堡","Elfsborg":"埃尔夫斯堡","Mjällby":"谢莱夫特奥","Norrköping":"诺尔雪平","Halmstad":"哈尔姆斯塔德","Värnamo":"瓦尔纳莫","Degerfors":"德格福斯","Sirius":"天狼星","Hacken":"赫根","BK Häcken":"赫根",
+      "Young Boys":"伯尔尼年轻人","Basel":"巴塞尔","Servette":"塞尔维特","Lugano":"卢加诺","St. Gallen":"圣加仑","Zürich":"苏黎世","FC Zürich":"苏黎世","Luzern":"卢塞恩","Sion":"锡永","Winterthur":"温特图尔","Lausanne":"洛桑","Lausanne-Sport":"洛桑体育","Thun":"图恩",
+      "Slovan Bratislava":"布拉迪斯拉发斯洛万","Spartak Trnava":"特尔纳瓦斯巴达","Žilina":"日利纳","AS Trenčín":"特伦钦","Dunajská Streda":"多瑙斯特雷达","Ružomberok":"鲁容贝罗克","Košice":"科希策","Podbrezová":"波德布雷佐瓦","Michalovce":"米哈洛夫采","Zlaté Moravce":"兹拉特莫拉夫采",
+      "SK Rapid Wien":"维也纳快速","Rapid Wien":"维也纳快速","Austria Wien":"奥地利维也纳","Sturm Graz":"格拉茨风暴","Salzburg":"萨尔茨堡红牛","RB Salzburg":"萨尔茨堡红牛","WSG Tirol":"蒂罗尔","Wolfsberger AC":"沃尔夫斯贝格","Hartberg":"哈特贝格","Altach":"阿尔塔赫","Austria Lustenau":"卢斯特瑙","Blau-Weiß Linz":"林茨蓝白","Ried":"里德",
+      "Zrinjski":"兹林斯基","Zrinjski Mostar":"兹林斯基","Sarajevo":"萨拉热窝","Željezničar":"泽列兹尼察","Borac Banja Luka":"巴尼亚卢卡战士","Velež":"韦莱兹","Sloboda Tuzla":"图兹拉斯洛博达","Igman Konjic":"伊格曼","Široki Brijeg":"希罗基布里耶格","Posušje":"波苏什耶",
+      "Shkendija":"斯肯迪亚","Shkëndija":"斯肯迪亚","Vardar":"瓦尔达尔","Sileks":"西莱克斯","Akademija Pandev":"潘德夫学院","Rabotnički":"工人队","Struga":"斯特鲁加","Tikvesh":"蒂克韦什","Gostivar":"戈斯蒂瓦尔","Skopje":"斯科普里",
+      "Drita":"德里塔","Ballkani":"巴尔卡尼","Prishtina":"普里什蒂纳","Llapi":"拉皮","Dukagjini":"杜卡吉尼","Feronikeli":"费罗尼科利","Malisheva":"马利舍瓦","Trepça":"特雷普察",
+      "Dinamo Minsk":"明斯克迪纳摩","BATE":"巴特","Torpedo-BelAZ":"明斯克拖拉机","Shakhtyor Soligorsk":"索利戈尔斯克矿工","Energetik-BGU":"能源大学","Isloch":"伊斯洛奇","Neman Grodno":"格罗德诺涅曼","Vitebsk":"维捷布斯克",
+      "Lincoln Red Imps":"林肯红魔","Europa Point":"欧罗巴角","St Joseph's":"圣约瑟夫","Mons Calpe":"蒙斯卡尔普","Bruno's Magpies":"布鲁诺喜鹊","College 1975":"1975学院",
+      "Tre Fiori":"三菲奥里","Tre Penne":"三佩纳","La Fiorita":"拉菲奥里塔","Folgore":"福尔戈雷","Cosmos":"科斯莫斯","Pennarossa":"佩纳罗萨","Domagnano":"多马尼亚诺","Faetano":"法埃塔诺",
+      "Santa Coloma":"圣科洛马","Inter Club d'Escaldes":"埃斯卡尔德斯","Atlètic d'Escaldes":"埃斯卡尔德斯竞技","Pas de la Casa":"卡斯之家","Ordino":"奥尔迪诺","Extremenya":"极限人","Carroi":"卡罗伊","Atletic Club d'Escaldes":"埃斯卡尔德斯竞技",
+      "Differdange":"迪费丹热","Fola Esch":"埃施福拉","Racing FC Union Luxembourg":"卢森堡联合竞技","Progrès Niederkorn":"下科尔恩前进","Swift Hesperange":"埃斯佩朗日快车","Pétange":"佩唐热","UNA Strassen":"斯特拉森UNA","Wiltz 71":"维尔茨71","Marisca Mersch":"梅尔施","Mondercange":"蒙代康日","Esch Belval":"贝尔瓦尔","Bettembourg":"贝滕堡",
+      "Levadia":"利瓦迪亚","Flora Tallinn":"塔林弗洛拉","Paide":"派德","Nõmme Kalju":"卡尤","Tallinna Kalev":"塔林卡列夫","Tulevik":"图莱维克","Vaprus":"瓦普鲁斯","Harju":"哈尔尤","Tartu Tammeka":"塔尔图塔梅卡","Trans Narva":"纳尔瓦",
+      "Riga FC":"里加FC","Riga United":"里加联","RFS":"里加足球学校","Valmiera":"瓦尔米耶拉","Daugavpils":"陶格夫匹尔斯","Jelgava":"叶尔加瓦","BFC Daugavpils":"陶格夫匹尔斯BFC","Tukums":"图库姆斯","Liepāja":"利耶帕亚","Auda":"奥达",
+      "Panevėžys":"帕内韦日斯","Žalgiris":"萨格勒布","Kauno Žalgiris":"考纳斯萨吉里斯","Sūduva":"苏杜瓦","Džiugas":"久加斯","Bangā":"邦加","Hegelmann":"黑格尔曼","FA Šiauliai":"希奥利艾FA","Riteriai":"骑士队","Jonava":"约纳瓦",
+      "Ararat-Armenia":"亚拉拉特亚美尼亚","Pyunik":"皮尤尼克","Noah":"诺亚FC","Alashkert":"阿拉什克特","Urartu":"乌拉尔图","Van":"凡城","West Armenia":"西亚美尼亚","Ararat":"亚拉拉特",
+      "Dila Gori":"哥里迪拉","Dinamo Tbilisi":"第比利斯迪纳摩","Dinamo Batumi":"巴统迪纳摩","Saburtalo":"萨布塔洛","Torpedo Kutaisi":"库塔伊西鱼雷","Samgurali":"萨姆古拉利","Gagra":"加格拉","Kolkheti":"科尔基提","Sioni":"锡奥尼","Telavi":"泰拉维","Iberia 1999":"伊比利亚1999",
+      "Inter Club":"国际俱乐部","The New Saints":"新圣徒","TNS":"新圣徒","Connah's Quay":"康纳斯码头","Bala Town":"巴拉镇","Caernarfon":"卡那封","Haverfordwest":"哈弗福德韦斯特","Barry Town United":"巴里镇联","Cardiff Metropolitan":"卡迪夫都会","Pontypridd":"庞蒂普里德","Briton Ferry":"布里顿费里","Newtown":"纽敦",
+      "Milsami":"米尔萨米","Sfîntul Gheorghe":"圣乔治","Petrocub":"彼得罗库布","Zimbru":"基希讷乌城","Speranța":"斯佩兰察","Dacia Buiucani":"布尤卡尼达契亚","Bălți":"贝尔齐","Flores":"弗洛雷什蒂"
+    };
+    const zh = (name) => TEAM_NAMES[name] || name || "—";
+    const WATCH_LINKS = {
+      football: [{ label:"咪咕视频", url:"https://www.miguvideo.com/" }],
+      nba: [{ label:"CCTV5", url:"https://tv.cctv.com/live/cctv5/" },{ label:"腾讯 NBA", url:"https://sports.qq.com/nba/" }],
+      nbaFree: [{ label:"腾讯 NBA", url:"https://sports.qq.com/nba/" }],
+      ttbl: [{ label:"优酷体育", url:"https://sports.youku.com/" },{ label:"Dyn · TTBL", url:"https://www.dyn.sport/sportarten/ttbl" }],
+      u17: [{ label:"FIFA+ 官方", url:"https://www.fifa.com/fifaplus/" },{ label:"咪咕视频", url:"https://www.miguvideo.com/" }]
+    };
+    function watchLinksHTML(type, extraClass = "") {
+      const links = (WATCH_LINKS[type] || []).map((item) => `<a class="watch-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="打开${esc(item.label)}观赛平台（新窗口）">${esc(item.label)}</a>`).join("");
+      return links ? `<div class="watch-actions ${esc(extraClass)}"><span class="watch-label">观赛入口</span>${links}</div>` : "";
+    }
+    const ESPN_SITE = "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba";
+    // NBA 官方 2026-07-01 公布的 2026-27 赛季薪资标准（美元）
+    const NBA_CAPS = { cap:164961000, tax:200428000, apron1:209015000, apron2:221686000, min:148465000, note:"NBA 官方公布（2026-07-01）" };
+    const NBA_TEAM_INDEX = {};
+    const TTBL = "https://www.ttbl.de";
+    const SN_CN = {
+      "Zhao Xintong":"赵心童","Ding Junhui":"丁俊晖","Zhang Anda":"张安达","Xiao Guodong":"肖国栋","Si Jiahui":"斯佳辉",
+      "Zhou Yuelong":"周跃龙","Wu Yize":"吴宜泽","Fan Zhengyi":"范争一","Yuan Sijun":"袁思俊","Lyu Haotian":"吕昊天",
+      "Pang Junxu":"庞俊旭","Chang Bingyu":"常冰玉","Lei Peifan":"雷佩凡","Xu Si":"徐思","He Guoqiang":"贺国强",
+      "Liu Hongyu":"刘宏宇","Long Zehuang":"龙泽煌","Jiang Jun":"江俊","Huang Jiahao":"黄佳浩","Wang Xinbo":"王信伯",
+      "Gao Yang":"高阳","Xu Yichen":"徐翌宸","Yao Pengcheng":"姚鹏程","Liu Wenwei":"刘文伟","Zhao Hanyang":"赵瀚洋",
+      "Luo Zetao":"罗泽涛","Bai Yulu":"白雨露","Gong Chenzhi":"巩晨智","Deng Haohui":"邓浩辉","Lan Yuhao":"兰宇豪",
+      "Liu Yang":"刘杨","Cheung Ka Wai":"张家玮","Marco Fu":"傅家俊"
+    };
+    const SN_WORLD_NAMES = {
+      "Neil Robertson":"尼尔·罗伯逊","Mark Selby":"马克·塞尔比","Judd Trump":"贾德·特鲁姆普","John Higgins":"约翰·希金斯",
+      "Shaun Murphy":"肖恩·墨菲","Kyren Wilson":"凯伦·威尔逊","Mark Williams":"马克·威廉姆斯","Barry Hawkins":"巴里·霍金斯",
+      "Mark Allen":"马克·艾伦","Chris Wakelin":"克里斯·韦克林","Ronnie O'Sullivan":"罗尼·奥沙利文","Ali Carter":"阿里·卡特"
+    };
+    const SN_COUNTRIES = { CHN:"中国",ENG:"英格兰",SCT:"苏格兰",WAL:"威尔士",NIR:"北爱尔兰",AUS:"澳大利亚" };
+    const snName = (p) => { if (!p) return "待定"; const full = `${(p.firstName || "").trim()} ${(p.surname || "").trim()}`.trim(); return SN_CN[full] || SN_WORLD_NAMES[full] || full || "待定"; };
+    const isCN = (p) => !!p && (String(p.country || "").toUpperCase() === "CHN" || SN_CN[`${(p.firstName||"").trim()} ${(p.surname||"").trim()}`.trim()] != null);
+    const logo = (url, name, className = "") => url ? `<img class="${className}" src="${esc(url)}" alt="${esc(name)}" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
+    const localized = (items) => (items || []).find((x) => /^en/i.test(x.Locale || ""))?.Description || items?.[0]?.Description || "";
+    const stat = (entry, name, fallback = "—") => {
+      const item = (entry?.stats || []).find((x) => x.name === name);
+      return item ? (item.displayValue ?? item.value ?? fallback) : fallback;
+    };
+    const numericStat = (entry, name) => Number((entry?.stats || []).find((x) => x.name === name)?.value || 0);
+    const footballSeason = () => { const now = new Date(); return now.getMonth() >= 5 ? now.getFullYear() : now.getFullYear() - 1; };
+    const nbaSeason = () => { const now = new Date(); return now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear(); };
+    const dateKey = (date = new Date()) => {
+      const parts = new Intl.DateTimeFormat("en-US", { timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(date);
+      const get = (type) => parts.find((x) => x.type === type)?.value;
+      return `${get("year")}${get("month")}${get("day")}`;
+    };
+    const shiftDateKey = (key, days) => {
+      const date = new Date(`${key.slice(0,4)}-${key.slice(4,6)}-${key.slice(6,8)}T00:00:00Z`);
+      date.setUTCDate(date.getUTCDate() + days);
+      return date.toISOString().slice(0,10).replaceAll("-", "");
+    };
+    const prettyDateKey = (key) => `${key.slice(0,4)} 年 ${Number(key.slice(4,6))} 月 ${Number(key.slice(6,8))} 日`;
+    const formatTime = (iso, withYear = false) => {
+      if (!iso) return "—";
+      return new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, year: withYear ? "numeric" : undefined, month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false }).format(new Date(iso)).replaceAll("/", ".");
+    };
+    const formatShortDay = (iso) => new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, month:"2-digit", day:"2-digit", weekday:"short" }).format(new Date(iso));
+    const formatClock = () => new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit", weekday:"short", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false }).format(new Date());
+
+    async function fetchJSON(url, timeout = 18000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        const separator = url.includes("?") ? "&" : "?";
+        const response = await fetch(`${url}${separator}_=${Date.now()}`, { cache:"no-store", signal:controller.signal, headers:{ "Accept":"application/json" } });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.json();
+      } finally { clearTimeout(timer); }
+    }
+    async function fetchText(url, timeout = 16000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeout);
+      try {
+        const separator = url.includes("?") ? "&" : "?";
+        const response = await fetch(`${url}${separator}_=${Date.now()}`, { cache:"no-store", signal:controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.text();
+      } finally { clearTimeout(timer); }
+    }
+    // 依次尝试多个公共只读代理；TTBL 官网未开放 CORS，需借助代理读取其 _next/data JSON。
+    // 任一代理成功即返回；全部失败时由调用方回退到内置快照。
+    const TTBL_PROXIES = [
+      (target) => `https://api.cors.lol/?url=${encodeURIComponent(target)}`,
+      (target) => `https://api.allorigins.win/get?url=${encodeURIComponent(target)}`,
+      (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+      (target) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`
+    ];
+    async function fetchTTBLJson(target, fast = false) {
+      const timeout = fast ? 7000 : 15000;
+      const proxies = fast ? [TTBL_PROXIES[1], TTBL_PROXIES[0], TTBL_PROXIES[2]] : TTBL_PROXIES;
+      let lastError;
+      for (const makeURL of proxies) {
+        try {
+          const text = await fetchText(makeURL(target), timeout);
+          if (!text || /rate limit|error code|forbidden|corsfix_error/i.test(text.slice(0, 80))) throw new Error("proxy unavailable");
+          let data;
+          try { data = JSON.parse(text); } catch { throw new Error("bad json"); }
+          // allorigins /get 把内容包在 contents 字符串里
+          if (data && typeof data.contents === "string") data = JSON.parse(data.contents);
+          if (data && (data.pageProps || data.props)) return data;
+          throw new Error("unexpected payload");
+        } catch (error) { lastError = error; }
+      }
+      throw lastError || new Error("all proxies failed");
+    }
+    function setStatus(id, text, state = "") {
+      const el = $(id); el.textContent = text; el.className = `source-status ${state}`;
+    }
+    function errorHTML(message) { return `<div class="error-box">${esc(message)}<br>请检查网络后点击“立即刷新”。</div>`; }
+    function emptyHTML(message) { return `<div class="empty">${esc(message)}</div>`; }
+    function eventStatus(event) {
+      const competition = event.competitions?.[0] || {};
+      return event.status?.type || competition.status?.type || {};
+    }
+    function parseEvent(event) {
+      const competition = event.competitions?.[0] || {};
+      const teams = competition.competitors || [];
+      const homeRaw = teams.find((x) => x.homeAway === "home") || teams[0] || {};
+      const awayRaw = teams.find((x) => x.homeAway === "away") || teams[1] || {};
+      const parseSide = (side) => { const rawScore = side.score; const score = rawScore && typeof rawScore === "object" ? (rawScore.displayValue ?? rawScore.value ?? "") : (rawScore ?? ""); return { id:side.id || side.team?.id, name:side.team?.displayName || "—", abbr:side.team?.abbreviation || "", logo:side.team?.logos?.[0]?.href || side.team?.logo || "", score }; };
+      const status = eventStatus(event);
+      return { id:event.id, date:event.date || competition.date, home:parseSide(homeRaw), away:parseSide(awayRaw), venue:competition.venue?.fullName || "", state:status.state || "pre", detail:status.shortDetail || status.description || "" };
+    }
+    // 由积分榜生成 球队ID -> 已赛场次 映射（全部球队，用于推算轮次）。
+    function gamesPlayedMap(data) {
+      const map = {};
+      for (const entry of standingsEntries(data)) map[String(entry.team?.id)] = numericStat(entry, "gamesPlayed");
+      return map;
+    }
+    // 兼容联赛 / 欧战两种 standings 载荷结构：直挂 standings 或挂在第一个 children 下。
+    const standingsEntries = (data) => {
+      const fromChild = (data.children || []).find((item) => (item.standings || {}).entries)?.standings?.entries;
+      return fromChild || data.standings?.entries || (data.children || []).flatMap((item) => (item.standings || {}).entries || []);
+    };
+    function footballTable(data, league) {
+      const entries = standingsEntries(data);
+      if (!entries.length) return emptyHTML("当前赛季积分榜尚未发布。");
+      const all = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
+      const sorted = all.slice(0,6);
+      const rows = sorted.map((entry) => {
+        const rank = Number(numericStat(entry,"rank"));
+        const zone = rank <= 4 ? "ucl" : rank === 5 ? "euro" : "";
+        const name = entry.team?.displayName;
+        // AC 米兰在意甲 / 欧战任何榜单中出现都高亮
+        const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
+        return `<tr class="${highlight}"><td><span class="rank ${zone}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+      }).join("");
+      // 降级区：倒数三名（榜单只展示前六，下方补充降级区填满空间）
+      const relegation = all.slice(-3).map((entry) => {
+        const rank = Number(numericStat(entry,"rank"));
+        const name = entry.team?.displayName;
+        const highlight = entry.team?.id === "103" ? " milan-row" : entry.team?.id === COMO_TEAM_ID ? " como-row" : "";
+        return `<div class="rel-row${highlight}"><span class="rank drop">${rank}</span><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div><span class="rel-gp">赛 ${esc(stat(entry,"gamesPlayed"))}</span><span class="rel-pts">${esc(stat(entry,"points"))} 分</span></div>`;
+      }).join("");
+      return `<div class="table-wrap"><table><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div><div class="relegation-block"><div class="rel-title">降级区<span>倒数三名 · ${esc(stat(all[all.length - 1],"gamesPlayed"))} 轮后</span></div>${relegation}</div>`;
+    }
+    // 欧战联赛阶段全量积分榜（36 队）：1–8 直接晋级十六强 / 9–24 附加赛 / 25–36 淘汰，三档着色。
+    function europeTableHTML(data) {
+      const entries = standingsEntries(data);
+      if (!entries.length) return emptyHTML("联赛阶段积分尚未发布。");
+      const sorted = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
+      const rows = sorted.map((entry) => {
+        const rank = Number(numericStat(entry,"rank"));
+        const zone = rank <= 8 ? "direct" : rank <= 24 ? "playoff" : "out";
+        const bar = rank <= 8 ? "ucl" : rank <= 24 ? "euro" : "drop";
+        const name = entry.team?.displayName;
+        const highlight = entry.team?.id === "103" ? " milan-row" : entry.team?.id === COMO_TEAM_ID ? " como-row" : "";
+        return `<tr class="zone-${zone}${highlight}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+      }).join("");
+      return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    // 俱乐部欧战全部场次（米兰欧联 / 科莫欧冠通用）：合并已赛（无 fixture 参数）与未赛（fixture=true）两个变体，按时间序对应第 1–8 轮。
+    function clubEuroList(past, future, teamLabel) {
+      const seen = new Set(); const events = [];
+      [past, future].forEach((data) => (data?.events || []).forEach((raw) => {
+        if (!raw || seen.has(String(raw.id))) return;
+        seen.add(String(raw.id)); events.push(parseEvent(raw));
+      }));
+      events.sort((a,b) => new Date(a.date) - new Date(b.date));
+      if (!events.length) return emptyHTML(`${teamLabel}本赛季欧战联赛阶段尚未开赛。`);
+      const rows = events.map((ev, index) => {
+        const round = `第 ${index + 1} 轮`;
+        const mid = ev.state === "pre"
+          ? `<span class="rm-score vs">vs</span><span>${round} · ${esc(formatTime(ev.date))}</span>`
+          : `<span class="rm-score">${esc(String(ev.home.score ?? "0"))} : ${esc(String(ev.away.score ?? "0"))}</span><span>${round} · ${ev.state === "in" ? "进行中" : "完场"} · ${esc(formatTime(ev.date))}</span>`;
+        return `<div class="round-match"><div class="rm-team rm-home"><span>${esc(zh(ev.home.name))}</span>${logo(ev.home.logo,ev.home.name)}</div><div class="rm-mid">${mid}</div><div class="rm-team">${logo(ev.away.logo,ev.away.name)}<span>${esc(zh(ev.away.name))}</span></div></div>`;
+      }).join("");
+      return `<div class="round-groups milan-list">${rows}</div>`;
+    }
+    function roundMatchRow(event) {
+      const started = event.state !== "pre";
+      const milan = event.home.id === "103" || event.away.id === "103";
+      const mid = started
+        ? `<span class="rm-score">${esc(String(event.home.score ?? "0"))} : ${esc(String(event.away.score ?? "0"))}</span><span>${event.state === "in" ? "进行中 · " : "完场 · "}${esc(formatTime(event.date))}</span>`
+        : `<span class="rm-score vs">vs</span><span>${esc(formatTime(event.date))}</span>`;
+      return `<div class="round-match${milan ? " milan-row" : ""}"><div class="rm-team rm-home"><span>${esc(zh(event.home.name))}</span>${logo(event.home.logo,event.home.name)}</div><div class="rm-mid">${mid}</div><div class="rm-team">${logo(event.away.logo,event.away.name)}<span>${esc(zh(event.away.name))}</span></div></div>`;
+    }
+    function roundGroupHTML(roundNo, events, tag) {
+      const dates = events.map((e) => e.date).sort();
+      const range = dates.length ? `${formatShortDay(dates[0])} – ${formatShortDay(dates[dates.length - 1])}` : "";
+      return `<div class="round-group"><div class="round-head"><b>第 ${roundNo} 轮</b><span class="round-tag">${esc(tag)}</span><span class="round-range">${esc(range)} · 前六球队 ${events.length} 场</span></div>${events.map(roundMatchRow).join("")}</div>`;
+    }
+    // 统一获取某队赛程（重试一次，ESPN 偶发 TLS 抖动）。
+    // futureOnly=true 仅返回未赛场次（俱乐部联赛轮次推算用）；false 返回全部（国家队与欧战全量用——国家队带 fixture=true 会返回空）。
+    async function fetchTeamSchedule(league, teamId, season, futureOnly = true) {
+      const url = `${ESPN}/site/v2/sports/soccer/${league}/teams/${teamId}/schedule?season=${season}${futureOnly ? "&fixture=true" : ""}`;
+      try { return await fetchJSON(url); } catch { try { return await fetchJSON(url); } catch { return null; } }
+    }
+
+    // 前六球队对阵：汇总前六球队各自联赛已赛 + 未赛全部场次，按“已赛场次 + 赛程序号”精确推算轮次。
+    // 本轮保留到下一轮开始的前一天：整轮完赛后仍带比分展示，直到下一轮开赛当天才切换。
+    async function loadTopSixFixtures(league, standings, containerId) {
+      const gpMap = gamesPlayedMap(standings);
+      const topSix = [...standingsEntries(standings)].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank")).slice(0,6);
+      const season = footballSeason();
+      const schedules = await Promise.all(topSix.flatMap((entry) => [fetchTeamSchedule(league, entry.team.id, season, false), fetchTeamSchedule(league, entry.team.id, season, true)]));
+      // 已赛场次按时间排序第 k 场（0 起）即第 k+1 轮；未赛第 k 场即第 GP+k+1 轮；两队同场取较大轮次兜底
+      const roundById = new Map();
+      topSix.forEach((entry, i) => {
+        const gp = gpMap[String(entry.team?.id)] ?? 0;
+        const past = (schedules[2 * i]?.events || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
+        const future = (schedules[2 * i + 1]?.events || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
+        past.forEach((raw, k) => { const id = String(raw.id), roundNo = k + 1; if (!roundById.has(id) || roundById.get(id) < roundNo) roundById.set(id, roundNo); });
+        future.forEach((raw, k) => { const id = String(raw.id), roundNo = gp + k + 1; if (!roundById.has(id) || roundById.get(id) < roundNo) roundById.set(id, roundNo); });
+      });
+      const seen = new Set(); const events = [];
+      for (const sched of schedules) {
+        for (const raw of (sched?.events || [])) {
+          const id = String(raw.id);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const ev = parseEvent(raw);
+          ev.round = roundById.get(id) || (gpMap[String(ev.home.id)] ?? 0) + 1;
+          events.push(ev);
+        }
+      }
+      const groups = new Map();
+      for (const ev of events) {
+        if (!groups.has(ev.round)) groups.set(ev.round, []);
+        groups.get(ev.round).push(ev);
+      }
+      const ordered = [...groups.entries()].sort((a,b) => a[0] - b[0]).map(([no,list]) => [no, list.sort((x,y) => new Date(x.date) - new Date(y.date))]);
+      // 下一轮 = 最早含未赛场次的轮次；本轮默认为其前一轮（完赛比分保留展示），直到下一轮开赛当天才切换
+      let nextIdx = ordered.findIndex(([,list]) => list.some((ev) => ev.state === "pre"));
+      if (nextIdx === -1) nextIdx = ordered.length - 1;
+      let curIdx = nextIdx - 1;
+      if (curIdx >= 0) {
+        const firstKick = new Date(ordered[nextIdx][1][0].date);
+        const kickDay = new Date(firstKick.getFullYear(), firstKick.getMonth(), firstKick.getDate());
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (today >= kickDay) curIdx = nextIdx;
+      }
+      if (curIdx < 0) curIdx = nextIdx;
+      const current = ordered[curIdx], next = ordered[curIdx + 1];
+      if (!current) { $(containerId).innerHTML = emptyHTML("前六球队联赛对阵尚未公布。"); return 0; }
+      $(containerId).innerHTML = roundGroupHTML(current[0],current[1],"本轮") + (next ? roundGroupHTML(next[0],next[1],"下一轮") : emptyHTML("下一轮赛程尚未公布。"));
+      return current[1].length + (next ? next[1].length : 0);
+    }
+    async function loadEPL() {
+      setStatus("epl-status","ESPN · 正在更新");
+      try {
+        const season = footballSeason();
+        const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/eng.1/standings?season=${season}`);
+        $("epl-table").innerHTML = footballTable(standings,"eng");
+        await loadTopSixFixtures("eng.1",standings,"epl-fixtures");
+        setStatus("epl-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+      } catch (error) {
+        $("epl-table").innerHTML = errorHTML("英超数据加载失败"); $("epl-fixtures").innerHTML = errorHTML("赛程加载失败"); setStatus("epl-status","ESPN · 更新失败","error"); throw error;
+      }
+    }
+    async function loadSerieA() {
+      setStatus("serie-status","ESPN · 正在更新");
+      try {
+        const season = footballSeason();
+        const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/ita.1/standings?season=${season}`);
+        $("serie-table").innerHTML = footballTable(standings,"ita");
+        await loadTopSixFixtures("ita.1",standings,"serie-fixtures");
+        setStatus("serie-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+      } catch (error) {
+        $("serie-table").innerHTML = errorHTML("意甲数据加载失败"); $("serie-fixtures").innerHTML = errorHTML("赛程加载失败"); setStatus("serie-status","ESPN · 更新失败","error"); throw error;
+      }
+    }
+
+    // ---------- 西甲 ----------
+    async function loadLaLiga() {
+      setStatus("laliga-status","ESPN · 正在更新");
+      try {
+        const season = footballSeason();
+        const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/esp.1/standings?season=${season}`);
+        $("laliga-table").innerHTML = footballTable(standings,"esp");
+        await loadTopSixFixtures("esp.1",standings,"laliga-fixtures");
+        setStatus("laliga-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+      } catch (error) {
+        $("laliga-table").innerHTML = errorHTML("西甲数据加载失败"); $("laliga-fixtures").innerHTML = errorHTML("赛程加载失败"); setStatus("laliga-status","ESPN · 更新失败","error"); throw error;
+      }
+    }
+
+    // ---------- 欧冠 / 欧联杯 ----------
+    const MILAN_TEAM_ID = "103";
+    const COMO_TEAM_ID = "2572";
+    async function loadUEFA() {
+      setStatus("uefa-status","ESPN · 正在更新");
+      try {
+        const season = footballSeason();
+        const [ucl,uel,milanPast,milanFuture,comoPast,comoFuture] = await Promise.all([
+          fetchJSON(`${ESPN}/v2/sports/soccer/uefa.champions/standings?season=${season}`),
+          fetchJSON(`${ESPN}/v2/sports/soccer/uefa.europa/standings?season=${season}`),
+          fetchTeamSchedule("uefa.europa",MILAN_TEAM_ID,season,false),
+          fetchTeamSchedule("uefa.europa",MILAN_TEAM_ID,season,true),
+          fetchTeamSchedule("uefa.champions",COMO_TEAM_ID,season,false),
+          fetchTeamSchedule("uefa.champions",COMO_TEAM_ID,season,true)
+        ]);
+        const uclCount = standingsEntries(ucl).length, uelCount = standingsEntries(uel).length;
+        $("ucl-table").innerHTML = uclCount ? europeTableHTML(ucl) : emptyHTML("欧冠联赛阶段积分尚未发布。");
+        $("uel-table").innerHTML = uelCount ? europeTableHTML(uel) : emptyHTML("欧联杯联赛阶段积分尚未发布。");
+        $("milan-uel").innerHTML = clubEuroList(milanPast,milanFuture,"AC 米兰");
+        $("como-ucl").innerHTML = clubEuroList(comoPast,comoFuture,"科莫");
+        setStatus("uefa-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 联赛阶段已更新`,"ok");
+      } catch (error) {
+        $("ucl-table").innerHTML = errorHTML("欧冠排名加载失败"); $("uel-table").innerHTML = errorHTML("欧联排名加载失败"); $("milan-uel").innerHTML = errorHTML("米兰欧联赛程加载失败"); $("como-ucl").innerHTML = errorHTML("科莫欧冠赛程加载失败"); setStatus("uefa-status","ESPN · 更新失败","error"); throw error;
+      }
+    }
+
+    // ---------- 意大利国家队 ----------
+    const ITALY_TEAM_ID = "162";
+    const INTL_COMP_NAMES = { "uefa.nations":"欧国联", "fifa.friendly":"国际友谊赛", "fifa.world":"世界杯", "uefa.euro":"欧洲杯", "fifa.worldq.uefa":"世预赛" };
+    const italyEventList = async (league, season) => {
+      // 国家队赛程：带 fixture=true 会返回空列表，需同时取"全量"与"仅未赛"两个变体并按 id 去重合并
+      const variants = await Promise.allSettled([
+        fetchTeamSchedule(league, ITALY_TEAM_ID, season, false),
+        fetchTeamSchedule(league, ITALY_TEAM_ID, season, true)
+      ]);
+      const seen = new Set(); const list = [];
+      variants.forEach((result) => {
+        if (result.status !== "fulfilled") return;
+        (result.value?.events || []).forEach((event) => {
+          if (event.id && !seen.has(String(event.id))) { seen.add(String(event.id)); list.push({ ...parseEvent(event), comp:league }); }
+        });
+      });
+      return list;
+    };
+    function renderItaly(upcoming, results) {
+      const nextBox = $("italy-next"), resBox = $("italy-results");
+      if (upcoming.length) {
+        const [first, ...rest] = upcoming;
+        const stageLabel = INTL_COMP_NAMES[first.comp] || "国家队赛事";
+        nextBox.innerHTML = `<div class="featured-match ita"><div class="featured-label">ITALY · NEXT MATCH · ${esc(stageLabel)}</div><div class="featured-teams"><div class="featured-team">${logo(first.home.logo,first.home.name)}${esc(zh(first.home.name))}</div><div class="versus">VS</div><div class="featured-team">${logo(first.away.logo,first.away.name)}${esc(zh(first.away.name))}</div></div><div class="featured-time">${esc(formatTime(first.date,true))}</div><div class="featured-venue">${esc(first.venue || "场地待确认")} · ${esc(first.detail || "未开赛")}</div>${watchLinksHTML("football")}</div>${rest.length ? `<div class="next-list">${rest.map((event) => `<div class="next-row"><span>${esc(zh(event.home.name))} vs ${esc(zh(event.away.name))}</span><span>${esc(formatTime(event.date))} · ${esc(INTL_COMP_NAMES[event.comp] || "")}</span></div>`).join("")}</div>` : ""}`;
+      } else {
+        nextBox.innerHTML = emptyHTML("官方尚未公布意大利队下一场比赛；赛程公布后刷新页面会自动显示。");
+      }
+      resBox.innerHTML = results.length ? results.map((event) => `<div class="italy-row"><div class="ir-team ir-home"><span class="${event.home.name === "Italy" ? "ita-side" : ""}">${esc(zh(event.home.name))}</span>${logo(event.home.logo,event.home.name)}</div><div class="ir-score">${esc(event.home.score || "—")} : ${esc(event.away.score || "—")}</div><div class="ir-team">${logo(event.away.logo,event.away.name)}<span class="${event.away.name === "Italy" ? "ita-side" : ""}">${esc(zh(event.away.name))}</span></div><div class="ir-meta">${esc(formatTime(event.date))} · ${esc(INTL_COMP_NAMES[event.comp] || "国家队赛事")}${event.venue ? ` · ${esc(event.venue)}` : ""}</div></div>`).join("") : emptyHTML("近期暂无已结束的国家队比赛。");
+    }
+    async function loadItaly() {
+      setStatus("italy-status","ESPN · 正在更新");
+      try {
+        const season = footballSeason();
+        const combos = [["uefa.nations",season],["uefa.nations",season + 1],["fifa.friendly",season],["fifa.friendly",season + 1]];
+        const settled = await Promise.allSettled(combos.map(([lg,se]) => italyEventList(lg,se)));
+        const seen = new Map();
+        settled.forEach((result) => { if (result.status === "fulfilled") result.value.forEach((event) => { if (event.id && !seen.has(event.id)) seen.set(event.id,event); }); });
+        const all = [...seen.values()];
+        if (!all.length) throw new Error("意大利队赛程数据为空");
+        const cutoff = Date.now() - 3 * 60 * 60 * 1000;
+        const upcoming = all.filter((event) => event.state !== "post" && new Date(event.date).getTime() >= cutoff).sort((a,b) => new Date(a.date) - new Date(b.date));
+        const results = all.filter((event) => event.state === "post").sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,4);
+        renderItaly(upcoming,results);
+        setStatus("italy-status",`ESPN · ${upcoming.length ? "已有下一场预告" : "暂无未来赛程"} / 近期赛果 ${results.length} 场`,upcoming.length || results.length ? "ok" : "");
+      } catch (error) {
+        $("italy-next").innerHTML = errorHTML("意大利队赛程加载失败"); $("italy-results").innerHTML = errorHTML("近期赛果加载失败"); setStatus("italy-status","ESPN · 更新失败","error"); throw error;
+      }
+    }
+
+    let u17Groups = {};
+    let u17Matches = [];
+    let activeGroup = "H";
+    const MANUAL_KEY = "matchday-u17-china-manual-v1";
+    function readManual() { try { return JSON.parse(localStorage.getItem(MANUAL_KEY) || "null"); } catch { return null; } }
+    function flagURL(side) { return side?.PictureUrl ? side.PictureUrl.replace("{format}","sq").replace("{size}","4") : ""; }
+    function computeU17Groups(matches) {
+      const groups = {};
+      const ensure = (group,side) => {
+        if (!side?.IdTeam) return;
+        groups[group] ||= {};
+        groups[group][side.IdTeam] ||= { id:side.IdTeam, name:side.ShortClubName || localized(side.TeamName), abbr:side.Abbreviation, flag:flagURL(side), played:0, wins:0, draws:0, losses:0, gf:0, ga:0, points:0 };
+      };
+      matches.filter((match) => localized(match.GroupName).startsWith("Group ")).forEach((match) => {
+        const group = localized(match.GroupName).replace("Group ","");
+        const home = match.Home, away = match.Away;
+        ensure(group,home); ensure(group,away);
+        if (match.MatchStatus !== 0 || !home?.IdTeam || !away?.IdTeam || match.HomeTeamScore == null || match.AwayTeamScore == null) return;
+        const h = groups[group][home.IdTeam], a = groups[group][away.IdTeam];
+        const hs = Number(match.HomeTeamScore), as = Number(match.AwayTeamScore);
+        h.played++; a.played++; h.gf += hs; h.ga += as; a.gf += as; a.ga += hs;
+        if (hs > as) { h.wins++; h.points += 3; a.losses++; }
+        else if (hs < as) { a.wins++; a.points += 3; h.losses++; }
+        else { h.draws++; a.draws++; h.points++; a.points++; }
+      });
+      return Object.fromEntries(Object.entries(groups).map(([group,teams]) => [group,Object.values(teams).sort((a,b) => b.points - a.points || (b.gf-b.ga) - (a.gf-a.ga) || b.gf - a.gf || a.name.localeCompare(b.name))]));
+    }
+    function renderU17Table() {
+      const teams = u17Groups[activeGroup] || [];
+      if (!teams.length) { $("u17-table").innerHTML = emptyHTML(`${activeGroup} 组暂无积分数据。`); return; }
+      const rows = teams.map((team,index) => `<tr class="${team.abbr === "CHN" ? "china-row" : ""}"><td><span class="rank ${index < 2 ? "ucl" : ""}">${index + 1}</span></td><td><div class="team-cell">${logo(team.flag,team.name,"flag")}<span>${esc(zh(team.name))} <small style="color:var(--muted)">${esc(team.abbr)}</small></span></div></td><td>${team.played}</td><td>${team.wins}</td><td>${team.draws}</td><td>${team.losses}</td><td>${team.gf}/${team.ga}</td><td>${team.gf-team.ga}</td><td class="points">${team.points}</td></tr>`).join("");
+      $("u17-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th>#</th><th>${esc(activeGroup)} 组球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>进/失</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      document.querySelectorAll(".group-tab").forEach((button) => button.classList.toggle("active",button.dataset.group === activeGroup));
+    }
+    function renderChinaNext() {
+      const official = u17Matches.filter((match) => {
+        if (match.MatchStatus === 0 || !match.Date || new Date(match.Date).getTime() < Date.now() - 3*60*60*1000) return false;
+        return match.Home?.Abbreviation === "CHN" || match.Away?.Abbreviation === "CHN";
+      }).sort((a,b) => new Date(a.Date) - new Date(b.Date))[0];
+      const manual = readManual();
+      let opponent = "", time = "", stage = "", note = "若官方尚未公布对阵，这里保持空白；赛程更新后会自动填入。", manualMode = false;
+      if (official) {
+        opponent = zh(official.Home?.Abbreviation === "CHN" ? official.Away?.ShortClubName : official.Home?.ShortClubName);
+        time = formatTime(official.Date,true); stage = `${localized(official.StageName)}${localized(official.GroupName) ? " · " + localized(official.GroupName) : ""}${official.Stadium ? " · " + localized(official.Stadium.Name) : ""}`;
+        note = "对阵来自 FIFA 官方赛程，刷新页面即可检查最新变化。";
+      } else if (manual && (manual.opponent || manual.time || manual.stage)) {
+        opponent = manual.opponent || ""; time = manual.time ? manual.time.replace("T"," ") : ""; stage = manual.stage || ""; manualMode = true;
+        note = "当前显示本机手动补充的信息；FIFA 官方对阵发布后会优先显示官方数据。";
+      }
+      $("china-opponent").textContent = opponent || "—"; $("china-time").textContent = time || "—"; $("china-stage").textContent = stage || "—";
+      ["china-opponent","china-time","china-stage"].forEach((id) => $(id).classList.toggle("blank-value",!$(id).textContent || $(id).textContent === "—"));
+      $("china-note").textContent = note;
+      const watch = $("china-watch");
+      if (opponent || manualMode) { watch.innerHTML = watchLinksHTML("u17"); watch.hidden = false; }
+      else { watch.innerHTML = ""; watch.hidden = true; }
+      if (manualMode) { $("manual-opponent").value = manual.opponent || ""; $("manual-time").value = manual.time || ""; $("manual-stage").value = manual.stage || ""; }
+    }
+    async function loadU17() {
+      setStatus("u17-status","FIFA · 正在更新");
+      try {
+        const seasonsData = await fetchJSON(`${FIFA}/seasons?idCompetition=102&language=en&count=100`);
+        const seasons = (seasonsData.Results || []).filter((season) => season.IdCompetition === "102").sort((a,b) => new Date(b.StartDate) - new Date(a.StartDate));
+        const now = Date.now();
+        const season = seasons.find((item) => new Date(item.StartDate).getTime() <= now && now <= new Date(item.EndDate).getTime() + 86400000) || seasons.find((item) => new Date(item.StartDate).getTime() <= now) || seasons[0];
+        if (!season) throw new Error("未找到 U17 赛季");
+        const matchesData = await fetchJSON(`${FIFA}/calendar/matches?idCompetition=102&idSeason=${season.IdSeason}&language=en&count=200`);
+        u17Matches = matchesData.Results || []; u17Groups = computeU17Groups(u17Matches);
+        if (!u17Groups[activeGroup]) activeGroup = Object.keys(u17Groups).sort()[0] || "H";
+        $("group-tabs").innerHTML = Object.keys(u17Groups).sort((a,b) => a.localeCompare(b)).map((group) => `<button class="group-tab" data-group="${esc(group)}" type="button" aria-label="${esc(group)} 组">${esc(group)}</button>`).join("");
+        document.querySelectorAll(".group-tab").forEach((button) => button.addEventListener("click",() => { activeGroup = button.dataset.group; renderU17Table(); }));
+        renderU17Table(); renderChinaNext(); renderU17Bracket();
+        setStatus("u17-status",`FIFA · ${localized(season.Name).replace("FIFA U-17 World Cup ","") || season.IdSeason} 已更新`,"ok");
+      } catch (error) {
+        $("u17-table").innerHTML = errorHTML("U17 数据加载失败"); $("group-tabs").innerHTML = ""; $("u17-bracket").innerHTML = errorHTML("淘汰赛对阵加载失败"); renderChinaNext(); setStatus("u17-status","FIFA · 更新失败","error"); throw error;
+      }
+    }
+
+    // ---------- U17 淘汰赛对阵图 ----------
+    const KO_ROUND_ORDER = ["Round of 32","Round of 16","Quarter-final","Semi-final","Final","Bronze final"];
+    const KO_ROUND_CN = { "Round of 32":"1/16 决赛","Round of 16":"1/8 决赛","Quarter-final":"1/4 决赛","Semi-final":"半决赛","Final":"决赛","Bronze final":"季军赛" }; // 保留供文案使用
+    const koStage = (match) => {
+      const names = (match.StageName || []).map((x) => String(x.Description || ""));
+      return KO_ROUND_ORDER.find((round) => names.some((n) => n === round || n.toLowerCase() === round.toLowerCase())) || null;
+    };
+    const koSide = (side) => side ? (side.ShortClubName || localized(side.TeamName) || "") : "";
+    function koMatchHTML(match) {
+      const home = match.Home, away = match.Away;
+      const hName = koSide(home), aName = koSide(away);
+      const hFlag = flagURL(home), aFlag = flagURL(away);
+      const hs = match.HomeTeamScore, as = match.AwayTeamScore;
+      const hp = match.HomeTeamPenaltyScore, ap = match.AwayTeamPenaltyScore;
+      const played = hs != null && as != null && String(hs) !== "" && String(as) !== "";
+      const live = match.MatchStatus !== 0 && match.MatchStatus !== 1;
+      const teamRow = (side, name, flag, score, otherScore) => {
+        const win = played && Number(score) > Number(otherScore);
+        const label = name ? `<span${/待定|Winner|Loser/i.test(name) ? ' class="tbd"' : ""}>${esc(zh(name))}</span>` : `<span class="tbd">待定</span>`;
+        return `<div class="ko-team-row"><span class="ko-team-name">${logo(flag,zh(name),"flag")}${label}</span><span class="ko-team-score ${win ? "win" : ""}">${played ? esc(score) : "–"}</span></div>`;
+      };
+      const when = match.Date ? formatTime(match.Date) : "时间待定";
+      const pens = played && hp != null && ap != null && String(hp) !== "" && String(ap) !== "" ? ` · 点球 ${esc(hp)}:${esc(ap)}` : "";
+      const statusTag = played ? `<span class="ko-done-tag">完赛</span>` : live ? `<span class="ko-live">LIVE</span>` : "";
+      return `<article class="ko-match ${live ? "is-live" : played ? "is-done" : ""}">
+        ${teamRow(home,hName,hFlag,hs,as)}
+        ${teamRow(away,aName,aFlag,as,hs)}
+        <div class="ko-meta">${statusTag}${esc(when)}${pens}</div>
+      </article>`;
+    }
+    // 组织架构图式对阵树：左半区从 1/16 决赛汇合到半决赛，右半区镜像，决赛居中，季军赛挂中央下方。
+    function renderU17Bracket() {
+      const knockout = u17Matches.filter((match) => koStage(match)).sort((a,b) => new Date(a.Date || 0) - new Date(b.Date || 0) || String(a.IdMatch || "").localeCompare(String(b.IdMatch || "")));
+      if (!knockout.length) { $("u17-bracket").innerHTML = emptyHTML("淘汰赛对阵尚未由 FIFA 官方公布；小组赛结束后此区域会自动显示对阵图与比分。"); $("u17-ko-label").textContent = "待官方公布"; return; }
+      const rounds = {};
+      knockout.forEach((match) => { const stage = koStage(match); (rounds[stage] = rounds[stage] || []).push(match); });
+      // 树层级：1/16 决赛 → 1/8 → 1/4 → 半决赛 → 决赛；父节点(下一轮)的子节点按 序号 2i / 2i+1 配对
+      const levels = ["Round of 32","Round of 16","Quarter-final","Semi-final"];
+      const node = (level, index, mirrored) => {
+        const match = (rounds[levels[level]] || [])[index];
+        if (!match) return "";
+        if (level === 0) return `<div class="bkid">${koMatchHTML(match)}</div>`;
+        const left = node(level - 1, index * 2, mirrored);
+        const right = node(level - 1, index * 2 + 1, mirrored);
+        if (!left && !right) return `<div class="bkid">${koMatchHTML(match)}</div>`;
+        return `<div class="bnode${mirrored ? " rev" : ""}"><div class="bkids">${left}${right}</div><div class="bparent">${koMatchHTML(match)}</div></div>`;
+      };
+      const finalMatch = (rounds["Final"] || [])[0];
+      const bronzeMatch = (rounds["Bronze final"] || [])[0];
+      const leftHalf = node(3, 0, false);
+      const rightHalf = node(3, 1, true);
+      if (!leftHalf && !rightHalf) { $("u17-bracket").innerHTML = emptyHTML("淘汰赛对阵尚未公布。"); return; }
+      const center = `<div class="bcenter">${finalMatch ? `<div class="final-wrap"><span class="final-tag">决赛</span>${koMatchHTML(finalMatch)}</div>` : ""}${bronzeMatch ? `<div class="final-wrap"><span class="final-tag bronze-tag">季军赛</span>${koMatchHTML(bronzeMatch)}</div>` : ""}</div>`;
+      $("u17-bracket").innerHTML = `<div class="bracket-scroll"><div class="bracket-root"><div class="bhalf">${leftHalf}</div>${center}<div class="bhalf rev">${rightHalf}</div></div></div>`;
+      const finalMatchData = knockout.find((m) => koStage(m) === "Final");
+      $("u17-ko-label").textContent = finalMatchData ? `决赛 ${formatTime(finalMatchData.Date)}（北京时间）· 两侧 1/16 决赛向中间汇合，可左右滑动` : "两侧 1/16 决赛向中间汇合 · 可左右滑动";
+    }
+
+    function nbaTable(data,conference) {
+      const group = (data.children || []).find((item) => item.name === conference);
+      const entries = [...(group?.standings?.entries || [])].sort((a,b) => numericStat(a,"playoffSeed") - numericStat(b,"playoffSeed"));
+      if (!entries.length) return emptyHTML("当前分区排名尚未发布。");
+      const rows = entries.map((entry) => {
+        const seed = numericStat(entry,"playoffSeed"); const name = entry.team?.displayName; if (entry.team?.id) NBA_TEAM_INDEX[entry.team.id] = entry;
+        const zone = seed <= 6 ? "playoff" : seed <= 10 ? "playin" : "";
+        return `<tr><td><span class="rank ${zone}">${seed}</span></td><td><div class="team-cell clickable" data-nba-team="${esc(entry.team?.id || "")}" role="button" tabindex="0" title="点击查看球员薪资与合同">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"winPercent"))}</td><td>${esc(stat(entry,"gamesBehind"))}</td></tr>`;
+      }).join("");
+      return `<div class="table-wrap"><table><thead><tr><th>#</th><th>球队</th><th>胜</th><th>负</th><th>胜率</th><th>胜差</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    // 明日腾讯免费转播名单（客场, 主场，ESPN 英文名）。名单外场次一律不带观赛入口。
+    const NBA_FREE_TOMORROW = [["Indiana Pacers","Chicago Bulls"]];
+    const isNBAFreeTomorrow = (event) => NBA_FREE_TOMORROW.some(([away,home]) => event.away?.name === away && event.home?.name === home || event.home?.name === away && event.away?.name === home);
+    function nbaGamesHTML(events,dayKey,tomorrow = false,trips = null) {
+      if (!events.length) return emptyHTML(`${prettyDateKey(dayKey)}（北京时间）${tomorrow ? "暂无比赛安排。" : "暂无 NBA 比赛。"}`);
+      // 连续客场：trips 为 Map(teamId -> Map(gameId -> 连续客场段长度))，由球队完整赛季赛程推算
+      const runOf = (event, teamId) => (trips?.get(String(teamId))?.get(String(event.id))) || 1;
+      const stripEntries = []; const seenTeams = new Set();
+      events.forEach((ev) => {
+        const id = ev.away?.id;
+        if (!id || seenTeams.has(id)) return;
+        seenTeams.add(id);
+        const run = runOf(ev,id);
+        if (run >= 2) stripEntries.push(`${esc(zh(ev.away.name))} ${run} 连客`);
+      });
+      const strip = stripEntries.length ? `<div class="roadtrip-strip">✈️ 连续客场提示：${stripEntries.join(" · ")}</div>` : "";
+      // 观赛入口规则：明日仅腾讯免费转播名单内的场次显示（腾讯入口）；当日仅进行中 / 未开赛的比赛显示，已结束的比赛不再显示。
+      return `${strip}<div class="game-grid">${events.map((event) => {
+        const show = tomorrow ? isNBAFreeTomorrow(event) : event.state !== "post";
+        const type = tomorrow ? "nbaFree" : "nba";
+        const awayRun = runOf(event,event.away?.id);
+        return `<article class="game-card"><div class="game-time">${esc(formatTime(event.date))} · ${esc(event.detail || "未开赛")}</div><div class="game-team"><span><span class="venue-tag">客</span>${logo(event.away.logo,event.away.name)}${esc(zh(event.away.name))}</span>${awayRun >= 2 ? `<span class="roadtrip-tag" title="该队处于连续客场段（含本场，共 ${awayRun} 场），来源：球队赛季赛程">✈ ${awayRun} 连客</span>` : ""}<span class="game-score">${esc(event.away.score)}</span></div><div class="game-team"><span><span class="venue-tag home">主</span>${logo(event.home.logo,event.home.name)}${esc(zh(event.home.name))}</span><span class="game-score">${esc(event.home.score)}</span></div>${show ? watchLinksHTML(type) : ""}</article>`;
+      }).join("")}</div>`;
+    }
+    const nbaMoney = (value) => `$${new Intl.NumberFormat("en-US").format(Math.round(value))}`;
+    const nbaMoneyM = (value) => `$${new Intl.NumberFormat("en-US",{maximumFractionDigits:2,minimumFractionDigits:2}).format(value/1e6)}M`;
+    // 合同标签：客观字段来自 ESPN 合同数据；"量级"分档按本季工资金额划分（非官方签约类型）。
+    function nbaContractTags(c) {
+      if (!c || !c.salary) return `<span class="ctag muted">工资未公布</span>`;
+      const tags = [];
+      if (c.salary >= 30000000) tags.push(`<span class="ctag tier-top" title="2026-27 工资达到顶薪量级（按金额分档）">顶薪量级</span>`);
+      else if (c.salary >= 12000000) tags.push(`<span class="ctag" title="按 2026-27 工资金额分档">中产量级</span>`);
+      else if (c.salary < 3300000) tags.push(`<span class="ctag tier-min" title="按 2026-27 工资金额分档">底薪量级</span>`);
+      if (c.yearsRemaining) tags.push(`<span class="ctag">剩余 ${c.yearsRemaining} 年</span>`);
+      if (c.optionType === 1) tags.push(`<span class="ctag">含球员选项</span>`);
+      if (c.optionType === 2) tags.push(`<span class="ctag">含球队选项</span>`);
+      if (c.minimumSalaryException) tags.push(`<span class="ctag">底薪特例签约</span>`);
+      if (c.poisonPillProvision?.active) tags.push(`<span class="ctag">毒药丸条款</span>`);
+      if (c.baseYearCompensation?.active) tags.push(`<span class="ctag">BYC 限制</span>`);
+      if (c.tradeKicker?.active) tags.push(`<span class="ctag">交易补偿 ${Math.round((c.tradeKicker.percentage || 0) * 100)}%</span>`);
+      if (c.unsignedForeignPick) tags.push(`<span class="ctag">未签约海外选秀权</span>`);
+      return tags.join("") || `<span class="ctag muted">标准合同</span>`;
+    }
+    function nbaScaleHTML(total) {
+      const min = Math.min(80e6, Math.floor(total / 1e7) * 1e7 - 1e7), max = 235e6;
+      const pos = (v) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
+      const bar = `linear-gradient(90deg, #bfe8d4 0% ${pos(NBA_CAPS.cap)}%, #f6e7ab ${pos(NBA_CAPS.cap)}% ${pos(NBA_CAPS.tax)}%, #f6d9a8 ${pos(NBA_CAPS.tax)}% ${pos(NBA_CAPS.apron1)}%, #f2c49a ${pos(NBA_CAPS.apron1)}% ${pos(NBA_CAPS.apron2)}%, #eeb0a0 ${pos(NBA_CAPS.apron2)}% 100%)`;
+      const marks = [["工资帽",NBA_CAPS.cap],["奢侈税线",NBA_CAPS.tax],["第一土豪线",NBA_CAPS.apron1],["第二土豪线",NBA_CAPS.apron2]].map(([label,v]) => `<span class="mark" style="left:${pos(v)}%"><small>${label}<br>${nbaMoneyM(v)}</small></span>`).join("");
+      return `<div class="sm-scale" style="background:${bar}">${marks}<span class="total-pin" style="left:${pos(total)}%"><small>本队 ${nbaMoneyM(total)}</small></span></div>`;
+    }
+    function renderNBASalaryModal(roster, entry) {
+      const rows = (roster.athletes || []).map((a) => ({ a, salary:(a.contract || {}).salary || 0 })).sort((x,y) => y.salary - x.salary);
+      if (!rows.length) { $("sm-body").innerHTML = errorHTML("该队暂无在册球员数据。"); return; }
+      const total = rows.reduce((s,x) => s + x.salary, 0);
+      const missing = rows.filter((x) => !x.salary).length;
+      const overCap = total - NBA_CAPS.cap, overTax = total - NBA_CAPS.tax;
+      const deltaCap = overCap >= 0 ? `<span class="cap-delta over">超工资帽 ${nbaMoneyM(Math.abs(overCap))}</span>` : `<span class="cap-delta under">低于工资帽 ${nbaMoneyM(Math.abs(overCap))}</span>`;
+      const deltaTax = overTax >= 0 ? `<span class="cap-delta over">已超奢侈税线 ${nbaMoneyM(Math.abs(overTax))}</span>` : `<span class="cap-delta under">距奢侈税线 ${nbaMoneyM(Math.abs(overTax))}</span>`;
+      const tableRows = rows.map((x) => {
+        const a = x.a, c = a.contract || null;
+        return `<tr><td>${esc(String(a.jersey || "—"))}</td><td><div class="player-cell">${logo(a.headshot?.href,a.displayName)}<span>${esc(a.displayName || "—")}</span></div></td><td>${esc((a.position || {}).abbreviation || "—")}</td><td>${a.age ?? "—"}</td><td class="points">${c?.salary ? nbaMoney(c.salary) : "未公布"}</td><td>${nbaContractTags(c)}</td></tr>`;
+      }).join("");
+      $("sm-body").innerHTML = `
+        <div class="sm-summary">
+          <div class="sm-total">
+            <div class="eyebrow">TEAM SALARY · 2026-27</div>
+            <div class="num">${nbaMoney(total)}</div>
+            <div class="cap-line">在册 ${rows.length} 人${missing ? ` · ${missing} 人工资未公布` : " · 合同数据完整"}<br>${deltaCap}　${deltaTax}</div>
+          </div>
+          <div class="sm-scale-wrap">
+            ${nbaScaleHTML(total)}
+            <p class="sm-scale-legend">色带由浅到深：低于工资帽 → 帽上但未到税线 → 超税线 → 超第一土豪线 → 超第二土豪线。工资帽 / 奢侈税线 / 土豪线为 ${esc(NBA_CAPS.note)}。</p>
+          </div>
+        </div>
+        <div class="table-wrap sm-table"><table><thead><tr><th>#</th><th>球员</th><th>位置</th><th>年龄</th><th>2026-27 工资</th><th>合同</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+        <p class="sm-note">薪资与合同数据来自 ESPN 公开接口（${rows.length} 名在册球员）；未公布工资的球员不计入总额，球队实际薪资支出可能更高，且不含已离队球员的延伸工资。合同标签中的"量级"按本季工资金额划分，仅供参考，具体合同类型以官方合同登记为准。工资帽与土豪线数据来源：${esc(NBA_CAPS.note)}。</p>`;
+    }
+    async function openNBASalary(teamId) {
+      const entry = NBA_TEAM_INDEX[teamId];
+      const team = entry?.team || {};
+      const img = $("sm-logo");
+      const logoURL = team.logos?.[0]?.href || "";
+      img.hidden = !logoURL; if (logoURL) img.src = logoURL;
+      $("sm-title").textContent = `${zh(team.displayName || "")} · 球员薪资与合同`;
+      $("sm-sub").textContent = "2026-27 赛季 · 点击排名表球队名称可随时切换";
+      $("sm-body").innerHTML = `<div class="loading-box">正在读取球员薪资…</div>`;
+      $("salary-modal").hidden = false; document.body.classList.add("modal-open");
+      try {
+        const roster = await fetchJSON(`${ESPN_SITE}/teams/${teamId}/roster`, 30000);
+        renderNBASalaryModal(roster, entry);
+      } catch {
+        $("sm-body").innerHTML = errorHTML("薪资数据加载失败，请稍后重试。");
+      }
+    }
+    function closeNBASalary() { $("salary-modal").hidden = true; document.body.classList.remove("modal-open"); }
+    async function loadNBA() {
+      setStatus("nba-status","ESPN · 正在更新");
+      try {
+        const season = nbaSeason(); const today = dateKey(); const yesterday = shiftDateKey(today,-1); const tomorrow = shiftDateKey(today,1);
+        const [standings,...boards] = await Promise.all([
+          fetchJSON(`${ESPN}/v2/sports/basketball/nba/standings?season=${season}`),
+          fetchJSON(`${ESPN}/site/v2/sports/basketball/nba/scoreboard?dates=${yesterday}&limit=100`),
+          fetchJSON(`${ESPN}/site/v2/sports/basketball/nba/scoreboard?dates=${today}&limit=100`),
+          fetchJSON(`${ESPN}/site/v2/sports/basketball/nba/scoreboard?dates=${tomorrow}&limit=100`)
+        ]);
+        const unique = new Map(); boards.flatMap((board) => board.events || []).forEach((event) => unique.set(event.id,event));
+        const allGames = [...unique.values()].map(parseEvent);
+        const games = allGames.filter((event) => dateKey(new Date(event.date)) === today).sort((a,b) => new Date(a.date) - new Date(b.date));
+        const tomorrowGames = allGames.filter((event) => dateKey(new Date(event.date)) === tomorrow).sort((a,b) => new Date(a.date) - new Date(b.date));
+        // 连续客场提示：对今日 / 明日参赛的每支球队拉取完整赛季赛程，计算包含其当场的连续客场段长度
+        const isAwayGame = (raw, teamId) => (raw.competitions?.[0]?.competitors || []).some((c) => String(c.team?.id) === String(teamId) && c.homeAway === "away");
+        const tripTeams = [...new Set([...games,...tomorrowGames].flatMap((ev) => [ev.home?.id,ev.away?.id]).filter(Boolean))];
+        const trips = new Map();
+        await Promise.all(tripTeams.map(async (teamId) => {
+          try {
+            const sched = await fetchJSON(`${ESPN}/site/v2/sports/basketball/nba/teams/${teamId}/schedule?season=${season}`);
+            const list = (sched.events || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
+            const idxById = new Map(list.map((raw,idx) => [String(raw.id),idx]));
+            const runs = new Map();
+            [...games,...tomorrowGames].filter((ev) => ev.away?.id === teamId || ev.home?.id === teamId).forEach((ev) => {
+              const idx = idxById.get(String(ev.id));
+              let run = 1;
+              if (idx != null) {
+                let lo = idx, hi = idx;
+                while (lo > 0 && isAwayGame(list[lo - 1],teamId)) lo--;
+                while (hi < list.length - 1 && isAwayGame(list[hi + 1],teamId)) hi++;
+                run = hi - lo + 1;
+              }
+              if (run >= 2) runs.set(String(ev.id),run);
+            });
+            if (runs.size) trips.set(String(teamId),runs);
+          } catch { /* 单队赛程拉取失败则该队不显示连客提示，不影响其余 */ }
+        }));
+        $("nba-east").innerHTML = nbaTable(standings,"Eastern Conference"); $("nba-west").innerHTML = nbaTable(standings,"Western Conference"); $("nba-games").innerHTML = nbaGamesHTML(games,today,false,trips); $("nba-tomorrow").innerHTML = nbaGamesHTML(tomorrowGames,tomorrow,true,trips); $("nba-date-label").textContent = prettyDateKey(today); $("nba-tomorrow-label").textContent = prettyDateKey(tomorrow);
+        setStatus("nba-status",`ESPN · ${season - 1}/${String(season).slice(-2)} 赛季已更新`,"ok");
+      } catch (error) {
+        $("nba-east").innerHTML = errorHTML("东部排名加载失败"); $("nba-west").innerHTML = errorHTML("西部排名加载失败"); $("nba-games").innerHTML = errorHTML("今日对阵加载失败"); $("nba-tomorrow").innerHTML = errorHTML("明日对阵加载失败"); setStatus("nba-status","ESPN · 更新失败","error"); throw error;
+      }
+    }
+
+    // ---------- 德甲乒乓球 / 杜塞尔多夫 / 樊振东 ----------
+    const DUS_ID = "51a2bbfe-4158-447c-8515-53c830df44a8";
+    const FAN_ID = "bc154694-5ffc-4d35-9619-ff68a8a66825";
+    const TTBL_TEAM_NAMES = {
+      "51a2bbfe-4158-447c-8515-53c830df44a8":"杜塞尔多夫","3146fcf3-b731-4639-9b3a-d24f010ad613":"萨尔布吕肯",
+      "7b035960-6002-4e57-94e6-f73a057a3fe4":"云达不来梅","966eb2c4-9970-41a8-93e9-b235eb5b2a14":"奥克森豪森",
+      "0f6444ae-5f99-4ab3-bd1d-22fd80721530":"米尔豪森","3df1bc6d-0f85-42a4-8438-624359e5e479":"巴特洪堡",
+      "55803118-289f-416c-92cc-61c1b5cfcd3f":"多特蒙德","5f1971dd-48d5-4810-9fdf-d817005ec9b0":"富尔达-马伯采尔",
+      "53d1dd63-865b-4d7e-aa62-49ea1c2d361b":"贝格诺伊施塔特","368d37d9-46a2-43a3-9d29-eb783e0de592":"格伦察乌",
+      "a5251614-e7fb-4ef0-8645-8d6005d9c6e1":"巴特柯尼希斯霍芬","8eb9b359-8255-4e48-b543-ab5b243d6c51":"格伦韦特斯巴赫"
+    };
+    const ttblTeam = (id, fallback) => TTBL_TEAM_NAMES[id] || fallback || "—";
+    const ttblWhen = (ts) => { if (!ts) return "待定"; const n = Number(ts); const date = n > 1e12 ? new Date(n) : new Date(n * 1000); return formatTime(date.toISOString(),true); };
+    // 内置快照：数据来自 TTBL 官方 _next/data 结构化数据，核实于 2026-11-27。
+    // 仅当所有公共代理实时请求都失败时作为降级显示，并在界面明确标注。
+    const TTBL_SNAPSHOT = {
+      verifiedAt: "2026-11-27",
+      next: { home:"TTC RhönSprudel Fulda-Maberzell", away:"Borussia Düsseldorf", homeId:"5f1971dd-48d5-4810-9fdf-d817005ec9b0", awayId:DUS_ID, timeStamp:1797179400, venue:"Hubtex-Arena", gameday:10 },
+      upcoming: [
+        { home:"Borussia Düsseldorf", away:"TTF Liebherr Ochsenhausen", homeId:DUS_ID, awayId:"966eb2c4-9970-41a8-93e9-b235eb5b2a14", timeStamp:1797771600, gameday:11 },
+        { home:"Borussia Düsseldorf", away:"TTC OE Clarity-Tel.Syst.Bad Homburg", homeId:DUS_ID, awayId:"3df1bc6d-0f85-42a4-8438-624359e5e479", timeStamp:1799172000, gameday:12 }
+      ],
+      last: {
+        home:"1. FC Saarbrücken-TT", away:"Borussia Düsseldorf", homeId:"3146fcf3-b731-4639-9b3a-d24f010ad613", awayId:DUS_ID, timeStamp:1795357800, venue:"SWT Arena Trier",
+        homeGames:1, awayGames:3, homeSets:7, awaySets:10, homeBalls:159, awayBalls:164,
+        games: [
+          { index:1, homePlayer:"Patrick Franziska", awayPlayer:"Anton Källberg", homeSets:2, awaySets:3, sets:[[10,12],[11,6],[11,9],[7,11],[7,11]] },
+          { index:2, homePlayer:"Eduard Ionescu", awayPlayer:"Zhendong Fan", homeSets:3, awaySets:1, sets:[[11,9],[11,8],[8,11],[11,8]] },
+          { index:3, homePlayer:"Alvaro Robles", awayPlayer:"Kanak Jha", homeSets:2, awaySets:3, sets:[[11,8],[11,2],[9,11],[7,11],[8,11]] },
+          { index:4, homePlayer:"Patrick Franziska", awayPlayer:"Zhendong Fan", homeSets:0, awaySets:3, sets:[[12,14],[7,11],[7,11]] },
+          { index:5, homePlayer:"双打", awayPlayer:"未进行", inactive:true, sets:[] }
+        ]
+      }
+    };
+    function isFan(nameOrId) { return /Zhendong Fan|樊振东/i.test(String(nameOrId || "")) || String(nameOrId) === FAN_ID; }
+    function renderTTBL(data, snapshotMode) {
+      const next = data.next, upcoming = data.upcoming || [], last = data.last;
+      if (!next) {
+        $("ttbl-next").innerHTML = emptyHTML("杜塞尔多夫下一场联赛赛程尚未公布，官方发布后刷新即可填入。");
+        $("ttbl-upcoming").innerHTML = emptyHTML("暂无更多已公布轮次。");
+      } else {
+        const homeCN = ttblTeam(next.homeId, next.home), awayCN = ttblTeam(next.awayId, next.away);
+        const dusIsAway = next.awayId ? next.awayId === DUS_ID : /Düsseldorf/i.test(next.away);
+        $("ttbl-next").innerHTML = `<div class="ttbl-next-card"><div class="tn-label">NEXT BUNDESLIGA MATCH · 第 ${next.gameday || "—"} 轮</div><div class="tn-vs">${esc(homeCN)}<span>vs</span>${esc(awayCN)}</div><div class="tn-time">${esc(ttblWhen(next.timeStamp))}</div><div class="tn-meta">${dusIsAway ? "客场作战" : "主场作战"} · ${esc(next.venue || "场地待确认")}（北京时间）</div>${watchLinksHTML("ttbl")}</div>${snapshotMode ? `<p class="snapshot-note">当前显示已核实快照（${esc(data.verifiedAt)}）。TTBL 官网未开放跨域，实时刷新需公共代理可用；点击“立即刷新”会重试。</p>` : ""}`;
+        $("ttbl-upcoming").innerHTML = upcoming.length ? upcoming.map((m) => `<div class="ttbl-upcoming-row"><span>${esc(ttblTeam(m.homeId,m.home))} vs ${esc(ttblTeam(m.awayId,m.away))}</span><span>${esc(ttblWhen(m.timeStamp))}</span></div>`).join("") : emptyHTML("暂无更多已公布轮次。");
+      }
+      $("ttbl-next-label").textContent = "Borussia Düsseldorf";
+      if (!last) { $("ttbl-last").innerHTML = emptyHTML("暂无上一场比赛数据。"); return; }
+      const lHome = ttblTeam(last.homeId,last.home), lAway = ttblTeam(last.awayId,last.away);
+      const head = `<div class="ttbl-match-head"><div class="tmh-score"><span>${esc(lHome)}</span><b>${last.homeGames} : ${last.awayGames}</b><span>${esc(lAway)}</span></div><div class="tmh-meta">${esc(ttblWhen(last.timeStamp))} · ${esc(last.venue || "场地待确认")}　|　总局分 ${last.homeSets}:${last.awaySets}　总小分 ${last.homeBalls}:${last.awayBalls}　|　樊振东效力 ${esc(lAway)}</div></div>`;
+      let fanWins = 0, fanLosses = 0;
+      const games = (last.games || []).map((g) => {
+        const fanHome = isFan(g.homePlayer), fanAway = isFan(g.awayPlayer), fan = fanHome || fanAway;
+        if (g.inactive) return `<div class="game-detail inactive"><div class="gd-head"><span class="gd-index">第 ${g.index} 盘</span><span class="gd-result" style="color:var(--muted);font-size:11px">双打未进行</span></div><div class="gd-players" style="color:var(--muted)">${esc(g.homePlayer)}<span class="v">vs</span>${esc(g.awayPlayer)}</div></div>`;
+        const hName = fanHome ? `<span class="fan-name">樊振东</span>` : esc(g.homePlayer);
+        const aName = fanAway ? `<span class="fan-name">樊振东</span>` : esc(g.awayPlayer);
+        // 樊振东出场时，比分与每局小分统一换算为「樊振东 : 对手」视角
+        const fanSets = fanHome ? g.homeSets : g.awaySets;
+        const oppSets = fanHome ? g.awaySets : g.homeSets;
+        if (fan) { if (fanSets > oppSets) fanWins++; else fanLosses++; }
+        const resultText = fan
+          ? `${fanSets} : ${oppSets} <span class="sn-result-tag ${fanSets > oppSets ? "win" : "lose"}">${fanSets > oppSets ? "胜" : "负"}</span>`
+          : `${g.homeSets} : ${g.awaySets}`;
+        const chips = (g.sets || []).map((s,i) => {
+          const fs = fanHome ? s[0] : s[1], os = fanHome ? s[1] : s[0];
+          const won = fan ? fs > os : false;
+          const shown = fan ? `${fs}:${os}` : `${s[0]}:${s[1]}`;
+          return `<span class="set-chip ${fan ? (won ? "win" : "lose") : ""}"><span class="lbl">第${i+1}局</span>${esc(shown)}</span>`;
+        }).join("");
+        return `<div class="game-detail ${fan ? "fan" : ""}"><div class="gd-head"><span class="gd-index">第 ${g.index} 盘${fan ? '<span class="fan-tag">樊振东</span>' : ""}</span><span class="gd-result">${resultText}</span></div><div class="gd-players">${hName}<span class="v">vs</span>${aName}</div>${fan ? '<div class="gd-players" style="color:var(--muted);font-size:10px;margin-top:4px">比分为樊振东 : 对手视角</div>' : ""}<div class="set-list">${chips}</div></div>`;
+      }).join("");
+      const summary = (fanWins + fanLosses) ? `<div class="ttbl-match-head" style="margin-bottom:12px;background:#eef7f1;border-color:#b6d8c5"><div class="tmh-score" style="font-size:12px"><span>樊振东本场出场 ${fanWins + fanLosses} 盘</span><b style="font-size:15px;color:var(--green)">${fanWins} 胜 ${fanLosses} 负</b></div></div>` : "";
+      $("ttbl-last").innerHTML = head + summary + games;
+      $("ttbl-last-label").textContent = `樊振东 ${fanWins} 胜 ${fanLosses} 负 · 逐局小分`;
+    }
+    // 实时解析 TTBL _next/data JSON：并行探测赛程轮次 + 上一场逐盘详情。
+    // 全部请求走公共代理，超时短、失败即跳过，整体控制在数秒内。
+    async function loadTTBLLive() {
+      const season = "2026-2027";
+      const buildId = "hc7kBATE-_DwLE4jGFy68";
+      const nd = (path) => `${TTBL}/_next/data/${buildId}/${path}.json`;
+      // 并行探测第 8~13 轮（第 9 轮为最近已结束，10+ 为未来赛程）
+      const gds = [8,9,10,11,12,13];
+      const settled = await Promise.allSettled(gds.map((gd) => fetchTTBLJson(nd(`bundesliga/gameschedule/${season}/${gd}/all`), true)));
+      let next = null; const upcoming = []; let lastMatchId = null, lastGameday = null;
+      const teamNames = {};
+      settled.forEach((res, i) => {
+        if (res.status !== "fulfilled") return;
+        const pp = res.value.pageProps || res.value.props?.pageProps || {};
+        (pp.tableTeams || pp.teams || []).forEach((t) => { if (t.id) teamNames[t.id] = t.seasonTeam?.name || t.name; });
+        (pp.matches || []).filter((m) => m.homeTeamId === DUS_ID || m.awayTeamId === DUS_ID).forEach((m) => {
+          const item = {
+            home:m.homeTeamId, away:m.awayTeamId, homeId:m.homeTeamId, awayId:m.awayTeamId,
+            homeName:teamNames[m.homeTeamId] || m.homeTeam?.name, awayName:teamNames[m.awayTeamId] || m.awayTeam?.name,
+            timeStamp:m.timeStamp, gameday:gds[i], matchState:m.matchState, venue:m.venue?.name || ""
+          };
+          item.home = item.homeName || item.home; item.away = item.awayName || item.away;
+          if (/Finished|Completed/i.test(String(m.matchState))) {
+            if (!lastMatchId || (m.timeStamp || 0) > (lastMatchId.timeStamp || 0)) { lastMatchId = { ...item, id:m.id }; lastGameday = gds[i]; }
+          } else if (m.timeStamp && m.timeStamp * 1000 > Date.now() - 3*3600*1000) {
+            if (!next || (m.timeStamp || 0) < (next.timeStamp || 0)) next = item; else upcoming.push(item);
+          }
+        });
+      });
+      upcoming.sort((a,b) => (a.timeStamp||0) - (b.timeStamp||0));
+      // 上一场逐盘明细
+      let last = null;
+      if (lastMatchId && lastMatchId.id && lastGameday) {
+        try {
+          const detail = await fetchTTBLJson(nd(`bundesliga/gameday/${season}/${lastGameday}/${lastMatchId.id}`), true);
+          const sm = (detail.pageProps || detail.props?.pageProps || {}).selectedMatch;
+          if (sm && sm.games) {
+            last = {
+              home:sm.homeTeam?.name || lastMatchId.home, away:sm.awayTeam?.name || lastMatchId.away,
+              homeId:lastMatchId.homeId, awayId:lastMatchId.awayId,
+              timeStamp:sm.timeStamp || lastMatchId.timeStamp, venue:lastMatchId.venue || "",
+              homeGames:sm.homeGames, awayGames:sm.awayGames, homeSets:sm.homeSets, awaySets:sm.awaySets,
+              homeBalls:sm.homeBalls, awayBalls:sm.awayBalls,
+              games:sm.games.map((g) => {
+                const inactive = g.gameState === "Inactive" || (!g.homePlayer && !g.awayPlayer);
+                return {
+                  index:g.index, inactive,
+                  homePlayer:inactive ? "双打" : `${(g.homePlayer?.firstName||"").trim()} ${(g.homePlayer?.lastName||"").trim()}`.trim(),
+                  awayPlayer:inactive ? "未进行" : `${(g.awayPlayer?.firstName||"").trim()} ${(g.awayPlayer?.lastName||"").trim()}`.trim(),
+                  homeSets:g.homeSets, awaySets:g.awaySets,
+                  sets:[1,2,3,4,5].map((j) => [g[`set${j}HomeScore`],g[`set${j}AwayScore`]]).filter((s) => s[0] != null || s[1] != null)
+                };
+              })
+            };
+          }
+        } catch {}
+      }
+      if (!next && !last) throw new Error("TTBL 实时数据为空");
+      return { next: next || TTBL_SNAPSHOT.next, upcoming: upcoming.slice(0,4), last: last || TTBL_SNAPSHOT.last, verifiedAt: null };
+    }
+    let ttblLivePending = false;
+    async function refreshTTBLLive() {
+      if (ttblLivePending) return;
+      ttblLivePending = true;
+      try {
+        const live = await loadTTBLLive();
+        const fix = (m) => { if (m) { m.home = ttblTeam(m.homeId, /^[0-9a-f-]{36}$/i.test(m.home) ? m.homeName : m.home); m.away = ttblTeam(m.awayId, /^[0-9a-f-]{36}$/i.test(m.away) ? m.awayName : m.away); } };
+        // 实时数据可能只返回部分轮次；与已核实快照合并去重，保证不因代理不完整而丢信息。
+        const cutoff = Date.now() - 3 * 3600 * 1000;
+        const candidates = [
+          ...(live.next ? [live.next] : []),
+          ...(live.upcoming || []),
+          ...(TTBL_SNAPSHOT.next ? [TTBL_SNAPSHOT.next] : []),
+          ...(TTBL_SNAPSHOT.upcoming || [])
+        ].filter((m) => m && m.timeStamp && m.timeStamp * 1000 > cutoff);
+        const byTime = new Map();
+        candidates.forEach((m) => { if (!byTime.has(m.timeStamp)) byTime.set(m.timeStamp, m); });
+        const ordered = [...byTime.values()].sort((a,b) => a.timeStamp - b.timeStamp);
+        ordered.forEach(fix);
+        const mergedNext = ordered[0] || live.next || TTBL_SNAPSHOT.next;
+        const mergedUpcoming = ordered.slice(1,5);
+        const mergedLast = live.last || TTBL_SNAPSHOT.last;
+        fix(mergedNext); fix(mergedLast);
+        renderTTBL({ next:mergedNext, upcoming:mergedUpcoming, last:mergedLast, verifiedAt:null },false);
+        setStatus("ttbl-status", live.last ? "TTBL · 官方数据已更新" : "TTBL · 官方赛程已更新","ok");
+      } catch {
+        setStatus("ttbl-status","TTBL · 快照（实时源受限）","error");
+      } finally { ttblLivePending = false; }
+    }
+    function loadTTBL() {
+      // 先用已核实快照即时填充，保证页面任何网络情况下都有完整内容；实时更新在后台进行，不阻塞整页刷新。
+      // 快照里已过期的赛程轮次自动剔除，避免用户日后打开时显示旧赛程。
+      const cutoff = Date.now() - 3 * 3600 * 1000;
+      const fresh = [TTBL_SNAPSHOT.next, ...(TTBL_SNAPSHOT.upcoming || [])].filter((m) => m && m.timeStamp * 1000 > cutoff);
+      renderTTBL({ ...TTBL_SNAPSHOT, next:fresh[0] || null, upcoming:fresh.slice(1,5) },true);
+      setStatus("ttbl-status","TTBL · 快照 · 正在尝试实时更新");
+      refreshTTBLLive();
+      return Promise.resolve();
+    }
+
+    let refreshing = false;
+    async function refreshAll() {
+      if (refreshing) return;
+      refreshing = true; const button = $("refresh-all"); button.disabled = true; button.classList.add("loading"); button.querySelector("span").textContent = "正在更新";
+      $("global-status").textContent = "正在读取公开数据…";
+      const results = await Promise.allSettled([
+        loadEPL(),loadLaLiga(),loadSerieA(),loadUEFA(),loadItaly(),loadTTBL(),loadU17(),loadNBA()
+      ]);
+      const succeeded = results.filter((result) => result.status === "fulfilled").length;
+      $("global-status").textContent = succeeded === 8 ? "全部模块已更新" : `${succeeded}/8 个模块更新成功`;
+      $("last-updated").textContent = new Intl.DateTimeFormat("zh-CN",{timeZone:TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date());
+      button.disabled = false; button.classList.remove("loading"); button.querySelector("span").textContent = "立即刷新"; refreshing = false;
+    }
+    ["nba-east","nba-west"].forEach((id) => {
+      $(id).addEventListener("click",(event) => {
+        const cell = event.target.closest && event.target.closest("[data-nba-team]");
+        if (cell && cell.dataset.nbaTeam) openNBASalary(cell.dataset.nbaTeam);
+      });
+      $(id).addEventListener("keydown",(event) => {
+        if ((event.key === "Enter" || event.key === " ") && event.target.matches && event.target.matches("[data-nba-team]") && event.target.dataset.nbaTeam) { event.preventDefault(); openNBASalary(event.target.dataset.nbaTeam); }
+      });
+    });
+    $("sm-close").addEventListener("click",closeNBASalary);
+    $("sm-backdrop").addEventListener("click",closeNBASalary);
+    document.addEventListener("keydown",(event) => { if (event.key === "Escape" && !$("salary-modal").hidden) closeNBASalary(); });
+    $("refresh-all").addEventListener("click",refreshAll);
+    $("manual-toggle").addEventListener("click",() => { $("manual-form").hidden = !$("manual-form").hidden; $("manual-toggle").textContent = $("manual-form").hidden ? "手动补充" : "收起表单"; });
+    $("manual-form").addEventListener("submit",(event) => {
+      event.preventDefault();
+      const value = { opponent:$("manual-opponent").value.trim(), time:$("manual-time").value, stage:$("manual-stage").value.trim() };
+      try { localStorage.setItem(MANUAL_KEY,JSON.stringify(value)); } catch { $("china-note").textContent = "浏览器阻止了本地存储，本次信息无法长期保存。"; }
+      renderChinaNext();
+    });
+    $("manual-clear").addEventListener("click",() => { try { localStorage.removeItem(MANUAL_KEY); } catch {} $("manual-form").reset(); renderChinaNext(); });
+    const updateClock = () => { $("beijing-clock").textContent = formatClock(); };
+    updateClock(); setInterval(updateClock,1000); renderChinaNext(); refreshAll();
+  </script>
+</body>
+</html>
