@@ -46,41 +46,26 @@
     .nav { display: flex; gap: 6px; }
     .nav a { text-decoration: none; color: var(--muted); font-size: 17px; font-weight: 650; padding: 9px 13px; border-radius: 9px; }
     .nav a:hover { color: var(--ink); background: #e9eeeb; }
-    .hero {
-      background: var(--navy);
-      color: white;
-      border-radius: 26px;
-      padding: 42px 44px 36px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .hero::after { content: ""; position: absolute; width: 380px; height: 380px; border: 1px solid rgba(201,242,105,.16); border-radius: 50%; right: -90px; top: -190px; box-shadow: 0 0 0 65px rgba(201,242,105,.035), 0 0 0 130px rgba(201,242,105,.025); pointer-events: none; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 20px; }
+    .topbar-status { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .topbar-status span { display: inline-flex; align-items: center; gap: 7px; }
+    .topbar-status b { color: var(--ink); font-weight: 750; }
+    .topbar-refresh { padding: 9px 14px; border-radius: 10px; }
     .eyebrow { color: var(--green); font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .hero .eyebrow { color: var(--lime); }
-    .hero-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; position: relative; z-index: 1; }
-    h1 { font-size: clamp(38px, 4.8vw, 62px); line-height: 1.12; margin: 13px 0 14px; letter-spacing: -.045em; font-weight: 780; }
-    .hero p { margin: 0; color: #b9c8c2; font-size: 18px; line-height: 1.8; }
     .refresh-btn { border: 0; border-radius: 12px; background: var(--lime); color: #183027; font-weight: 800; padding: 13px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; transition: transform .18s, opacity .18s; }
     .refresh-btn:hover { transform: translateY(-2px); }
     .refresh-btn:disabled { opacity: .65; cursor: wait; transform: none; }
     .refresh-btn svg { width: 17px; height: 17px; }
     .refresh-btn.loading svg { animation: spin .9s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 30px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12); color: #b9c8c2; font-size: 16px; position: relative; z-index: 1; }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(201,242,105,.12); }
     /* 顶部工具：下班倒计时 + 三城市天气 */
     .top-tools { display: grid; grid-template-columns: minmax(300px, 340px) minmax(0, 1fr); gap: 20px; margin-bottom: 20px; }
     .countdown-card { background: var(--navy); color: #fff; border-radius: 22px; padding: 24px 26px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
     .cd-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .cd-badge { background: var(--lime); color: #183027; font-size: 14px; font-weight: 850; border-radius: 8px; padding: 5px 12px; }
-    .cd-target { color: #b9c8c2; font-size: 13px; }
     .cd-time { font-size: 52px; font-weight: 850; letter-spacing: .02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
-    .cd-caption { margin-top: 4px; color: #b9c8c2; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; }
-    .cd-caption b { color: var(--lime); }
-    .cd-foot { border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px; margin-top: auto; display: flex; gap: 24px; color: #b9c8c2; font-size: 14px; }
-    .cd-foot b { color: #fff; font-size: 15px; }
+    .cd-foot { border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px; margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 18px; color: var(--lime); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .weather-card { background: var(--surface); border: 1px solid rgba(227,232,229,.9); border-radius: 22px; padding: 20px 24px; box-shadow: var(--shadow); }
     .weather-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .weather-head h2 { margin: 0; font-size: 20px; color: var(--navy); }
@@ -91,9 +76,8 @@
     .wi-temp { font-size: 34px; font-weight: 850; letter-spacing: -.02em; margin: 6px 0 2px; }
     .wi-desc { font-size: 14px; color: var(--muted); }
     .wi-extra { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
-    .hero.compact { padding: 26px 36px 22px; }
-    .hero.compact h1 { font-size: clamp(30px, 3.4vw, 44px); margin: 10px 0 0; }
-    .hero.compact .hero-meta { margin-top: 18px; padding-top: 16px; }
+    .cd-when { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .cd-when span { color: #b9c8c2; font-weight: 650; font-size: 13px; }
     .dashboard { display: grid; gap: 24px; padding: 24px 0 20px; }
     .section { background: var(--surface); border: 1px solid rgba(227,232,229,.9); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; scroll-margin-top: 18px; }
     .section-head { padding: 25px 28px 21px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
@@ -105,7 +89,6 @@
     .league-badge.gold { background: #fbf1dc; color: #9a7118; }
     .league-badge.tt { background: #eaeef5; color: #37548c; }
     h2 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
-    .section-sub { margin: 5px 0 0; color: var(--muted); font-size: 16px; }
     .source-status { color: var(--muted); font-size: 14px; text-align: right; line-height: 1.6; }
     .source-status.ok { color: var(--green); }
     .source-status.error { color: var(--red); }
@@ -115,6 +98,7 @@
     .split.serie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
     .panel-title h3 { margin: 0; font-size: 18px; }
+    .panel-title h3.h-sm { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: .06em; }
     .panel-title span { color: var(--muted); font-size: 14px; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
     table { width: 100%; border-collapse: collapse; font-size: 16px; white-space: nowrap; }
@@ -143,7 +127,6 @@
     /* 联赛射手榜 TOP3：与积分榜同款表格模式，字号一致（数据 16px / 表头 13px） */
     .scorers-block { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
     .scorers-title { color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
-    .scorers-title span { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: 0; margin-left: auto; }
     .scorers-table th:nth-child(3), .scorers-table td:nth-child(3) { text-align: left; }
     .scorers-table .rank.top { color: #b07d1a; }
     .scorer-country { color: var(--muted); font-size: 13px; font-weight: 600; margin-left: 6px; }
@@ -169,11 +152,6 @@
     .rel-row.como-row { background: #f0f7ff; outline: 1.5px solid #bcd4ee; }
     .europe-table td { padding: 5px 8px; }
     .europe-table .team-cell { min-width: 150px; }
-    .europe-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .lg { font-size: 13px; font-weight: 750; border-radius: 7px; padding: 4px 10px; }
-    .lg-direct { background: #eaf2fb; color: #3a67a8; }
-    .lg-playoff { background: #fdf5e4; color: #a5761f; }
-    .lg-out { background: #fdf0ef; color: #b04a44; }
     .club-block { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
     .rm-round { color: var(--muted); font-size: 13px; font-weight: 750; white-space: nowrap; }
     .china-row { background: #f0f8f3; }
@@ -235,10 +213,9 @@
     .game-team span:first-child { display: flex; align-items: center; gap: 8px; }
     .game-team img { width: 24px; height: 24px; object-fit: contain; }
     .game-score { font-size: 21px; font-weight: 850; }
-    /* 主客场标注 + 连续客场提示 */
+    /* 主客场标注 + 连续客场提示条 */
     .venue-tag { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .08em; border-radius: 5px; padding: 2px 5px; background: #edf1f6; color: #5b6b7f; }
     .venue-tag.home { background: var(--green-soft); color: var(--green); }
-    .roadtrip-tag { flex: none; font-size: 12px; font-weight: 800; letter-spacing: .04em; border-radius: 6px; padding: 2px 6px; background: #fff3e0; color: #c26a1b; }
     .roadtrip-strip { margin-bottom: 11px; font-size: 14px; font-weight: 750; color: #b25e17; background: #fff8ef; border: 1px dashed #eccfa4; border-radius: 9px; padding: 7px 11px; }
     /* ---- NBA 球队薪资浮框 ---- */
     .team-cell.clickable { cursor: pointer; padding: 2px 7px 2px 0; border-radius: 7px; transition: background .15s; }
@@ -352,7 +329,7 @@
     .italy-row .ir-meta { grid-column: 1 / -1; color: var(--muted); font-size: 13px; text-align: center; }
     .featured-match.ita::after { content: "ITA"; }
     /* ---- TTBL / 樊振东 ---- */
-    .ttbl-split { display: grid; grid-template-columns: minmax(320px, .86fr) minmax(0, 1.14fr); gap: 28px; }
+    .ttbl-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
     .ttbl-next-card { border-radius: 16px; background: var(--navy); color: #fff; padding: 24px; position: relative; overflow: hidden; }
     .ttbl-next-card::after { content: "BOR"; position: absolute; right: -8px; bottom: -30px; font-size: 120px; font-weight: 900; color: rgba(255,255,255,.04); letter-spacing: -.08em; }
     .ttbl-next-card .tn-label { color: var(--lime); font-size: 13px; font-weight: 800; letter-spacing: .12em; }
@@ -412,7 +389,6 @@
     .footer a { color: var(--green); text-decoration: none; font-weight: 700; }
     .footer-note { max-width: 750px; }
     .footer .ver { color: var(--navy); font-weight: 800; letter-spacing: .03em; }
-    .only-mobile { display: none; }
     @media (max-width: 1100px) {
       .split, .split.serie { grid-template-columns: 1fr; }
       .u17-layout { grid-template-columns: minmax(0, 1fr) 300px; }
@@ -423,14 +399,13 @@
     }
     @media (max-width: 760px) {
       .shell { width: min(100% - 24px, 1480px); }
-      .topbar { height: 62px; }
+      .topbar { height: auto; padding: 12px 0; flex-wrap: wrap; gap: 10px 16px; }
+      .topbar-left, .topbar-right { flex-wrap: wrap; gap: 10px 14px; }
+      .topbar-status { font-size: 13px; gap: 10px; }
+      .topbar-status span:last-child { display: none; }
+      .topbar-refresh span { display: none; }
+      .topbar-refresh { padding: 9px; }
       .nav { display: none; }
-      .only-mobile { display: inline; color: var(--muted); font-size: 14px; }
-      .hero { padding: 28px 22px 24px; border-radius: 20px; }
-      .hero.compact { padding: 22px 20px 18px; }
-      .hero-main { display: block; }
-      .refresh-btn { margin-top: 22px; }
-      .hero-meta { gap: 10px 16px; }
       .weather-grid { grid-template-columns: 1fr; }
       .weather-item { display: grid; grid-template-columns: 80px 80px minmax(0,1fr); align-items: center; gap: 8px; }
       .wi-temp { margin: 0; font-size: 28px; }
@@ -456,25 +431,38 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <div>赛事中枢<small>MATCHDAY PULSE</small></div>
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>赛事中枢<small>MATCHDAY PULSE</small></div>
+        </div>
+        <div class="topbar-status">
+          <span><i class="live-dot"></i><b id="global-status">等待更新</b></span>
+          <span>最近更新 <b id="last-updated">--</b></span>
+        </div>
       </div>
-      <nav class="nav" aria-label="赛事导航">
-        <a href="#epl">英超</a><a href="#laliga">西甲</a><a href="#serie-a">意甲</a><a href="#bundesliga">德甲</a><a href="#ligue-1">法甲</a><a href="#uefa">欧战</a><a href="#italy">意大利</a><a href="#ttbl">樊振东</a><a href="#u17">U17</a><a href="#nba">NBA</a>
-      </nav>
-      <span class="only-mobile">FOOTBALL · TT · NBA</span>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="赛事导航">
+          <a href="#epl">英超</a><a href="#laliga">西甲</a><a href="#serie-a">意甲</a><a href="#bundesliga">德甲</a><a href="#ligue-1">法甲</a><a href="#uefa">欧战</a><a href="#italy">意大利</a><a href="#ttbl">樊振东</a><a href="#u17">U17</a><a href="#nba">NBA</a>
+        </nav>
+        <button class="refresh-btn topbar-refresh" id="refresh-all" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
+          <span>立即刷新</span>
+        </button>
+      </div>
     </header>
 
     <main>
       <div class="top-tools">
         <section class="countdown-card" aria-label="下班倒计时">
-          <div class="cd-head"><span class="cd-badge">⏱ 下班倒计时</span><span class="cd-target">每天 17:30 下班</span></div>
-          <div class="cd-body">
-            <div class="cd-time" id="countdown-time">--:--:--</div>
-            <div class="cd-caption"><b id="countdown-state">正在计算…</b><span id="countdown-date">—</span></div>
+          <div class="cd-head"><span class="cd-badge">⏱ 下班倒计时</span></div>
+          <div class="cd-time" id="countdown-time">--:--:--</div>
+          <div class="cd-foot">
+            <div class="cd-when">
+              <b id="cd-date">—</b><b id="cd-week">—</b><span id="cd-lunar">—</span>
+            </div>
+            <b id="cd-clock">--</b>
           </div>
-          <div class="cd-foot"><span>星期 <b id="countdown-week">—</b></span><span>农历 <b id="countdown-lunar">—</b></span></div>
         </section>
         <section class="weather-card" aria-label="三城市天气">
           <div class="weather-head"><h2>城市天气</h2><span id="weather-status">wttr.in · 等待加载</span></div>
@@ -486,94 +474,74 @@
         </section>
       </div>
 
-      <section class="hero compact">
-        <div class="hero-main">
-          <div>
-            <div class="eyebrow">YOUR DAILY SPORTS BRIEFING</div>
-            <h1>今日赛场，一屏掌握。</h1>
-          </div>
-          <button class="refresh-btn" id="refresh-all" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
-            <span>立即刷新</span>
-          </button>
-        </div>
-        <div class="hero-meta">
-          <span><i class="live-dot"></i><b id="global-status">等待更新</b></span>
-          <span>北京时间 <b id="beijing-clock">--</b></span>
-          <span>最近更新 <b id="last-updated">--</b></span>
-          <span>无需 API 密钥 · 数据归原平台所有</span>
-        </div>
-      </section>
-
       <div class="dashboard">
         <section class="section" id="epl">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge purple">EN</span><div><h2>英格兰超级联赛</h2><p class="section-sub">积分榜前六 + 降级区 + 射手榜 TOP3 · 本轮与下一轮对阵（保留完赛比分）</p></div></div>
+            <div class="section-title"><span class="league-badge purple">EN</span><div><h2>英格兰超级联赛</h2></div></div>
             <div class="source-status" id="epl-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>赛 / 胜 / 平 / 负 / 净胜 / 分</span></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-scorers"><div class="scorers-title">射手榜 TOP3<span>球员 · 球队 · 点球 · 进球</span></div><div class="loading-box">正在读取英超射手榜…</div></div></div>
-            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取英超射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
 
         <section class="section" id="laliga">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge gold">ES</span><div><h2>西班牙甲级联赛</h2><p class="section-sub">积分榜前六 + 降级区 + 射手榜 TOP3 · 本轮与下一轮对阵（保留完赛比分）</p></div></div>
+            <div class="section-title"><span class="league-badge gold">ES</span><div><h2>西班牙甲级联赛</h2></div></div>
             <div class="source-status" id="laliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>赛 / 胜 / 平 / 负 / 净胜 / 分</span></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-scorers"><div class="scorers-title">射手榜 TOP3<span>球员 · 球队 · 点球 · 进球</span></div><div class="loading-box">正在读取西甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取西甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
 
         <section class="section" id="serie-a">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge">IT</span><div><h2>意大利甲级联赛</h2><p class="section-sub">积分榜前六（AC 米兰高亮）+ 降级区 + 射手榜 TOP3 · 本轮与下一轮对阵（保留完赛比分）</p></div></div>
+            <div class="section-title"><span class="league-badge">IT</span><div><h2>意大利甲级联赛</h2></div></div>
             <div class="source-status" id="serie-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split serie">
-            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>AC 米兰高亮</span></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-scorers"><div class="scorers-title">射手榜 TOP3<span>球员 · 球队 · 点球 · 进球</span></div><div class="loading-box">正在读取意甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取意甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
 
         <section class="section" id="bundesliga">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge red">DE</span><div><h2>德国甲级联赛</h2><p class="section-sub">积分榜前六 + 降级区 + 射手榜 TOP3 · 本轮与下一轮对阵（保留完赛比分）</p></div></div>
+            <div class="section-title"><span class="league-badge red">DE</span><div><h2>德国甲级联赛</h2></div></div>
             <div class="source-status" id="bundesliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>赛 / 胜 / 平 / 负 / 净胜 / 分</span></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-scorers"><div class="scorers-title">射手榜 TOP3<span>球员 · 球队 · 点球 · 进球</span></div><div class="loading-box">正在读取德甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取德甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
 
         <section class="section" id="ligue-1">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge blue">FR</span><div><h2>法国甲级联赛</h2><p class="section-sub">积分榜前六 + 降级区 + 射手榜 TOP3 · 本轮与下一轮对阵（保留完赛比分）</p></div></div>
+            <div class="section-title"><span class="league-badge blue">FR</span><div><h2>法国甲级联赛</h2></div></div>
             <div class="source-status" id="ligue1-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3>联赛积分榜（前六）+ 降级区</h3><span>赛 / 胜 / 平 / 负 / 净胜 / 分</span></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-scorers"><div class="scorers-title">射手榜 TOP3<span>球员 · 球队 · 点球 · 进球</span></div><div class="loading-box">正在读取法甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3>前六球队对阵</h3><span>本轮 + 下一轮</span></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取法甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
 
         <section class="section" id="uefa">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge blue">UCL</span><div><h2>欧冠 · 欧联杯联赛阶段</h2><p class="section-sub">36 队全量排名 · 三档分区着色 · 科莫欧冠 / AC 米兰欧联全部场次</p></div></div>
+            <div class="section-title"><span class="league-badge blue">UCL</span><div><h2>欧冠 · 欧联杯联赛阶段</h2></div></div>
             <div class="source-status" id="uefa-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body">
-            <div class="europe-legend"><span class="lg lg-direct">1–8 直接晋级十六强</span><span class="lg lg-playoff">9–24 附加赛</span><span class="lg lg-out">25–36 淘汰出局</span></div>
             <div class="conferences">
-              <div class="league-col"><div class="panel-title"><h3 class="conference-tag">欧冠联赛阶段</h3><span>36 队全量（米兰 / 科莫高亮）</span></div><div id="ucl-table"><div class="loading-box">正在读取欧冠排名…</div></div>
-                <div class="club-block"><div class="panel-title"><h3 class="conference-tag">科莫 · 欧冠全部场次</h3><span>联赛阶段 8 轮 · 已赛带比分</span></div><div id="como-ucl"><div class="loading-box">正在读取科莫欧冠赛程…</div></div></div>
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag">欧冠联赛阶段</h3></div><div id="ucl-table"><div class="loading-box">正在读取欧冠排名…</div></div>
+                <div class="club-block"><div class="panel-title"><h3 class="conference-tag">科莫 · 欧冠全部场次</h3></div><div id="como-ucl"><div class="loading-box">正在读取科莫欧冠赛程…</div></div></div>
               </div>
-              <div class="league-col"><div class="panel-title"><h3 class="conference-tag west">欧联杯联赛阶段</h3><span>36 队全量</span></div><div id="uel-table"><div class="loading-box">正在读取欧联杯排名…</div></div>
-                <div class="club-block"><div class="panel-title"><h3 class="conference-tag west">AC 米兰 · 欧联杯全部场次</h3><span>联赛阶段 8 轮 · 已赛带比分</span></div><div id="milan-uel"><div class="loading-box">正在读取米兰欧联赛程…</div></div></div>
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag west">欧联杯联赛阶段</h3></div><div id="uel-table"><div class="loading-box">正在读取欧联杯排名…</div></div>
+                <div class="club-block"><div class="panel-title"><h3 class="conference-tag west">AC 米兰 · 欧联杯全部场次</h3></div><div id="milan-uel"><div class="loading-box">正在读取米兰欧联赛程…</div></div></div>
               </div>
             </div>
           </div>
@@ -581,18 +549,18 @@
 
         <section class="section" id="italy">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge gold">ITA</span><div><h2>意大利国家队 · 近期比赛</h2><p class="section-sub">下一场预告（公布后自动显示）· 近期赛果</p></div></div>
+            <div class="section-title"><span class="league-badge gold">ITA</span><div><h2>意大利国家队 · 近期比赛</h2></div></div>
             <div class="source-status" id="italy-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split serie">
-            <div><div class="panel-title"><h3>下一场比赛</h3><span>欧国联 / 友谊赛等国家队赛事</span></div><div id="italy-next"><div class="loading-box">正在读取意大利国家队赛程…</div></div></div>
-            <div><div class="panel-title"><h3>近期赛果</h3><span>最近四场</span></div><div id="italy-results"><div class="loading-box">正在读取近期赛果…</div></div></div>
+            <div><div class="panel-title"><h3>下一场比赛</h3></div><div id="italy-next"><div class="loading-box">正在读取意大利国家队赛程…</div></div></div>
+            <div><div class="panel-title"><h3>近期赛果</h3></div><div id="italy-results"><div class="loading-box">正在读取近期赛果…</div></div></div>
           </div>
         </section>
 
         <section class="section" id="ttbl">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge tt">TTBL</span><div><h2>德甲乒乓球 · 杜塞尔多夫 / 樊振东</h2><p class="section-sub">下一场联赛预告 · 下一轮全部对阵 · 上一场逐盘比分 · 联赛积分榜 · 个人胜率榜</p></div></div>
+            <div class="section-title"><span class="league-badge tt">TTBL</span><div><h2>德甲乒乓球 · 杜塞尔多夫 / 樊振东</h2></div></div>
             <div class="source-status" id="ttbl-status">TTBL · 等待加载</div>
           </div>
           <div class="section-body ttbl-split">
@@ -611,11 +579,11 @@
             <div class="panel-title"><h3>联赛积分榜 · 个人胜率榜</h3><span id="ttbl-rank-label">TTBL 官方数据 · 等待加载</span></div>
             <div class="ttbl-rank-split">
               <div>
-                <div class="panel-title"><h3>德甲乒乓球积分榜</h3><span>中国球员球队高亮</span></div>
+                <div class="panel-title"><h3>德甲乒乓球积分榜</h3></div>
                 <div id="ttbl-table"><div class="loading-box">正在读取 TTBL 积分榜…</div></div>
               </div>
               <div>
-                <div class="panel-title"><h3>个人单盘胜率榜 TOP10</h3><span>至少出战 3 盘</span></div>
+                <div class="panel-title"><h3>个人单盘胜率榜 TOP10</h3></div>
                 <div id="ttbl-players"><div class="loading-box">正在读取 TTBL 球员排名…</div></div>
               </div>
             </div>
@@ -624,12 +592,12 @@
 
         <section class="section" id="u17">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge red">U17</span><div><h2>FIFA U17 世界杯</h2><p class="section-sub">小组积分 · 淘汰赛对阵图（带比分）· 中国队下一场</p></div></div>
+            <div class="section-title"><span class="league-badge red">U17</span><div><h2>FIFA U17 世界杯</h2></div></div>
             <div class="source-status" id="u17-status">FIFA · 等待加载</div>
           </div>
           <div class="section-body u17-layout">
             <div>
-              <div class="panel-title"><h3>小组赛积分榜</h3><span>积分 / 净胜球 / 进球排序</span></div>
+              <div class="panel-title"><h3>小组赛积分榜</h3></div>
               <div class="group-tabs" id="group-tabs" aria-label="选择小组"></div>
               <div id="u17-table"><div class="loading-box">正在读取 FIFA 比赛并计算积分…</div></div>
             </div>
@@ -660,15 +628,15 @@
 
         <section class="section" id="nba">
           <div class="section-head">
-            <div class="section-title"><span class="league-badge blue">NBA</span><div><h2>NBA 美国职业篮球联赛</h2><p class="section-sub">东西部完整排名 · 北京时间当日对阵</p></div></div>
+            <div class="section-title"><span class="league-badge blue">NBA</span><div><h2>NBA 美国职业篮球联赛</h2></div></div>
             <div class="source-status" id="nba-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body">
             <div class="nba-games"><div class="panel-title"><h3>今日对阵</h3><span id="nba-date-label">北京时间</span></div><div id="nba-games"><div class="loading-box">正在读取今日 NBA 对阵…</div></div></div>
             <div class="nba-games"><div class="panel-title"><h3>明日对阵</h3><span id="nba-tomorrow-label">北京时间</span></div><div id="nba-tomorrow"><div class="loading-box">正在读取明日 NBA 对阵…</div></div></div>
             <div class="conferences">
-              <div><div class="panel-title"><h3 class="conference-tag">东部联盟</h3><span>前六直通 / 7–10 附加赛</span></div><div id="nba-east"><div class="loading-box">正在读取东部排名…</div></div></div>
-              <div><div class="panel-title"><h3 class="conference-tag west">西部联盟</h3><span>胜 / 负 / 胜率 / 胜差</span></div><div id="nba-west"><div class="loading-box">正在读取西部排名…</div></div></div>
+              <div><div class="panel-title"><h3 class="conference-tag">东部联盟</h3></div><div id="nba-east"><div class="loading-box">正在读取东部排名…</div></div></div>
+              <div><div class="panel-title"><h3 class="conference-tag west">西部联盟</h3></div><div id="nba-west"><div class="loading-box">正在读取西部排名…</div></div></div>
             </div>
           </div>
         </section>
@@ -687,8 +655,8 @@
   </main>
 
     <footer class="footer">
-      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口指向各平台公开首页，具体场次与直播排期以平台当日公布为准。NBA 观赛入口仅在确认有转播的比赛上显示：当日进行中 / 未开赛的比赛（CCTV5、腾讯）与明日腾讯免费转播名单内的场次；已结束及无转播的比赛一律不带入口，CCTV5 网页端为浏览器直接播放，无需插件。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，星期与农历取当天日期。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.1.0</span></div>
+      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口指向各平台公开首页，具体场次与直播排期以平台当日公布为准。NBA 观赛入口仅在确认有转播的比赛上显示：当日进行中 / 未开赛的比赛（CCTV5、腾讯）与明日腾讯免费转播名单内的场次；已结束及无转播的比赛一律不带入口，CCTV5 网页端为浏览器直接播放，无需插件。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.2.0</span></div>
     </footer>
   </div>
 
@@ -817,7 +785,6 @@
       return new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, year: withYear ? "numeric" : undefined, month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hour12:false }).format(new Date(iso)).replaceAll("/", ".");
     };
     const formatShortDay = (iso) => new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, month:"2-digit", day:"2-digit", weekday:"short" }).format(new Date(iso));
-    const formatClock = () => new Intl.DateTimeFormat("zh-CN", { timeZone: TZ, year:"numeric", month:"2-digit", day:"2-digit", weekday:"short", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false }).format(new Date());
 
     // ---------- 下班倒计时：每天 17:30（北京时间） ----------
     const OFFWORK_HOUR = 17, OFFWORK_MINUTE = 30;
@@ -847,10 +814,10 @@
       const mm = String(Math.floor((remain % 3600) / 60)).padStart(2,"0");
       const ss = String(remain % 60).padStart(2,"0");
       $("countdown-time").textContent = `${hh}:${mm}:${ss}`;
-      $("countdown-state").textContent = isAfter ? "今天已下班 · 距下次下班" : "距离下班还有";
-      $("countdown-date").textContent = `${targetParts.m} 月 ${targetParts.d} 日 17:30`;
-      $("countdown-week").textContent = new Intl.DateTimeFormat("zh-CN",{timeZone:TZ,weekday:"long"}).format(now);
-      $("countdown-lunar").textContent = lunarText(now);
+      $("cd-date").textContent = new Intl.DateTimeFormat("zh-CN", { timeZone:TZ, month:"long", day:"numeric" }).format(now);
+      $("cd-week").textContent = new Intl.DateTimeFormat("zh-CN", { timeZone:TZ, weekday:"long" }).format(now);
+      $("cd-lunar").textContent = `农历 ${lunarText(now)}`;
+      $("cd-clock").textContent = new Intl.DateTimeFormat("zh-CN", { timeZone:TZ, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false }).format(now);
     }
 
     // ---------- 三城市天气（wttr.in，CORS 开放） ----------
@@ -985,7 +952,7 @@
     // ---------- 联赛射手榜 TOP3（ESPN core leaders，CORS 开放） ----------
     const ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/soccer";
     // 三个联赛的阵容映射表：联赛 -> 常用中文队名，供射手榜球员所属球队标注（可选）。
-    const SCORERS_TITLE = `<div class="scorers-title">射手榜 TOP3<span>球员 · 球队 · 点球 · 进球</span></div>`;
+    const SCORERS_TITLE = `<div class="scorers-title">射手榜 TOP3</div>`;
     async function loadScorers(league, season, containerId) {
       try {
         const data = await fetchJSON(`${ESPN_CORE}/leagues/${league}/seasons/${season}/types/1/leaders?limit=3`);
@@ -1434,7 +1401,7 @@
     const nbaShort = (name) => NBA_SHORT[name] || zh(name);
     const NBA_FREE_TOMORROW = [["Indiana Pacers","Chicago Bulls"]];
     const isNBAFreeTomorrow = (event) => NBA_FREE_TOMORROW.some(([away,home]) => event.away?.name === away && event.home?.name === home || event.home?.name === away && event.away?.name === home);
-    // 连续客场段阈值：仅 5 场及以上才提示。
+    // 连续客场段阈值：仅 5 场及以上才在列表顶部提示条中汇总；对阵卡片内不再单独标注。
     const ROADTRIP_MIN = 5;
     function nbaGamesHTML(events,dayKey,tomorrow = false,trips = null) {
       if (!events.length) return emptyHTML(`${prettyDateKey(dayKey)}（北京时间）${tomorrow ? "暂无比赛安排。" : "暂无 NBA 比赛。"}`);
@@ -1454,10 +1421,7 @@
       return `${strip}<div class="game-grid">${events.map((event) => {
         const show = tomorrow ? isNBAFreeTomorrow(event) : event.state !== "post";
         const type = tomorrow ? "nbaFree" : "nba";
-        const awayTrip = tripOf(event,event.away?.id);
-        const tag = awayTrip && awayTrip.run >= ROADTRIP_MIN
-          ? `<span class="roadtrip-tag" title="该队连续客场 ${awayTrip.run} 场（含本场），本段已完场 ${awayTrip.played} 场：${recordText(awayTrip)}。来源：球队赛季赛程">✈ ${awayTrip.run} 连客 · ${recordText(awayTrip)}</span>` : "";
-        return `<article class="game-card"><div class="game-time">${esc(formatTime(event.date))} · ${esc(event.detail || "未开赛")}</div><div class="game-team"><span><span class="venue-tag">客</span>${logo(event.away.logo,event.away.name)}${esc(nbaShort(event.away.name))}</span>${tag}<span class="game-score">${esc(event.away.score)}</span></div><div class="game-team"><span><span class="venue-tag home">主</span>${logo(event.home.logo,event.home.name)}${esc(nbaShort(event.home.name))}</span><span class="game-score">${esc(event.home.score)}</span></div>${show ? watchLinksHTML(type) : ""}</article>`;
+        return `<article class="game-card"><div class="game-time">${esc(formatTime(event.date))} · ${esc(event.detail || "未开赛")}</div><div class="game-team"><span><span class="venue-tag">客</span>${logo(event.away.logo,event.away.name)}${esc(nbaShort(event.away.name))}</span><span class="game-score">${esc(event.away.score)}</span></div><div class="game-team"><span><span class="venue-tag home">主</span>${logo(event.home.logo,event.home.name)}${esc(nbaShort(event.home.name))}</span><span class="game-score">${esc(event.home.score)}</span></div>${show ? watchLinksHTML(type) : ""}</article>`;
       }).join("")}</div>`;
     }
     const nbaMoney = (value) => `$${new Intl.NumberFormat("en-US").format(Math.round(value))}`;
@@ -1545,7 +1509,7 @@
         const allGames = [...unique.values()].map(parseEvent);
         const games = allGames.filter((event) => dateKey(new Date(event.date)) === today).sort((a,b) => new Date(a.date) - new Date(b.date));
         const tomorrowGames = allGames.filter((event) => dateKey(new Date(event.date)) === tomorrow).sort((a,b) => new Date(a.date) - new Date(b.date));
-        // 连续客场提示：对今日 / 明日参赛的每支球队拉取完整赛季赛程，计算其客场场次所在的连续客场段（≥5 场）及段内战绩
+        // 连续客场提示条：对今日 / 明日参赛的每支球队拉取完整赛季赛程，计算其客场场次所在的连续客场段（≥5 场）及段内战绩
         const isAwayGame = (raw, teamId) => (raw.competitions?.[0]?.competitors || []).some((c) => String(c.team?.id) === String(teamId) && c.homeAway === "away");
         const isPost = (raw) => raw.competitions?.[0]?.status?.type?.state === "post";
         const wonGame = (raw, teamId) => (raw.competitions?.[0]?.competitors || []).some((c) => String(c.team?.id) === String(teamId) && c.winner === true);
@@ -1575,7 +1539,7 @@
               runs.set(String(ev.id),{ run, wins, losses, played });
             });
             if (runs.size) trips.set(String(teamId),runs);
-          } catch { /* 单队赛程拉取失败则该队不显示连客提示，不影响其余 */ }
+          } catch { /* 单队赛程拉取失败则该队不显示连客提示条，不影响其余 */ }
         }));
         $("nba-east").innerHTML = nbaTable(standings,"Eastern Conference"); $("nba-west").innerHTML = nbaTable(standings,"Western Conference"); $("nba-games").innerHTML = nbaGamesHTML(games,today,false,trips); $("nba-tomorrow").innerHTML = nbaGamesHTML(tomorrowGames,tomorrow,true,trips); $("nba-date-label").textContent = prettyDateKey(today); $("nba-tomorrow-label").textContent = prettyDateKey(tomorrow);
         setStatus("nba-status",`ESPN · ${season - 1}/${String(season).slice(-2)} 赛季已更新`,"ok");
@@ -1887,7 +1851,7 @@
       renderChinaNext();
     });
     $("manual-clear").addEventListener("click",() => { try { localStorage.removeItem(MANUAL_KEY); } catch {} $("manual-form").reset(); renderChinaNext(); });
-    const updateClock = () => { $("beijing-clock").textContent = formatClock(); updateCountdown(); };
+    const updateClock = () => updateCountdown();
     updateClock(); setInterval(updateClock,1000); renderChinaNext(); refreshAll();
   </script>
 </body>
