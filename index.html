@@ -656,14 +656,17 @@
 
     <footer class="footer">
       <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口指向各平台公开首页，具体场次与直播排期以平台当日公布为准。NBA 观赛入口仅在确认有转播的比赛上显示：当日进行中 / 未开赛的比赛（CCTV5、腾讯）与明日腾讯免费转播名单内的场次；已结束及无转播的比赛一律不带入口，CCTV5 网页端为浏览器直接播放，无需插件。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.2.0</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.2.1</span></div>
     </footer>
   </div>
 
   <script>
     "use strict";
 
-    const ESPN = "https://site.api.espn.com/apis";
+    // ESPN 数据源主机：site.api.espn.com 自 2026-12-03 起在部分网络被 Akamai 边缘节点 403 拦截；
+    // site.web.api.espn.com 与 espn.com 网页端同源、API 路径完全一致，改为主用主机，请求失败时自动切换到另一台重试一次。
+    const ESPN_HOSTS = ["https://site.web.api.espn.com/apis", "https://site.api.espn.com/apis"];
+    const ESPN = ESPN_HOSTS[0];
     const FIFA = "https://api.fifa.com/api/v3";
     const TZ = "Asia/Shanghai";
     const $ = (id) => document.getElementById(id);
@@ -878,16 +881,28 @@
     }
 
     async function fetchJSON(url, timeout = 18000, cacheBust = true) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeout);
+      const attempt = async (target) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeout);
+        try {
+          const separator = target.includes("?") ? "&" : "?";
+          // wttr.in 不支持额外查询参数（会返回 500），此类接口传 cacheBust=false
+          const requestUrl = cacheBust ? `${target}${separator}_=${Date.now()}` : target;
+          const response = await fetch(requestUrl, { cache:"no-store", signal:controller.signal, headers:{ "Accept":"application/json" } });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
+        } finally { clearTimeout(timer); }
+      };
       try {
-        const separator = url.includes("?") ? "&" : "?";
-        // wttr.in 不支持额外查询参数（会返回 500），此类接口传 cacheBust=false
-        const requestUrl = cacheBust ? `${url}${separator}_=${Date.now()}` : url;
-        const response = await fetch(requestUrl, { cache:"no-store", signal:controller.signal, headers:{ "Accept":"application/json" } });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return await response.json();
-      } finally { clearTimeout(timer); }
+        return await attempt(url);
+      } catch (error) {
+        // ESPN 主机被边缘节点拦截（403）或网络异常时，自动换到另一台 ESPN 主机重试一次；非 ESPN 请求照常抛错
+        const isEspn = /^https:\/\/site\.[a-z]+\.api\.espn\.com\/apis/.test(url);
+        const alt = isEspn ? ESPN_HOSTS.find((host) => !url.startsWith(host)) : null;
+        const blocked = error.name === "TypeError" || /HTTP (403|5\d\d)/.test(String(error.message || ""));
+        if (alt && blocked) return await attempt(url.replace(/^https:\/\/site\.[a-z]+\.api\.espn\.com\/apis/, alt));
+        throw error;
+      }
     }
     async function fetchText(url, timeout = 16000) {
       const controller = new AbortController();

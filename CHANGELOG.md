@@ -3,6 +3,11 @@
 本文件记录赛事看板的所有版本变更。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.2.1] - 2026-12-03
+
+### 修复
+- **ESPN 数据源被拦截导致全部 ESPN 模块加载失败**：`site.api.espn.com` 自 2026-12-03 起在部分网络被 Akamai 边缘节点 403 拦截。改用与 espn.com 网页端同源、API 路径完全一致的 `site.web.api.espn.com` 作为主用主机，并在 fetchJSON 中增加兜底：ESPN 请求遇 403 / 5xx / 网络异常时自动切换到另一台主机重试一次。FIFA / TTBL / wttr.in 不受影响。
+
 ## [1.2.0] - 2026-12-02
 
 ### 变更
