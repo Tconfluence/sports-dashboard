@@ -124,9 +124,14 @@
     .league-table th:first-child, .league-table td:first-child { width: 30px; }
     .league-table .team-cell { min-width: 94px; gap: 5px; }
     .league-table .team-cell img { width: 19px; height: 19px; }
-    /* 联赛射手榜 TOP3：与积分榜同款表格模式，字号一致（数据 16px / 表头 13px） */
+    /* 联赛射手榜 / 助攻榜：与积分榜同款表格模式，字号一致（数据 16px / 表头 13px） */
     .scorers-block { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
     .scorers-title { color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
+    /* 助攻榜：与射手榜拉开间距 */
+    .assists-sep { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 16px; }
+    /* 积分榜可点击查看全量 */
+    .standings-click { cursor: pointer; }
+    .standings-click:hover { box-shadow: 0 0 0 2px var(--green-soft); border-radius: 10px; }
     .scorers-table th:nth-child(3), .scorers-table td:nth-child(3) { text-align: left; }
     .scorers-table .rank.top { color: #b07d1a; }
     .scorer-country { color: var(--muted); font-size: 13px; font-weight: 600; margin-left: 6px; }
@@ -139,7 +144,6 @@
     .como-row { background: #f0f7ff; }
     tr.como-row { background: #f0f7ff; }
     /* 降级区：积分榜下方倒数三名 */
-    .relegation-block { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
     .rel-title { color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
     .rel-title span { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: 0; margin-left: auto; }
     .rel-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; align-items: center; gap: 9px; background: #fdf0ef; border-radius: 9px; padding: 7px 10px; margin-bottom: 6px; font-size: 16px; }
@@ -481,7 +485,7 @@
             <div class="source-status" id="epl-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取英超射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取英超射手榜…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
@@ -492,7 +496,7 @@
             <div class="source-status" id="laliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取西甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取西甲射手榜…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
@@ -503,7 +507,7 @@
             <div class="source-status" id="serie-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split serie">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取意甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取意甲射手榜…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
@@ -514,7 +518,7 @@
             <div class="source-status" id="bundesliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取德甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取德甲射手榜…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
@@ -525,7 +529,7 @@
             <div class="source-status" id="ligue1-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-scorers"><div class="scorers-title">射手榜 TOP3</div><div class="loading-box">正在读取法甲射手榜…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取法甲射手榜…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
           </div>
         </section>
@@ -641,6 +645,16 @@
           </div>
         </section>
       </div>
+      <div class="salary-modal" id="standings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="st-title">
+      <div class="sm-backdrop" id="st-backdrop"></div>
+      <div class="sm-card">
+        <div class="sm-head">
+          <div><h3 id="st-title">全部排名</h3></div>
+          <button class="sm-close" id="st-close" type="button" aria-label="关闭排名浮窗">×</button>
+        </div>
+        <div class="sm-body" id="st-body"></div>
+      </div>
+    </div>
       <div class="salary-modal" id="salary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sm-title">
       <div class="sm-backdrop" id="sm-backdrop"></div>
       <div class="sm-card">
@@ -656,7 +670,7 @@
 
     <footer class="footer">
       <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口指向各平台公开首页，具体场次与直播排期以平台当日公布为准。NBA 观赛入口仅在确认有转播的比赛上显示：当日进行中 / 未开赛的比赛（CCTV5、腾讯）与明日腾讯免费转播名单内的场次；已结束及无转播的比赛一律不带入口，CCTV5 网页端为浏览器直接播放，无需插件。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.2.1</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.4.0</span></div>
     </footer>
   </div>
 
@@ -722,11 +736,32 @@
     const zh = (name) => TEAM_NAMES[name] || name || "—";
     // 联赛射手榜常用译名（ESPN 原文 -> 中文），未收录球员保留原文。
     const FOOTBALL_PLAYER_CN = {
+      // 英超
       "Erling Haaland":"埃尔林·哈兰德","Alexander Isak":"亚历山大·伊萨克","Marcus Tavernier":"马库斯·塔维尼尔",
+      "Evanilson":"埃万尼尔森","Thierno Barry":"蒂耶诺·巴里","Nicolas Jackson":"尼古拉斯·杰克逊",
+      "Florian Wirtz":"弗洛里安·维尔茨","Declan Rice":"德克兰·赖斯","Pascal Gross":"帕斯卡尔·格罗斯","Pascal Groß":"帕斯卡尔·格罗斯",
+      "John McGinn":"约翰·麦金","Josko Gvardiol":"约什科·格瓦迪奥尔",
+      // 西甲
       "Raphinha":"拉菲尼亚","Kylian Mbappé":"基利安·姆巴佩","Kylian Mbappe":"基利安·姆巴佩","Yassir Zabiri":"亚西尔·扎比里",
+      "Lamine Yamal":"拉明·亚马尔","Ante Budimir":"安特·布迪米尔","Fermín López":"费尔明·洛佩斯","Fermin Lopez":"费尔明·洛佩斯",
+      "Javi Hernandez":"哈维·埃尔南德斯","Alberto Moleiro":"阿尔贝托·莫莱罗","Mariano Díaz":"马里亚诺·迪亚斯","Mariano Diaz":"马里亚诺·迪亚斯",
+      "Anthony Gordon":"安东尼·戈登",
+      // 意甲
       "Donyell Malen":"多尼尔·马伦","Gustavo Varela":"古斯塔沃·瓦雷拉","Marcus Thuram":"马库斯·图拉姆",
+      "Nikola Krstovic":"尼古拉·克斯托维奇","Antonio Raimondo":"安东尼奥·拉伊蒙多","Tasos Douvikas":"塔索斯·杜维卡斯",
+      "Mattia Zaccagni":"马蒂亚·扎卡尼","Nicola Zalewski":"尼古拉·扎莱夫斯基","Adrien Rabiot":"阿德里安·拉比奥",
+      "Wesley":"韦斯利","Juan Miranda":"胡安·米兰达","Giorgi Kvernadze":"吉奥尔吉·克韦尔纳泽",
+      // 德甲
       "Niclas Füllkrug":"尼古拉斯·菲尔克鲁格","Niclas Fullkrug":"尼古拉斯·菲尔克鲁格","Patrik Schick":"帕特里克·希克","Phillip Tietz":"菲利普·蒂茨",
-      "Amine Gouiri":"阿明·古伊里","Lassine Sinayoko":"拉西内·西纳约科","Elye Wahi":"埃利·瓦希"
+      "Younes Ebnoutalib":"尤内斯·埃布努塔利布","Michael Gregoritsch":"米夏埃尔·格雷戈里奇","Jonathan Burkardt":"乔纳森·布尔卡特",
+      "Harry Kane":"哈里·凯恩","Antonio Nusa":"安东尼奥·努萨","Fabian Rieder":"法比安·里德",
+      "Marco Grüll":"马尔科·格吕尔","Marco Grull":"马尔科·格吕尔","Brajan Gruda":"布拉扬·格鲁达",
+      "Miguel Gutiérrez":"米格尔·古铁雷斯","Miguel Gutierrez":"米格尔·古铁雷斯",
+      // 法甲
+      "Amine Gouiri":"阿明·古伊里","Lassine Sinayoko":"拉西内·西纳约科","Elye Wahi":"埃利·瓦希",
+      "Esteban Lepaul":"埃斯特班·勒波尔","Louis Mafouta":"路易·马富塔","Cameron Archer":"卡梅伦·阿彻",
+      "Florian Thauvin":"弗洛里安·托万","Cristian Cásseres Jr.":"克里斯蒂安·卡塞雷斯","Cristian Casseres Jr.":"克里斯蒂安·卡塞雷斯",
+      "Jonathan Clauss":"乔纳森·克洛斯","Gessime Yassine":"格西梅·亚辛"
     };
     const playerCN = (name) => FOOTBALL_PLAYER_CN[name] || name || "—";
     const WATCH_LINKS = {
@@ -964,34 +999,51 @@
       for (const entry of standingsEntries(data)) map[String(entry.team?.id)] = numericStat(entry, "gamesPlayed");
       return map;
     }
-    // ---------- 联赛射手榜 TOP3（ESPN core leaders，CORS 开放） ----------
+    // ---------- 联赛射手榜 / 助攻榜 TOP6（ESPN core leaders，CORS 开放） ----------
     const ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/soccer";
     // 三个联赛的阵容映射表：联赛 -> 常用中文队名，供射手榜球员所属球队标注（可选）。
-    const SCORERS_TITLE = `<div class="scorers-title">射手榜 TOP3</div>`;
+    const SCORERS_TITLE = `<div class="scorers-title">射手榜</div>`;
+    const ASSISTS_TITLE = `<div class="scorers-title">助攻榜</div>`;
     async function loadScorers(league, season, containerId) {
       try {
-        const data = await fetchJSON(`${ESPN_CORE}/leagues/${league}/seasons/${season}/types/1/leaders?limit=3`);
-        const category = (data.categories || []).find((c) => c.name === "goalsLeaders") || data.categories?.[0];
-        const leaders = (category?.leaders || []).slice(0, 3);
-        if (!leaders.length) { $(containerId).innerHTML = SCORERS_TITLE + emptyHTML("射手榜尚未公布。"); return 0; }
-        // 球员详情（姓名 / 国籍）、球队、个人统计（点球）：并行请求，单个失败不拖垮整榜。
+        const data = await fetchJSON(`${ESPN_CORE}/leagues/${league}/seasons/${season}/types/1/leaders?limit=6`);
+        const cats = data.categories || [];
+        const goalCat = cats.find((c) => c.name === "goalsLeaders") || cats[0];
+        const assistCat = cats.find((c) => c.name === "assistsLeaders");
+        const goalLeaders = (goalCat?.leaders || []).slice(0, 6);
+        if (!goalLeaders.length) { $(containerId).innerHTML = SCORERS_TITLE + emptyHTML("射手榜尚未公布。"); return 0; }
+        // 球员详情（姓名 / 国籍）与球队：并行请求，单个失败不拖垮整榜。
         const getRef = async (ref) => { if (!ref) return null; try { return await fetchJSON(ref.replace(/^http:/,"https:")); } catch { return null; } };
-        const details = await Promise.all(leaders.map(async (item) => Promise.all([
-          getRef(item.athlete?.$ref), getRef(item.team?.$ref), getRef(item.statistics?.$ref)
-        ])));
-        const rows = leaders.map((item, index) => {
-          const [ath, team, stats] = details[index];
+        const resolveRows = (leaders) => Promise.all(leaders.map(async (item, index) => {
+          const [ath, team] = await Promise.all([getRef(item.athlete?.$ref), getRef(item.team?.$ref)]);
           const rawName = ath?.fullName || ath?.displayName || "—";
-          const cnName = playerCN(rawName);
-          const country = ath?.citizenship || "";
-          const teamName = team?.displayName || team?.name || "";
-          const goals = Math.round(Number(item.value) || 0);
-          const pkStat = (stats?.splits?.categories || []).flatMap((c) => c.stats || []).find((s) => s.name === "penaltyKickGoals");
-          const pens = pkStat ? Math.round(Number(pkStat.value) || 0) : "—";
-          return `<tr title="${esc(rawName)}"><td><span class="rank${index < 3 ? " top" : ""}">${index + 1}</span></td><td>${esc(cnName)}<small class="scorer-country">${country ? esc(zh(country)) : "—"}</small></td><td>${teamName ? esc(zh(teamName)) : "—"}</td><td class="scorer-pk">${pens}</td><td class="points">${goals}</td></tr>`;
-        }).join("");
-        $(containerId).innerHTML = SCORERS_TITLE + `<div class="table-wrap league-table scorers-table"><table><thead><tr><th>#</th><th>球员</th><th>球队</th><th>点球</th><th>进球</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-        return leaders.length;
+          return {
+            index, rawName, cnName: playerCN(rawName),
+            country: ath?.citizenship || "",
+            teamName: team?.displayName || team?.name || ""
+          };
+        }));
+        const goals = await resolveRows(goalLeaders);
+        // 点球数来自球员个人统计（penaltyKickGoals），逐个并行获取
+        await Promise.all(goalLeaders.map(async (item, index) => {
+          try {
+            const stats = await getRef(item.statistics?.$ref);
+            const pkStat = (stats?.splits?.categories || []).flatMap((c) => c.stats || []).find((s) => s.name === "penaltyKickGoals");
+            goals[index].pens = pkStat ? Math.round(Number(pkStat.value) || 0) : "—";
+          } catch { goals[index].pens = "—"; }
+        }));
+        goals.forEach((p, i) => { p.goals = Math.round(Number(goalLeaders[i].value) || 0); });
+        // 助攻榜 TOP6（与射手榜共用同一次 leaders 请求，assistsLeaders 类别）
+        let assists = [];
+        if (assistCat && (assistCat.leaders || []).length) {
+          assists = (await resolveRows(assistCat.leaders.slice(0, 6))).map((p, i) => ({ ...p, assists: Math.round(Number(assistCat.leaders[i].value) || 0) }));
+        }
+        const goalRows = goals.map((p) => `<tr title="${esc(p.rawName)}"><td><span class="rank${p.index < 3 ? " top" : ""}">${p.index + 1}</span></td><td>${esc(p.cnName)}<small class="scorer-country">${p.country ? esc(zh(p.country)) : "—"}</small></td><td>${p.teamName ? esc(zh(p.teamName)) : "—"}</td><td class="scorer-pk">${p.pens ?? "—"}</td><td class="points">${p.goals}</td></tr>`).join("");
+        const goalsTable = `<div class="table-wrap league-table scorers-table"><table><thead><tr><th>#</th><th>球员</th><th>球队</th><th>点球</th><th>进球</th></tr></thead><tbody>${goalRows}</tbody></table></div>`;
+        const assistRows = assists.map((p) => `<tr title="${esc(p.rawName)}"><td><span class="rank${p.index < 3 ? " top" : ""}">${p.index + 1}</span></td><td>${esc(p.cnName)}<small class="scorer-country">${p.country ? esc(zh(p.country)) : "—"}</small></td><td>${p.teamName ? esc(zh(p.teamName)) : "—"}</td><td class="points">${p.assists}</td></tr>`).join("");
+        const assistsTable = assistRows ? `<div class="assists-sep">${ASSISTS_TITLE}<div class="table-wrap league-table scorers-table assists-table"><table><thead><tr><th>#</th><th>球员</th><th>球队</th><th>助攻</th></tr></thead><tbody>${assistRows}</tbody></table></div></div>` : "";
+        $(containerId).innerHTML = SCORERS_TITLE + goalsTable + assistsTable;
+        return goalLeaders.length;
       } catch {
         $(containerId).innerHTML = SCORERS_TITLE + emptyHTML("射手榜暂不可用（ESPN 数据接口异常）。");
         return 0;
@@ -1002,28 +1054,36 @@
       const fromChild = (data.children || []).find((item) => (item.standings || {}).entries)?.standings?.entries;
       return fromChild || data.standings?.entries || (data.children || []).flatMap((item) => (item.standings || {}).entries || []);
     };
-    function footballTable(data, league) {
+    // ---------- 积分榜全量浮窗：点击积分榜区域弹出全部球队排名 ----------
+    const LEAGUE_TABLES = {}; // league code -> { title, html }
+    function openStandingsModal(code) {
+      const st = LEAGUE_TABLES[code];
+      if (!st) return;
+      $("st-title").textContent = st.title;
+      $("st-body").innerHTML = st.html;
+      $("standings-modal").hidden = false; document.body.classList.add("modal-open");
+    }
+    function closeStandingsModal() { $("standings-modal").hidden = true; document.body.classList.remove("modal-open"); }
+    const tableHeadHTML = `<thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead>`;
+    const standingRowHTML = (entry, opts = {}) => {
+      const rank = Number(numericStat(entry,"rank"));
+      const name = entry.team?.displayName;
+      // AC 米兰在意甲 / 欧战任何榜单中出现都高亮
+      const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
+      return `<tr class="${highlight}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+    };
+    function footballTable(data, league, label) {
       const entries = standingsEntries(data);
       if (!entries.length) return emptyHTML("当前赛季积分榜尚未发布。");
       const all = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
-      const sorted = all.slice(0,6);
-      const rows = sorted.map((entry) => {
-        const rank = Number(numericStat(entry,"rank"));
-        const zone = rank <= 4 ? "ucl" : rank === 5 ? "euro" : "";
-        const name = entry.team?.displayName;
-        // AC 米兰在意甲 / 欧战任何榜单中出现都高亮
-        const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
-        return `<tr class="${highlight}"><td><span class="rank ${zone}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
-      }).join("");
-      // 降级区：倒数三名，版式与积分榜完全一致（同款表头 / 列 / 行高）
-      const tableHead = `<thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead>`;
-      const relRows = all.slice(-3).map((entry) => {
-        const rank = Number(numericStat(entry,"rank"));
-        const name = entry.team?.displayName;
-        const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
-        return `<tr class="${highlight}"><td><span class="rank drop">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
-      }).join("");
-      return `<div class="table-wrap league-table"><table>${tableHead}<tbody>${rows}</tbody></table></div><div class="relegation-block"><div class="rel-title">降级区<span>倒数三名 · ${esc(stat(all[all.length - 1],"gamesPlayed"))} 轮后</span></div><div class="table-wrap league-table"><table>${tableHead}<tbody>${relRows}</tbody></table></div></div>`;
+      const rows = all.slice(0,6).map((entry) => standingRowHTML(entry,{ zone: (r) => r <= 4 ? "ucl" : r === 5 ? "euro" : "" })).join("");
+      // 全量排名浮窗数据：与积分榜同源同列，1–4 欧冠区 / 5 欧战区 / 倒数三位以红色排名条区分
+      const dropStart = all.length - 3;
+      LEAGUE_TABLES[league] = {
+        title: `${label} · 全部排名（${all.length} 队）`,
+        html: `<div class="table-wrap league-table"><table>${tableHeadHTML}<tbody>${all.map((entry,i) => standingRowHTML(entry,{ zone: (r) => r <= 4 ? "ucl" : r === 5 ? "euro" : i >= dropStart ? "drop" : "" })).join("")}</tbody></table></div>`
+      };
+      return `<div class="table-wrap league-table standings-click" title="点击查看全部排名"><table>${tableHeadHTML}<tbody>${rows}</tbody></table></div>`;
     }
     // 欧战联赛阶段全量积分榜（36 队）：1–8 直接晋级十六强 / 9–24 附加赛 / 25–36 淘汰，三档着色。
     function europeTableHTML(data) {
@@ -1133,7 +1193,8 @@
       try {
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/eng.1/standings?season=${season}`);
-        $("epl-table").innerHTML = footballTable(standings,"eng");
+        $("epl-table").innerHTML = footballTable(standings,"eng.1","英超");
+        $("epl-table").onclick = () => openStandingsModal("eng.1");
         await Promise.all([loadTopSixFixtures("eng.1",standings,"epl-fixtures"),loadScorers("eng.1",season,"epl-scorers")]);
         setStatus("epl-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
       } catch (error) {
@@ -1145,7 +1206,8 @@
       try {
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/ita.1/standings?season=${season}`);
-        $("serie-table").innerHTML = footballTable(standings,"ita");
+        $("serie-table").innerHTML = footballTable(standings,"ita.1","意甲");
+        $("serie-table").onclick = () => openStandingsModal("ita.1");
         await Promise.all([loadTopSixFixtures("ita.1",standings,"serie-fixtures"),loadScorers("ita.1",season,"serie-scorers")]);
         setStatus("serie-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
       } catch (error) {
@@ -1159,7 +1221,8 @@
       try {
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/esp.1/standings?season=${season}`);
-        $("laliga-table").innerHTML = footballTable(standings,"esp");
+        $("laliga-table").innerHTML = footballTable(standings,"esp.1","西甲");
+        $("laliga-table").onclick = () => openStandingsModal("esp.1");
         await Promise.all([loadTopSixFixtures("esp.1",standings,"laliga-fixtures"),loadScorers("esp.1",season,"laliga-scorers")]);
         setStatus("laliga-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
       } catch (error) {
@@ -1173,7 +1236,8 @@
       try {
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/${code}/standings?season=${season}`);
-        $(`${key}-table`).innerHTML = footballTable(standings,code);
+        $(`${key}-table`).innerHTML = footballTable(standings,code,label);
+        $(`${key}-table`).onclick = () => openStandingsModal(code);
         await Promise.all([loadTopSixFixtures(`${code}`,standings,`${key}-fixtures`),loadScorers(code,season,`${key}-scorers`)]);
         setStatus(`${key}-status`,`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
       } catch (error) {
@@ -1856,7 +1920,9 @@
     });
     $("sm-close").addEventListener("click",closeNBASalary);
     $("sm-backdrop").addEventListener("click",closeNBASalary);
-    document.addEventListener("keydown",(event) => { if (event.key === "Escape" && !$("salary-modal").hidden) closeNBASalary(); });
+    $("st-close").addEventListener("click",closeStandingsModal);
+    $("st-backdrop").addEventListener("click",closeStandingsModal);
+    document.addEventListener("keydown",(event) => { if (event.key === "Escape") { if (!$("salary-modal").hidden) closeNBASalary(); if (!$("standings-modal").hidden) closeStandingsModal(); } });
     $("refresh-all").addEventListener("click",refreshAll);
     $("manual-toggle").addEventListener("click",() => { $("manual-form").hidden = !$("manual-form").hidden; $("manual-toggle").textContent = $("manual-form").hidden ? "手动补充" : "收起表单"; });
     $("manual-form").addEventListener("submit",(event) => {
