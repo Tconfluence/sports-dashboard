@@ -264,16 +264,17 @@
     .conference-tag.west::before { background: #c46850; }
     .playoff::before { background: #4d7fc0; }
     .playin::before { background: #d39532; }
-    /* ---- 观赛入口 / U17 淘汰赛对阵图 ---- */
-    .watch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; position: relative; z-index: 2; }
-    .watch-actions.compact { grid-column: 1 / -1; margin-top: 1px; padding-top: 8px; border-top: 1px solid var(--line); }
+    /* ---- NBA 固定观赛入口条 ---- */
+    .watch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; position: relative; z-index: 2; }
     .watch-label { color: var(--muted); font-size: 13px; font-weight: 700; margin-right: 2px; }
     .watch-link { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cddbd3; border-radius: 7px; padding: 4px 8px; color: var(--green); background: #f5faf7; text-decoration: none; font-size: 13px; font-weight: 750; line-height: 1.4; }
     .watch-link::after { content: "↗"; font-size: 13px; }
     .watch-link:hover, .watch-link:focus-visible { border-color: var(--green); background: var(--green-soft); outline: none; }
-    .featured-match .watch-link, .ttbl-next-card .watch-link { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.24); }
-    .featured-match .watch-label, .ttbl-next-card .watch-label { color: #aebfb8; }
-    .featured-match .watch-link:hover, .ttbl-next-card .watch-link:hover { color: #183027; background: var(--lime); border-color: var(--lime); }
+    /* NBA 固定观赛入口条：固定放在「今日对阵」面板下方，链接后续填入 NBA_WATCH_LINKS */
+    .watch-actions.strip { margin: -10px 0 22px; padding: 11px 16px; border: 1px solid #cddbd3; border-radius: 10px; background: #fbfdfc; }
+    .watch-actions.strip.pending { border-style: dashed; }
+    .watch-link.pending { border-style: dashed; color: var(--muted); background: transparent; cursor: default; }
+    .watch-link.pending::after { content: none; }
     /* ---- U17 淘汰赛对阵图 ---- */
     .ko-section { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 24px; }
     .ko-match { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
@@ -613,7 +614,6 @@
                 <div class="next-info-row"><label>比赛时间（北京时间）</label><strong id="china-time" class="blank-value">—</strong></div>
                 <div class="next-info-row"><label>阶段 / 场地</label><strong id="china-stage" class="blank-value">—</strong></div>
               </div>
-              <div id="china-watch" hidden></div>
               <p class="auto-note" id="china-note">若官方尚未公布对阵，这里保持空白；赛程更新后会自动填入。</p>
               <button class="text-btn" id="manual-toggle" type="button">手动补充</button>
               <form class="manual-form" id="manual-form" hidden>
@@ -637,6 +637,7 @@
           </div>
           <div class="section-body">
             <div class="nba-games"><div class="panel-title"><h3>今日对阵</h3><span id="nba-date-label">北京时间</span></div><div id="nba-games"><div class="loading-box">正在读取今日 NBA 对阵…</div></div></div>
+            <div class="watch-actions strip" id="nba-watch" hidden></div>
             <div class="nba-games"><div class="panel-title"><h3>明日对阵</h3><span id="nba-tomorrow-label">北京时间</span></div><div id="nba-tomorrow"><div class="loading-box">正在读取明日 NBA 对阵…</div></div></div>
             <div class="conferences">
               <div><div class="panel-title"><h3 class="conference-tag">东部联盟</h3></div><div id="nba-east"><div class="loading-box">正在读取东部排名…</div></div></div>
@@ -669,8 +670,8 @@
   </main>
 
     <footer class="footer">
-      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口指向各平台公开首页，具体场次与直播排期以平台当日公布为准。NBA 观赛入口仅在确认有转播的比赛上显示：当日进行中 / 未开赛的比赛（CCTV5、腾讯）与明日腾讯免费转播名单内的场次；已结束及无转播的比赛一律不带入口，CCTV5 网页端为浏览器直接播放，无需插件。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.4.0</span></div>
+      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口固定显示在 NBA「今日对阵」面板下方，链接为固定配置（后续补充正式链接）。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.5.0</span></div>
     </footer>
   </div>
 
@@ -764,17 +765,17 @@
       "Jonathan Clauss":"乔纳森·克洛斯","Gessime Yassine":"格西梅·亚辛"
     };
     const playerCN = (name) => FOOTBALL_PLAYER_CN[name] || name || "—";
-    const WATCH_LINKS = {
-      football: [{ label:"咪咕视频", url:"https://www.miguvideo.com/" }],
-      nba: [{ label:"CCTV5", url:"https://tv.cctv.com/live/cctv5/" },{ label:"腾讯 NBA", url:"https://sports.qq.com/nba/" }],
-      nbaFree: [{ label:"腾讯 NBA", url:"https://sports.qq.com/nba/" }],
-      ttbl: [{ label:"优酷体育", url:"https://sports.youku.com/" },{ label:"Dyn · TTBL", url:"https://www.dyn.sport/sportarten/ttbl" }],
-      u17: [{ label:"FIFA+ 官方", url:"https://www.fifa.com/fifaplus/" },{ label:"咪咕视频", url:"https://www.miguvideo.com/" }]
-    };
-    function watchLinksHTML(type, extraClass = "") {
-      const links = (WATCH_LINKS[type] || []).map((item) => `<a class="watch-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="打开${esc(item.label)}观赛平台（新窗口）">${esc(item.label)}</a>`).join("");
-      return links ? `<div class="watch-actions ${esc(extraClass)}"><span class="watch-label">观赛入口</span>${links}</div>` : "";
+    // NBA 固定观赛入口：固定放在「今日对阵」面板下方，不再按场次条件显示。
+    // 正式链接确定后在此数组填入 { label:"平台名", url:"https://…" } 即可，可填多个；为空时显示虚线占位。
+    const NBA_WATCH_LINKS = [];
+    function renderNBAWatch() {
+      const box = $("nba-watch");
+      const links = NBA_WATCH_LINKS.map((item) => `<a class="watch-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="打开${esc(item.label)}观赛平台（新窗口）">${esc(item.label)}</a>`).join("");
+      if (links) { box.classList.remove("pending"); box.innerHTML = `<span class="watch-label">观赛入口</span>${links}`; }
+      else { box.classList.add("pending"); box.innerHTML = `<span class="watch-label">观赛入口</span><span class="watch-link pending">链接待提供</span>`; }
+      box.hidden = false;
     }
+    renderNBAWatch();
     const ESPN_SITE = "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba";
     // NBA 官方 2026-07-01 公布的 2026-27 赛季薪资标准（美元）
     const NBA_CAPS = { cap:164961000, tax:200428000, apron1:209015000, apron2:221686000, min:148465000, note:"NBA 官方公布（2026-07-01）" };
@@ -1299,7 +1300,7 @@
       if (upcoming.length) {
         const [first, ...rest] = upcoming;
         const stageLabel = INTL_COMP_NAMES[first.comp] || "国家队赛事";
-        nextBox.innerHTML = `<div class="featured-match ita"><div class="featured-label">ITALY · NEXT MATCH · ${esc(stageLabel)}</div><div class="featured-teams"><div class="featured-team">${logo(first.home.logo,first.home.name)}${esc(zh(first.home.name))}</div><div class="versus">VS</div><div class="featured-team">${logo(first.away.logo,first.away.name)}${esc(zh(first.away.name))}</div></div><div class="featured-time">${esc(formatTime(first.date,true))}</div><div class="featured-venue">${esc(first.venue || "场地待确认")} · ${esc(first.detail || "未开赛")}</div>${watchLinksHTML("football")}</div>${rest.length ? `<div class="next-list">${rest.map((event) => `<div class="next-row"><span>${esc(zh(event.home.name))} vs ${esc(zh(event.away.name))}</span><span>${esc(formatTime(event.date))} · ${esc(INTL_COMP_NAMES[event.comp] || "")}</span></div>`).join("")}</div>` : ""}`;
+        nextBox.innerHTML = `<div class="featured-match ita"><div class="featured-label">ITALY · NEXT MATCH · ${esc(stageLabel)}</div><div class="featured-teams"><div class="featured-team">${logo(first.home.logo,first.home.name)}${esc(zh(first.home.name))}</div><div class="versus">VS</div><div class="featured-team">${logo(first.away.logo,first.away.name)}${esc(zh(first.away.name))}</div></div><div class="featured-time">${esc(formatTime(first.date,true))}</div><div class="featured-venue">${esc(first.venue || "场地待确认")} · ${esc(first.detail || "未开赛")}</div></div>${rest.length ? `<div class="next-list">${rest.map((event) => `<div class="next-row"><span>${esc(zh(event.home.name))} vs ${esc(zh(event.away.name))}</span><span>${esc(formatTime(event.date))} · ${esc(INTL_COMP_NAMES[event.comp] || "")}</span></div>`).join("")}</div>` : ""}`;
       } else {
         nextBox.innerHTML = emptyHTML("官方尚未公布意大利队下一场比赛；赛程公布后刷新页面会自动显示。");
       }
@@ -1377,9 +1378,6 @@
       $("china-opponent").textContent = opponent || "—"; $("china-time").textContent = time || "—"; $("china-stage").textContent = stage || "—";
       ["china-opponent","china-time","china-stage"].forEach((id) => $(id).classList.toggle("blank-value",!$(id).textContent || $(id).textContent === "—"));
       $("china-note").textContent = note;
-      const watch = $("china-watch");
-      if (opponent || manualMode) { watch.innerHTML = watchLinksHTML("u17"); watch.hidden = false; }
-      else { watch.innerHTML = ""; watch.hidden = true; }
       if (manualMode) { $("manual-opponent").value = manual.opponent || ""; $("manual-time").value = manual.time || ""; $("manual-stage").value = manual.stage || ""; }
     }
     async function loadU17() {
@@ -1471,15 +1469,12 @@
       }).join("");
       return `<div class="table-wrap"><table><thead><tr><th>#</th><th>球队</th><th>胜</th><th>负</th><th>胜率</th><th>胜差</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
-    // 明日腾讯免费转播名单（客场, 主场，ESPN 英文名）。名单外场次一律不带观赛入口。
     // NBA 对阵队名简称（均 ≤3 字），key 为 ESPN 英文全名；未命中时回退到中文全名。
     const NBA_SHORT = {
       "Atlanta Hawks":"老鹰","Boston Celtics":"凯尔特","Brooklyn Nets":"篮网","Charlotte Hornets":"黄蜂","Chicago Bulls":"公牛","Cleveland Cavaliers":"骑士","Detroit Pistons":"活塞","Indiana Pacers":"步行者","Miami Heat":"热火","Milwaukee Bucks":"雄鹿","New York Knicks":"尼克斯","Orlando Magic":"魔术","Philadelphia 76ers":"76人","Toronto Raptors":"猛龙","Washington Wizards":"奇才",
       "Dallas Mavericks":"独行侠","Denver Nuggets":"掘金","Golden State Warriors":"勇士","Houston Rockets":"火箭","LA Clippers":"快船","Los Angeles Lakers":"湖人","Memphis Grizzlies":"灰熊","Minnesota Timberwolves":"森林狼","New Orleans Pelicans":"鹈鹕","Oklahoma City Thunder":"雷霆","Phoenix Suns":"太阳","Portland Trail Blazers":"开拓者","Sacramento Kings":"国王","San Antonio Spurs":"马刺","Utah Jazz":"爵士"
     };
     const nbaShort = (name) => NBA_SHORT[name] || zh(name);
-    const NBA_FREE_TOMORROW = [["Indiana Pacers","Chicago Bulls"]];
-    const isNBAFreeTomorrow = (event) => NBA_FREE_TOMORROW.some(([away,home]) => event.away?.name === away && event.home?.name === home || event.home?.name === away && event.away?.name === home);
     // 连续客场段阈值：仅 5 场及以上才在列表顶部提示条中汇总；对阵卡片内不再单独标注。
     const ROADTRIP_MIN = 5;
     function nbaGamesHTML(events,dayKey,tomorrow = false,trips = null) {
@@ -1496,11 +1491,9 @@
         if (trip && trip.run >= ROADTRIP_MIN) stripEntries.push(`${esc(nbaShort(ev.away.name))} ${trip.run} 连客（本段 ${recordText(trip)}）`);
       });
       const strip = stripEntries.length ? `<div class="roadtrip-strip">✈️ 连续客场（${ROADTRIP_MIN} 场及以上）：${stripEntries.join(" · ")}</div>` : "";
-      // 观赛入口规则：明日仅腾讯免费转播名单内的场次显示（腾讯入口）；当日仅进行中 / 未开赛的比赛显示，已结束的比赛不再显示。
+      // 观赛入口已固定放「今日对阵」面板下方（NBA_WATCH_LINKS / renderNBAWatch），对阵卡片内不再按场次显示。
       return `${strip}<div class="game-grid">${events.map((event) => {
-        const show = tomorrow ? isNBAFreeTomorrow(event) : event.state !== "post";
-        const type = tomorrow ? "nbaFree" : "nba";
-        return `<article class="game-card"><div class="game-time">${esc(formatTime(event.date))} · ${esc(event.detail || "未开赛")}</div><div class="game-team"><span><span class="venue-tag">客</span>${logo(event.away.logo,event.away.name)}${esc(nbaShort(event.away.name))}</span><span class="game-score">${esc(event.away.score)}</span></div><div class="game-team"><span><span class="venue-tag home">主</span>${logo(event.home.logo,event.home.name)}${esc(nbaShort(event.home.name))}</span><span class="game-score">${esc(event.home.score)}</span></div>${show ? watchLinksHTML(type) : ""}</article>`;
+        return `<article class="game-card"><div class="game-time">${esc(formatTime(event.date))} · ${esc(event.detail || "未开赛")}</div><div class="game-team"><span><span class="venue-tag">客</span>${logo(event.away.logo,event.away.name)}${esc(nbaShort(event.away.name))}</span><span class="game-score">${esc(event.away.score)}</span></div><div class="game-team"><span><span class="venue-tag home">主</span>${logo(event.home.logo,event.home.name)}${esc(nbaShort(event.home.name))}</span><span class="game-score">${esc(event.home.score)}</span></div></article>`;
       }).join("")}</div>`;
     }
     const nbaMoney = (value) => `$${new Intl.NumberFormat("en-US").format(Math.round(value))}`;
@@ -1757,7 +1750,7 @@
       } else {
         const homeCN = ttblTeam(next.homeId, next.home), awayCN = ttblTeam(next.awayId, next.away);
         const dusIsAway = next.awayId ? next.awayId === DUS_ID : /Düsseldorf/i.test(next.away);
-        $("ttbl-next").innerHTML = `<div class="ttbl-next-card"><div class="tn-label">NEXT BUNDESLIGA MATCH · 第 ${next.gameday || "—"} 轮</div><div class="tn-vs">${esc(homeCN)}<span>vs</span>${esc(awayCN)}</div><div class="tn-time">${esc(ttblWhen(next.timeStamp))}</div><div class="tn-meta">${dusIsAway ? "客场作战" : "主场作战"} · ${esc(next.venue || "场地待确认")}（北京时间）</div>${watchLinksHTML("ttbl")}</div>${snapshotMode ? `<p class="snapshot-note">当前显示已核实快照（${esc(data.verifiedAt)}）。TTBL 官网未开放跨域，实时刷新需公共代理可用；点击“立即刷新”会重试。</p>` : ""}`;
+        $("ttbl-next").innerHTML = `<div class="ttbl-next-card"><div class="tn-label">NEXT BUNDESLIGA MATCH · 第 ${next.gameday || "—"} 轮</div><div class="tn-vs">${esc(homeCN)}<span>vs</span>${esc(awayCN)}</div><div class="tn-time">${esc(ttblWhen(next.timeStamp))}</div><div class="tn-meta">${dusIsAway ? "客场作战" : "主场作战"} · ${esc(next.venue || "场地待确认")}（北京时间）</div></div>${snapshotMode ? `<p class="snapshot-note">当前显示已核实快照（${esc(data.verifiedAt)}）。TTBL 官网未开放跨域，实时刷新需公共代理可用；点击“立即刷新”会重试。</p>` : ""}`;
       }
       $("ttbl-upcoming").innerHTML = upcoming.length ? upcoming.map((m) => {
         const dus = m.homeId === DUS_ID || m.awayId === DUS_ID;
