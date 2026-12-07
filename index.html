@@ -96,6 +96,14 @@
     /* 左右等宽：以容器中线对称，左积分榜与右对阵区宽度一致 */
     .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
     .split.serie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    /* ---- 分区页签 ---- */
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+    .tab-btn { border: 1px solid #cddbd3; background: #fff; padding: 11px 26px; border-radius: 11px; font-size: 16px; font-weight: 800; color: var(--muted); cursor: pointer; letter-spacing: .04em; transition: background .15s, color .15s, border-color .15s; }
+    .tab-btn:hover, .tab-btn:focus-visible { border-color: var(--green); color: var(--green); outline: none; }
+    .tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
     .panel-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
     .panel-title h3 { margin: 0; font-size: 18px; }
     .panel-title h3.h-sm { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: .06em; }
@@ -243,11 +251,18 @@
     .sm-total .cap-line { font-size: 13px; color: var(--muted); margin-top: 7px; line-height: 1.9; }
     .cap-delta.over { color: var(--red); font-weight: 800; }
     .cap-delta.under { color: var(--green); font-weight: 800; }
-    .sm-scale { position: relative; height: 26px; border-radius: 9px; margin: 30px 6px 52px; }
+    .sm-scale { position: relative; height: 26px; border-radius: 9px; margin: 30px 6px 14px; }
     .sm-scale .mark { position: absolute; top: -7px; bottom: -7px; width: 2px; background: rgba(20,42,37,.42); transform: translateX(-1px); }
-    .sm-scale .mark small { position: absolute; top: 100%; margin-top: 5px; transform: translateX(-50%); font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; text-align: center; line-height: 1.5; }
     .sm-scale .total-pin { position: absolute; top: -10px; bottom: -10px; width: 3px; background: var(--navy); border-radius: 2px; transform: translateX(-1.5px); }
     .sm-scale .total-pin small { position: absolute; bottom: 100%; margin-bottom: 4px; transform: translateX(-50%); font-size: 13px; font-weight: 850; color: #183027; background: var(--lime); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    /* 工资帽阈值图例：独立卡片网格，避免标线文字重叠 */
+    .sm-cap-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0 2px 12px; }
+    .sm-cap-chip { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+    .sm-cap-chip .cap-name { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 750; color: var(--muted); white-space: nowrap; }
+    .sm-cap-chip .cap-name i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+    .sm-cap-chip .cap-val { font-size: 16px; font-weight: 850; color: var(--navy); letter-spacing: -.01em; margin-top: 3px; }
+    .sm-cap-chip .cap-val.over { color: var(--red); }
+    @media (max-width: 760px) { .sm-cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .sm-scale-legend { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0 4px; }
     .sm-table table { min-width: 700px; }
     .player-cell { display: flex; align-items: center; gap: 9px; min-width: 118px; font-weight: 700; }
@@ -277,6 +292,42 @@
     .watch-link.pending::after { content: none; }
     /* ---- U17 淘汰赛对阵图 ---- */
     .ko-section { border-top: 1px solid var(--line); margin-top: 27px; padding-top: 24px; }
+    /* ---- 斯诺克模块（综合体育页签）：排名 / 冠亚军 / 英锦赛对阵图，数据为内嵌公开快照 ---- */
+    .snooker-split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; align-items: start; }
+    .sn-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .sn-table th { text-align: left; color: var(--muted); font-size: 12px; font-weight: 700; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+    .sn-table td { padding: 4.5px 8px; border-bottom: 1px solid #eef4f0; }
+    .sn-table tr:last-child td { border-bottom: none; }
+    .sn-table td.sn-pts { font-variant-numeric: tabular-nums; color: var(--muted); }
+    .sn-rank-1 { background: var(--green-soft); }
+    .sn-cn { color: #b3261e; font-weight: 800; }
+    .sn-cn-tag { display: inline-block; margin-left: 5px; font-size: 10.5px; color: #fff; background: #b3261e; border-radius: 4px; padding: 0.5px 4px; vertical-align: 1px; font-weight: 700; }
+    .sn-cn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; }
+    .sn-cn-item { display: flex; align-items: baseline; gap: 7px; font-size: 13px; padding: 3px 8px; border-bottom: 1px dashed #e3ede7; }
+    .sn-cn-item b { color: var(--muted); font-size: 11.5px; min-width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+    .sn-cn-item span { margin-left: auto; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .sn-cn-item .ev { font-size: 10.5px; color: #fff; background: #b3261e; border-radius: 4px; padding: 0.5px 4px; font-weight: 700; }
+    .sn-cn-title { margin-top: 20px; }
+    .snooker-bracket { display: grid; grid-template-columns: 1.35fr 1.1fr 1fr 0.9fr; gap: 9px; align-items: stretch; }
+    .sn-br-col { display: flex; flex-direction: column; justify-content: space-around; gap: 7px; }
+    .sn-round-label { text-align: center; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .06em; margin-bottom: 2px; }
+    .sn-match { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+    .sn-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4.5px 10px; font-size: 13px; line-height: 1.45; }
+    .sn-row + .sn-row { border-top: 1px solid #eef4f0; }
+    .sn-row.win { background: var(--green-soft); font-weight: 800; }
+    .sn-row .sn-score { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 16px; text-align: right; }
+    .sn-row.win .sn-score { color: var(--green); }
+    .sn-champ-col { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .sn-champ-card { border: 1.5px solid var(--lime, #cddbd3); background: var(--green); color: #fff; border-radius: 10px; padding: 13px 14px; text-align: center; }
+    .sn-champ-card .t { font-size: 11.5px; letter-spacing: .08em; opacity: .85; font-weight: 800; }
+    .sn-champ-card .n { font-size: 17px; font-weight: 900; margin-top: 3px; }
+    .sn-champ-card .s { font-size: 12px; opacity: .85; margin-top: 3px; }
+    .sn-r32-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 22px; }
+    .sn-r32-item { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; padding: 2.5px 8px; border-bottom: 1px dashed #e3ede7; }
+    .sn-r32-item .win-name { font-weight: 700; }
+    .sn-r32-item .sc { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .sn-r32-item .lose-name { color: var(--muted); }
+    .sn-r32-title { margin-top: 20px; }
     .ko-match { border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
     .ko-match:hover { border-color: #b8c9c0; }
     .ko-match.is-live { border-color: #d7a94a; background: #fffaf0; }
@@ -447,9 +498,6 @@
         </div>
       </div>
       <div class="topbar-right">
-        <nav class="nav" aria-label="赛事导航">
-          <a href="#epl">英超</a><a href="#laliga">西甲</a><a href="#serie-a">意甲</a><a href="#bundesliga">德甲</a><a href="#ligue-1">法甲</a><a href="#uefa">欧战</a><a href="#italy">意大利</a><a href="#ttbl">樊振东</a><a href="#u17">U17</a><a href="#nba">NBA</a>
-        </nav>
         <button class="refresh-btn topbar-refresh" id="refresh-all" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
           <span>立即刷新</span>
@@ -480,6 +528,13 @@
       </div>
 
       <div class="dashboard">
+        <div class="tab-bar" role="tablist" aria-label="看板分区">
+          <button class="tab-btn active" data-tab="football" type="button" role="tab" aria-selected="true">⚽ 足球联赛</button>
+          <button class="tab-btn" data-tab="nba" type="button" role="tab" aria-selected="false">🏀 NBA</button>
+          <button class="tab-btn" data-tab="comprehensive" type="button" role="tab" aria-selected="false">🌐 综合体育</button>
+          <button class="tab-btn" data-tab="cups" type="button" role="tab" aria-selected="false">🏆 杯赛</button>
+        </div>
+        <div class="tab-pane active" data-tab="football">
         <section class="section" id="epl">
           <div class="section-head">
             <div class="section-title"><span class="league-badge purple">EN</span><div><h2>英格兰超级联赛</h2></div></div>
@@ -551,6 +606,33 @@
             </div>
           </div>
         </section>
+        </div>
+        <div class="tab-pane" data-tab="comprehensive">
+
+        <section class="section" id="snooker">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">SNK</span><div><h2>斯诺克 · 世界排名与英锦赛</h2></div></div>
+            <div class="source-status">公开数据快照 · 2026-12-07 更新</div>
+          </div>
+          <div class="section-body snooker-split">
+            <div>
+              <div class="panel-title"><h3>世界排名 · TOP16</h3><span>官方排名 · 英锦赛后更新</span></div>
+              <div id="snooker-top16"></div>
+            </div>
+            <div>
+              <div class="panel-title"><h3>2026 年主要赛事冠亚军</h3><span>三大赛 + 大型排名赛 / 邀请赛</span></div>
+              <div id="snooker-events"></div>
+              <div class="panel-title sn-cn-title"><h3>中国球员排名</h3><span>TOP16 之外的全部中国球员</span></div>
+              <div id="snooker-china"></div>
+            </div>
+          </div>
+          <div class="ko-section">
+            <div class="panel-title"><h3>英锦赛对阵图 · 已完赛</h3><span id="snooker-bracket-label">特鲁姆普 10-6 吴宜泽 夺冠 · 12-06 约克</span></div>
+            <div class="snooker-bracket" id="snooker-bracket"></div>
+            <div class="panel-title sn-r32-title"><h3>32 强赛果</h3><span>正赛首轮 · 11-28 至 12-01</span></div>
+            <div class="sn-r32-grid" id="snooker-r32"></div>
+          </div>
+        </section>
 
         <section class="section" id="italy">
           <div class="section-head">
@@ -594,6 +676,8 @@
             </div>
           </div>
         </section>
+        </div>
+        <div class="tab-pane" data-tab="cups">
 
         <section class="section" id="u17">
           <div class="section-head">
@@ -629,6 +713,8 @@
             <div id="u17-bracket"><div class="loading-box">正在读取淘汰赛对阵…</div></div>
           </div>
         </section>
+        </div>
+        <div class="tab-pane" data-tab="nba">
 
         <section class="section" id="nba">
           <div class="section-head">
@@ -645,6 +731,7 @@
             </div>
           </div>
         </section>
+        </div>
       </div>
       <div class="salary-modal" id="standings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="st-title">
       <div class="sm-backdrop" id="st-backdrop"></div>
@@ -670,8 +757,8 @@
   </main>
 
     <footer class="footer">
-      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。观赛入口固定显示在 NBA「今日对阵」面板下方，链接为固定配置（后续补充正式链接）。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.5.0</span></div>
+      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。看板分为「足球联赛 / NBA / 综合体育」三个分区页签，默认显示足球联赛，上次停留的页签会在下次打开时自动恢复；各分区数据在打开页面时统一后台加载，切换页签无需重新请求。观赛入口固定显示在 NBA「今日对阵」面板下方，链接为固定配置（后续补充正式链接）。NBA 球队薪资由公开薪资快照（nbasalaries.com，全量 526 人含双向合同，核实于 2026-12-06）与 ESPN 合同接口合并核算，快照缺失时回退 ESPN 数据，两者均无的球员标注「无公开数据」且不计入总额；薪资快照为静态数据，实际签约变动以官方公告为准。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.0</span></div>
     </footer>
   </div>
 
@@ -779,26 +866,235 @@
     const ESPN_SITE = "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba";
     // NBA 官方 2026-07-01 公布的 2026-27 赛季薪资标准（美元）
     const NBA_CAPS = { cap:164961000, tax:200428000, apron1:209015000, apron2:221686000, min:148465000, note:"NBA 官方公布（2026-07-01）" };
+    // ---------- 斯诺克（综合体育页签）：公开数据快照，无实时 API（api.snooker.org 需 X-Requested-By 白名单授权） ----------
+    // 更新方法：① 排名——每站排名赛结束后查 WPBSA 官方排名（微信公众号"斯诺克世界排名"月更文章含中文全表），更新 TOP16 与中国球员两表；
+    // ② 冠亚军——新增大赛后在 SNOOKER_EVENTS_2026 追加一行；③ 对阵图——下一站大赛（如大师赛）参照 SNOOKER_UK_BRACKET 结构重填。
+    // 排名来源：2026-12-07 官方更新（扣除 2024 英锦赛积分、计入 2026 英锦赛积分）；英锦赛签表来源：WST / 新浪体育 / 台球HQ 公开赛果（核实于 2026-12-07）。
+    const SNOOKER_TOP16 = [
+      { rank:1, name:"吴宜泽", pts:1348900, cn:1 }, { rank:2, name:"赵心童", pts:1296300, cn:1 },
+      { rank:3, name:"特鲁姆普", pts:1122550 }, { rank:4, name:"尼尔·罗伯逊", pts:1095750 },
+      { rank:5, name:"塞尔比", pts:1084250 }, { rank:6, name:"希金斯", pts:961750 },
+      { rank:7, name:"墨菲", pts:886400 }, { rank:8, name:"凯伦·威尔逊", pts:838550 },
+      { rank:9, name:"马克·威廉姆斯", pts:786450 }, { rank:10, name:"霍金斯", pts:570800 },
+      { rank:11, name:"奥沙利文", pts:536000 }, { rank:12, name:"马克·艾伦", pts:502900 },
+      { rank:13, name:"韦克林", pts:490150 }, { rank:14, name:"肖国栋", pts:470900, cn:1 },
+      { rank:15, name:"常冰玉", pts:445700, cn:1 }, { rank:16, name:"卡特", pts:390400 }
+    ];
+    const SNOOKER_CHINA = [
+      { rank:17, name:"张安达", pts:375500 }, { rank:18, name:"周跃龙", pts:363700 },
+      { rank:23, name:"丁俊晖", pts:330600 }, { rank:25, name:"斯佳辉", pts:306875 },
+      { rank:26, name:"袁思俊", pts:302300 }, { rank:29, name:"雷佩凡", pts:265050 },
+      { rank:31, name:"庞俊旭", pts:255750 }, { rank:41, name:"范争一", pts:167100 },
+      { rank:48, name:"徐思", pts:154300 }, { rank:49, name:"贺国强", pts:147250 },
+      { rank:53, name:"刘宏宇", pts:122950 }, { rank:57, name:"龙泽煌", pts:112825 },
+      { rank:62, name:"江俊", pts:102100 }, { rank:66, name:"傅家俊", pts:95850 },
+      { rank:68, name:"吕昊天", pts:95125 }, { rank:73, name:"高阳", pts:70850 },
+      { rank:75, name:"姚朋成", pts:68300 }, { rank:79, name:"王信伯", pts:44150 },
+      { rank:81, name:"蓝裕豪", pts:41800 }, { rank:83, name:"许医尘", pts:38475 },
+      { rank:86, name:"赵翰洋", pts:32225 }, { rank:89, name:"刘文炜", pts:26100 },
+      { rank:91, name:"巩晨智", pts:23850 }, { rank:94, name:"张家玮", pts:22850 },
+      { rank:97, name:"黄佳浩", pts:20425 }, { rank:99, name:"罗泽涛", pts:19850 },
+      { rank:113, name:"邓壕辉", pts:10325 }, { rank:119, name:"吴安仪", pts:7000, ev:"女子" },
+      { rank:121, name:"刘杨", pts:6000 }, { rank:124, name:"白雨露", pts:3000, ev:"女子" }
+    ];
+    const SNOOKER_EVENTS_2026 = [
+      { event:"大师赛", month:"1月", champ:"凯伦·威尔逊", score:"10-6", runner:"希金斯", inv:1 },
+      { event:"德国大师赛", month:"2月", champ:"特鲁姆普", score:"10-4", runner:"墨菲" },
+      { event:"世界大奖赛", month:"2月", champ:"赵心童", score:"10-6", runner:"张安达" },
+      { event:"球员锦标赛", month:"2月", champ:"赵心童", score:"10-7", runner:"希金斯" },
+      { event:"巡回锦标赛", month:"4月", champ:"赵心童", score:"10-3", runner:"特鲁姆普" },
+      { event:"世锦赛", month:"4-5月", champ:"吴宜泽", score:"18-17", runner:"墨菲" },
+      { event:"上海大师赛", month:"8月", champ:"特鲁姆普", score:"11-6", runner:"凯伦·威尔逊", inv:1 },
+      { event:"武汉公开赛", month:"8月", champ:"常冰玉", score:"10-7", runner:"赵心童" },
+      { event:"深圳公开赛", month:"10月", champ:"吴宜泽", score:"10-5", runner:"袁思俊" },
+      { event:"英锦赛", month:"12月", champ:"特鲁姆普", score:"10-6", runner:"吴宜泽" }
+    ];
+    const SNOOKER_CN_PLAYERS = new Set(["吴宜泽","赵心童","肖国栋","常冰玉","张安达","周跃龙","丁俊晖","斯佳辉","袁思俊","雷佩凡","庞俊旭","范争一","徐思","贺国强","刘宏宇","龙泽煌","江俊","傅家俊","吕昊天","高阳","姚朋成","王信伯","蓝裕豪","许医尘","赵翰洋","刘文炜","巩晨智","张家玮","黄佳浩","罗泽涛","邓壕辉","吴安仪","刘杨","白雨露"]);
+    // 英锦赛签表：R16 → QF → SF → F，每场 [上, 下, 上比分, 下比分]；r32 为 32 强赛果（胜者, 比分, 负者）
+    const SNOOKER_UK_BRACKET = {
+      r16: [
+        ["常冰玉", "塞尔比", 6, 4], ["马克·威廉姆斯", "凯伦·威尔逊", 6, 4],
+        ["奥沙利文", "尼尔·罗伯逊", 6, 3], ["特鲁姆普", "乔·奥康纳", 6, 2],
+        ["墨菲", "霍金斯", 6, 2], ["吴宜泽", "丁俊晖", 6, 5],
+        ["张安达", "赵心童", 6, 1], ["马克·艾伦", "希金斯", 6, 4]
+      ],
+      qf: [
+        ["常冰玉", "马克·威廉姆斯", 6, 0], ["特鲁姆普", "奥沙利文", 6, 4],
+        ["吴宜泽", "墨菲", 6, 2], ["张安达", "马克·艾伦", 6, 4]
+      ],
+      sf: [
+        ["特鲁姆普", "常冰玉", 6, 4], ["吴宜泽", "张安达", 6, 4]
+      ],
+      f: ["特鲁姆普", "吴宜泽", 10, 6],
+      champion: "特鲁姆普",
+      r32: [
+        ["塞尔比", "6-2", "塞尔特"], ["马克·威廉姆斯", "6-5", "马奎尔"],
+        ["常冰玉", "6-5", "周跃龙"], ["凯伦·威尔逊", "6-3", "范争一"],
+        ["奥沙利文", "6-4", "利索夫斯基"], ["尼尔·罗伯逊", "6-4", "海菲尔德"],
+        ["乔·奥康纳", "6-5", "韦克林"], ["特鲁姆普", "6-3", "瓦菲"],
+        ["丁俊晖", "6-5", "卡特"], ["吴宜泽", "6-5", "霍尔特"],
+        ["霍金斯", "6-0", "汤姆·福德"], ["墨菲", "6-3", "塔猜亚"],
+        ["赵心童", "6-3", "埃默里"], ["马克·艾伦", "6-3", "袁思俊"],
+        ["希金斯", "6-4", "齐津斯"], ["张安达", "6-3", "肖国栋"]
+      ]
+    };
+    const snPlayer = (name) => SNOOKER_CN_PLAYERS.has(name) ? `<span class="sn-cn">${name}<i class="sn-cn-tag">中</i></span>` : name;
+    function renderSnooker() {
+      const pts = (n) => n.toLocaleString("en-US");
+      $("snooker-top16").innerHTML = `<table class="sn-table"><thead><tr><th>#</th><th>球员</th><th>积分 (£)</th></tr></thead><tbody>${SNOOKER_TOP16.map((r) => `<tr class="${r.rank === 1 ? "sn-rank-1" : ""}"><td>${r.rank}</td><td>${snPlayer(r.name)}</td><td class="sn-pts">${pts(r.pts)}</td></tr>`).join("")}</tbody></table>`;
+      $("snooker-china").innerHTML = `<div class="sn-cn-grid">${SNOOKER_CHINA.map((r) => `<div class="sn-cn-item"><b>${r.rank}</b>${r.name}${r.ev ? `<i class="ev">${r.ev}</i>` : ""}<span>${pts(r.pts)}</span></div>`).join("")}</div>`;
+      $("snooker-events").innerHTML = `<table class="sn-table"><thead><tr><th>赛事</th><th>冠军</th><th>决赛</th><th>亚军</th></tr></thead><tbody>${SNOOKER_EVENTS_2026.map((e) => `<tr><td>${e.event}${e.inv ? ` <i class="ev" style="background:#5b7a6e">邀请</i>` : ""}<small style="color:var(--muted)"> ${e.month}</small></td><td class="sn-cn-td">${snPlayer(e.champ)}</td><td class="sn-pts">${e.score}</td><td>${snPlayer(e.runner)}</td></tr>`).join("")}</tbody></table>`;
+      const rowHTML = (name, s, win) => `<div class="sn-row ${win ? "win" : ""}">${snPlayer(name)}<span class="sn-score">${s}</span></div>`;
+      const matchHTML = (m) => `<div class="sn-match">${rowHTML(m[0], m[2], m[2] > m[3])}${rowHTML(m[1], m[3], m[3] > m[2])}</div>`;
+      const colHTML = (title, matches) => `<div class="sn-br-col"><div class="sn-round-label">${title}</div>${matches.map(matchHTML).join("")}</div>`;
+      const f = SNOOKER_UK_BRACKET.f;
+      $("snooker-bracket").innerHTML = colHTML("16 强", SNOOKER_UK_BRACKET.r16) + colHTML("1/4 决赛", SNOOKER_UK_BRACKET.qf) + colHTML("半决赛", SNOOKER_UK_BRACKET.sf) + `<div class="sn-br-col"><div class="sn-round-label">决赛</div>${matchHTML(f)}<div class="sn-champ-card"><div class="t">CHAMPION · 冠军</div><div class="n">${snPlayer(SNOOKER_UK_BRACKET.champion)}</div><div class="s">第 3 座英锦赛冠军 · 第 32 冠</div></div></div>`;
+      $("snooker-r32").innerHTML = SNOOKER_UK_BRACKET.r32.map((m) => `<div class="sn-r32-item"><span class="win-name">${snPlayer(m[0])}</span><span class="sc">${m[1]}</span><span class="lose-name">${snPlayer(m[2])}</span></div>`).join("");
+    }
+    // NBA 2026-27 赛季球员薪资公开数据快照（527 人，含双向合同），key 为球员名 slug。
+    // 来源：nbasalaries.com 公开薪资页（核实于 2026-12-06）；用于补全 ESPN 合同接口缺失的工资并核算球队工资总额。
+    // 更新方法：重新抓取该站各分页，按 "slug 工资" 逐行更新本表即可。
+    const NBA_SALARY_SNAPSHOT = {
+      verifiedAt: "2026-12-06",
+      source: "nbasalaries.com",
+      data: {
+      "aaron-gordon":31978037,"aaron-nesmith":11000000,"aaron-wiggins":8831776,"ace-bailey":9523080,
+      "aday-mara":5791680,"adem-bona":2296271,"adou-thiero":2150917,"aj-dybantsa":14748000,
+      "aj-green":10044644,"aj-johnson":3237120,"ajay-mitchell":2850000,"al-horford":6822000,
+      "alex-caruso":19550160,"alex-karaban":2948280,"alex-morales":678882,"alex-sarr":12370680,
+      "alijah-martin":2185116,"allen-graves":4065720,"alperen-sengun":35642202,"alpha-diallo":1357763,
+      "amari-williams":679042,"amen-thompson":12258609,"andre-drummond":3876529,"andrew-nembhard":19550160,
+      "andrew-wiggins":30169644,"anfernee-simons":6000000,"anthony-black":10106316,"anthony-davis":58456566,
+      "anthony-edwards":48924624,"anthony-gill":3066143,"ariel-hukporti":3400000,"arthur-kaluma":678882,
+      "asa-newell":3399480,"ausar-thompson":11117925,"austin-reaves":41240250,"ayo-dosunmu":19310345,
+      "baba-miller":1705630,"bam-adebayo":49488300,"baylor-scheierman":2744040,"ben-saraf":3028560,
+      "ben-sheppard":5031669,"ben-simmons":3524115,"bennedict-mathurin":7804878,"bennett-stirtz":4717320,
+      "bilal-coulibaly":9240012,"bobby-portis-jr":14521414,"bogdan-bogdanovic":3524115,"bogoljub-markovic":1357763,
+      "bones-hyland":2845883,"braden-smith":678882,"bradley-beal":6424800,"branden-carlson":2449421,
+      "brandin-podziemski":5679459,"brandon-ingram":40000000,"brandon-miller":15104626,"brandon-williams":2625627,
+      "brayden-burries":6417360,"brice-sensabaugh":4862237,"bronny-james":2296271,"brook-lopez":9187500,
+      "brooks-barnhizer":678882,"bruce-thornton":1357763,"bryce-hopkins":678882,"bryce-mcgowens":2584539,
+      "bub-carrington":4900560,"buddy-hield":9658536,"cade-cunningham":50105628,"caleb-love":678882,
+      "caleb-martin":8963901,"caleb-wilson":10683720,"cam-christie":678882,"cam-spencer":2411090,
+      "cam-thomas":2175301,"cam-whitmore":678882,"cameron-boozer":11849760,"cameron-carr":3315360,
+      "cameron-johnson":22500000,"caris-levert":14809200,"carson-cooper":596948,"carter-bryant":5145360,
+      "cason-wallace":7420806,"cedric-coward":6001080,"chaney-johnson":679042,"charles-bassey":2845883,
+      "chaz-lanier":2150917,"chet-holmgren":41240250,"chris-cenac-jr":2988120,"chris-manon":678882,
+      "chris-youngblood":678882,"christian-anderson":4257480,"christian-braun":21551726,"cj-mccollum":21000000,
+      "clint-capela":7035000,"coby-white":26811593,"cody-williams":6015600,"colin-castleton":678882,
+      "collin-gillespie":10714286,"collin-murray-boyles":6649560,"collin-sexton":9366000,"cooper-flagg":14517480,
+      "corey-kispert":13975000,"cormac-ryan":678882,"craig-porter-jr":2406205,"daeqwon-plowden":2449421,
+      "dailyn-swain":4965480,"dalton-knecht":667177,"damian-lillard":13398000,"daniel-gafford":17263584,
+      "daniss-jenkins":4000000,"danny-wolf":2941440,"darius-acuff-jr":8021640,"darius-garland":42166510,
+      "daron-holmes-ii":3372120,"darryn-peterson":13195320,"david-jones-garcia":678882,"davion-mitchell":12400000,
+      "dayron-sharpe":10000000,"deaaron-fox":49488300,"dean-wade":9000000,"deandre-ayton":8104000,
+      "deandre-hunter":24910714,"deandre-jordan":3876529,"deanthony-melton":6064000,"dejounte-murray":28767536,
+      "demar-derozan":3876529,"deni-avdija":13125000,"dennis-schroder":14809200,"dereck-lively-ii":7239131,
+      "derik-queen":5416080,"derrick-jones-jr":10476190,"derrick-white":28458000,"desmond-bane":39446090,
+      "devin-booker":57078728,"devin-carter":678882,"devin-vassell":27000000,"dillon-brooks":19992727,
+      "dillon-mitchell":678882,"domantas-sabonis":45472000,"dominick-barlow":3415000,"donovan-clingan":7519920,
+      "donovan-mitchell":50105628,"donte-divincenzo":12535000,"dorian-finney-smith":13335000,"drake-powell":3540600,
+      "draymond-green":27678571,"drew-timme":678882,"dru-smith":2584539,"duncan-robinson":15992957,
+      "duop-reath":678882,"dylan-cardwell":2150917,"dylan-harper":12989040,"dyson-daniels":25000000,
+      "ebuka-okorie":4481280,"egor-demin":7233720,"elijah-harkless":678882,"emanuel-sharp":1357763,
+      "ernest-udeh-jr":678882,"ernest-udeh-jr-2":678882,"evan-mobley":50105628,"felix-okpara":678882,
+      "franz-wagner":41754690,"fred-vanvleet":25000000,"gabe-vincent":2644229,"gary-payton-ii":3876529,
+      "gary-trent-jr":15200000,"georges-niang":3876529,"gg-jackson":2406205,"giannis-antetokounmpo":58456566,
+      "goga-bitadze":7608696,"gradey-dick":7131511,"graham-ike":678882,"grant-nelson":678882,
+      "grant-williams":14265750,"grayson-allen":18125000,"gui-santos":4629630,"hannes-steinbach":5227200,
+      "harrison-barnes":8000000,"harrison-ingram":678882,"henri-veesaar":1357763,"herbert-jones":14898786,
+      "hugo-gonzalez":2923560,"immanuel-quickley":32500000,"isaac-jones":678882,"isaac-okoro":11814814,
+      "isaiah-collier":2763960,"isaiah-crawford":2449421,"isaiah-evans":1357763,"isaiah-hartenstein":23148148,
+      "isaiah-jackson":7000000,"isaiah-joe":11323006,"isaiah-stewart":15000000,"ivica-zubac":19550160,
+      "izaiyah-nelson":678882,"ja-morant":42166510,"jabari-smith-jr":23643411,"jabari-walker":2584539,
+      "jaden-akins":678882,"jaden-bradley":1357763,"jaden-hardy":6000000,"jaden-mcdaniels":26200000,
+      "jaesean-tate":3066143,"jahmai-mashack":678882,"jaime-jaquez-jr":5939141,"jake-laravia":6000000,
+      "jakob-poeltl":19500000,"jakobe-walter":3811800,"jakobi-gillespie":678882,"jalen-brunson":37739521,
+      "jalen-duren":40160643,"jalen-green":36000000,"jalen-johnson":30000000,"jalen-pickett":678882,
+      "jalen-slawson":678882,"jalen-smith":9428571,"jalen-suggs":32400000,"jalen-williams":41240250,
+      "jalen-wilson":678882,"jamal-cain":2584539,"jamal-murray":50105628,"jamal-shead":2296271,
+      "jamaree-bouyea":2584539,"james-harden":30647619,"james-wiseman":3066143,"jamir-watkins":678882,
+      "jamison-battle":2296271,"jarace-walker":8478542,"jared-mccain":4422600,"jaren-jackson-jr":49000000,
+      "jaron-pierre-jr":678882,"jarred-vanderbilt":12428571,"jarrett-allen":28000000,"jase-richardson":3132360,
+      "javon-small":678882,"javonte-green":3943679,"jaxson-hayes":6000000,"jay-huff":2667944,
+      "jayden-quaintance":3902760,"jaylen-brown":57078728,"jaylen-clark":3086420,"jaylen-wells":2296271,
+      "jaylin-sellers":678882,"jaylin-williams":7774648,"jaylon-tyson":3658560,"jayson-kent":678882,
+      "jayson-tatum":58456566,"jerami-grant":34206898,"jeremiah-fears":7896240,"jericho-sims":2801346,
+      "jett-howard":678882,"jevon-carter":3506659,"jimmy-butler":56832773,"joan-beringer":4411200,
+      "jock-landale":14100000,"joel-embiid":57985752,"john-collins":17000000,"john-tonje":678882,
+      "johni-broome":589145,"johnny-furphy":2296271,"jonas-aidoo":569637,"jonathan-isaac":3524115,
+      "jonathan-kuminga":6064000,"jonathan-mogbo":678882,"jordan-clarkson":3876529,"jordan-goodwin":5864198,
+      "jordan-hawkins":678882,"jordan-mclaughlin":3286399,"jordan-miller":5300000,"jordan-poole":34044642,
+      "jordan-walsh":2406205,"jose-alvarado":4439656,"josh-dix":678882,"josh-giddey":25000000,
+      "josh-green":14679012,"josh-hart":20923760,"josh-minott":4500000,"josh-okogie":6000000,
+      "joshua-jefferson":2969520,"jrue-holiday":34800000,"julian-champagnie":15350000,"julian-phillips":678882,
+      "julian-reese":678882,"julian-strawther":4826931,"julius-randle":33333334,"justin-champagnie":2667944,
+      "justin-edwards":2411090,"jusuf-nurkic":11458333,"kam-jones":678882,"karim-lopez":3746760,
+      "karl-anthony-towns":57078728,"karlo-matkovic":2296271,"kasparas-jakucionis":3841680,"kawhi-leonard":50300000,
+      "keaton-wagler":9674760,"keegan-murray":24137936,"keldon-johnson":17500000,"kelel-ware":4654920,
+      "kelly-oubre-jr":8050000,"kenrich-williams":5000000,"kentavious-caldwell-pope":3876529,"keon-ellis":9000000,
+      "keshad-johnson":678882,"kevin-durant":43902439,"kevin-huerter":9507042,"kevin-mccullar-jr":616456,
+      "kevin-porter-jr":2431769,"kevon-looney":3876529,"keyonte-george":6563925,"khalifa-diop":1357763,
+      "khaman-maluach":6316680,"khris-middleton":5591122,"kingston-flemings":7348680,"klay-thompson":5600000,
+      "koa-peat":2926800,"kobe-brown":678882,"kobe-bufkin":663276,"kobe-sanders":2622139,
+      "kon-knueppel":10516560,"kris-dunn":5684800,"kris-murray":5315004,"kristaps-porzingis":20000000,
+      "kylan-boswell":678882,"kyle-anderson":3876529,"kyle-filipowski":3000000,"kyle-kuzma":19431819,
+      "kyrie-irving":39491282,"kyshawn-george":3108000,"labaron-philon":3597120,"lamelo-ball":40770520,
+      "landry-shamet":5490967,"larry-nance-jr":3876529,"lauri-markkanen":46113154,"leaky-black":678882,
+      "lebron-james":3876529,"leonard-miller":2406205,"liam-mcneeley":2902080,"lj-cryer":678882,
+      "luguentz-dort":17722222,"luka-doncic":49488300,"luka-garza":2801346,"luke-kennard":6064000,
+      "luke-kornet":10450000,"malachi-smith":678882,"malevy-leons":678882,"malik-dia":678882,
+      "malik-monk":20190035,"maliq-brown":678882,"marcus-sasser":5198983,"marcus-smart":6064000,
+      "mario-hezonja":2845883,"mark-williams":11728395,"marvin-bagley-iii":3506659,"mason-plumlee":3386393,
+      "matas-buzelis":5715360,"matisse-thybulle":3286399,"max-christie":8285714,"max-strus":16660836,
+      "maxime-raynaud":2150918,"meleek-thomas":1357763,"micah-peavy":663276,"micah-potter":2801346,
+      "michael-ajayi":678882,"michael-porter-jr":40806150,"mikal-bridges":33482145,"mike-conley":3876529,
+      "mikel-brown-jr":8787000,"miles-bridges":22826087,"miles-mcbride":3956523,"mitchell-robinson":15044000,
+      "mo-bamba":3506659,"mohamed-diawara":2622139,"morez-johnson":6754800,"moritz-wagner":9000000,
+      "moses-moody":12500000,"mouhamed-gueye":2406205,"moussa-cisse":2185116,"moussa-diabate":2461462,
+      "myles-turner":26584164,"myron-gardner":2584539,"naeqwan-tomlin":2411090,"naji-marshall":9428571,
+      "nate-ament":5502000,"nate-bittle":678882,"naz-reid":23275862,"neemias-queta":2667944,
+      "nic-claxton":23147727,"nick-martinelli":678882,"nick-richards":3066143,"nickeil-alexander-walker":14403710,
+      "nikola-jokic":59033114,"nikola-jovic":16200000,"nikola-topic":5429760,"nikola-vucevic":3876529,
+      "nique-clifford":3263400,"noa-essengue":5701200,"noah-clowney":5414034,"noah-penda":2150917,
+      "nolan-traore":4002000,"norchad-omier":612554,"norman-powell":21500000,"obi-toppin":15000000,
+      "og-anunoby":42500000,"olivier-maxence-prosper":2497812,"onyeka-okongwu":16100000,"oscar-tshiebwe":678882,
+      "oso-ighodaro":2296271,"ousmane-dieng":5750000,"pacome-dadiet":2983680,"paolo-banchero":41240250,
+      "pascal-siakam":48924624,"pat-spencer":678882,"patrick-williams":18000000,"paul-george":54126380,
+      "paul-reed":5602689,"payton-pritchard":7767857,"pelle-larsson":2296271,"pete-nance":678882,
+      "peyton-watson":20465116,"pj-hall":678882,"pj-washington":19813044,"precious-achiuwa":5477000,
+      "quadir-copeland":678882,"quentin-grimes":13953489,"quenton-jackson":2584539,"quinten-post":9000000,
+      "rafael-castro":573538,"rasheer-fleming":2150917,"rayan-rupert":678882,"rayj-dennis":678882,
+      "reece-beekman":678882,"reed-sheppard":11108880,"richie-saunders":608653,"rj-barrett":29616071,
+      "robert-williams-iii":14000000,"rocco-zikarsky":678882,"ron-harper-jr":3150752,"ronald-holland-ii":9069600,
+      "royce-oneale":10875000,"rudy-gobert":36500000,"rui-hachimura":14000000,"ryan-conwell":1357763,
+      "ryan-dunn":2784240,"ryan-kalkbrenner":2411090,"ryan-nembhard":678882,"ryan-rollins":4000000,
+      "saddiq-bey":6440678,"sam-hauser":10848215,"sam-merrill":9160715,"sandro-mamukelashvili":13000000,
+      "santi-aldama":17007043,"scoot-henderson":13585523,"scottie-barnes":41754690,"scotty-pippen-jr":2461462,
+      "sean-pedulla":667177,"sergio-de-larrea":3182280,"shaedon-sharpe":20089287,"shai-gilgeous-alexander":40806150,
+      "sidy-cissoko":2497812,"simone-fontecchio":2625627,"sion-james":2411090,"spencer-jones":6000000,
+      "stephen-curry":62587158,"stephon-castle":10015920,"steven-adams":13000000,"svi-mykhailiuk":3850000,
+      "tacko-fall":678882,"tari-eason":14053356,"tarik-biberovic":3000000,"tarris-reed-jr":3076920,
+      "taurean-prince":3815861,"taylor-hendricks":7805900,"terance-mann":15500000,"terrence-shannon-jr":2801640,
+      "thomas-bryant":3524115,"thomas-sorber":4887720,"tidjane-salaun":8237880,"tim-hardaway-jr":6065000,
+      "tj-mcconnell":11000000,"tobe-awaka":678882,"tobi-lawal":678882,"tobias-harris":15044000,
+      "tolu-smith":2411090,"toumani-camara":18080358,"trae-young":49488300,"trayce-jackson-davis":2406205,
+      "tre-donaldson":678882,"tre-johnson":8649600,"tre-jones":8000000,"tre-mann":8000000,
+      "trendon-watford":2845883,"trevon-brazile":1357763,"trey-lyles":3876529,"trey-murphy-iii":27000000,
+      "tristan-da-silva":3991200,"tristan-vukcevic":3000000,"ty-jerome":9220050,"tyler-bilodeau":678882,
+      "tyler-herro":33000000,"tyler-kolek":2296271,"tyler-nickel":678882,"tyrese-haliburton":48924624,
+      "tyrese-maxey":40770520,"tyrese-proctor":2150917,"tyus-jones":3876529,"ugonna-onyenso":678882,
+      "victor-wembanyama":16868246,"vit-krejci":2667944,"vj-edgecombe":11663880,"vladislav-goldin":678882,
+      "walker-kessler":30108821,"walter-clayton-jr":674980,"wendell-carter-jr":18102000,"will-richard":2150917,
+      "will-riley":3688320,"yang-hansen":4643520,"yanic-konan-niederhauser":2880960,"yaxel-lendeborg":6096240,
+      "yves-missi":3512760,"zaccharie-risacher":13826040,"zach-collins":8500000,"zach-edey":6332760,
+      "zach-lavine":48967380,"zack-austin":565735,"zeke-nnaji":7466667,"ziaire-williams":2845883,
+      "zion-williamson":42166510,"zuby-ejiofor":3453360,"zyon-pullin":678882
+      }
+    };
     const NBA_TEAM_INDEX = {};
     const TTBL = "https://www.ttbl.de";
     const TTBL_BUILD_ID = "hc7kBATE-_DwLE4jGFy68";
-    const SN_CN = {
-      "Zhao Xintong":"赵心童","Ding Junhui":"丁俊晖","Zhang Anda":"张安达","Xiao Guodong":"肖国栋","Si Jiahui":"斯佳辉",
-      "Zhou Yuelong":"周跃龙","Wu Yize":"吴宜泽","Fan Zhengyi":"范争一","Yuan Sijun":"袁思俊","Lyu Haotian":"吕昊天",
-      "Pang Junxu":"庞俊旭","Chang Bingyu":"常冰玉","Lei Peifan":"雷佩凡","Xu Si":"徐思","He Guoqiang":"贺国强",
-      "Liu Hongyu":"刘宏宇","Long Zehuang":"龙泽煌","Jiang Jun":"江俊","Huang Jiahao":"黄佳浩","Wang Xinbo":"王信伯",
-      "Gao Yang":"高阳","Xu Yichen":"徐翌宸","Yao Pengcheng":"姚鹏程","Liu Wenwei":"刘文伟","Zhao Hanyang":"赵瀚洋",
-      "Luo Zetao":"罗泽涛","Bai Yulu":"白雨露","Gong Chenzhi":"巩晨智","Deng Haohui":"邓浩辉","Lan Yuhao":"兰宇豪",
-      "Liu Yang":"刘杨","Cheung Ka Wai":"张家玮","Marco Fu":"傅家俊"
-    };
-    const SN_WORLD_NAMES = {
-      "Neil Robertson":"尼尔·罗伯逊","Mark Selby":"马克·塞尔比","Judd Trump":"贾德·特鲁姆普","John Higgins":"约翰·希金斯",
-      "Shaun Murphy":"肖恩·墨菲","Kyren Wilson":"凯伦·威尔逊","Mark Williams":"马克·威廉姆斯","Barry Hawkins":"巴里·霍金斯",
-      "Mark Allen":"马克·艾伦","Chris Wakelin":"克里斯·韦克林","Ronnie O'Sullivan":"罗尼·奥沙利文","Ali Carter":"阿里·卡特"
-    };
-    const SN_COUNTRIES = { CHN:"中国",ENG:"英格兰",SCT:"苏格兰",WAL:"威尔士",NIR:"北爱尔兰",AUS:"澳大利亚" };
-    const snName = (p) => { if (!p) return "待定"; const full = `${(p.firstName || "").trim()} ${(p.surname || "").trim()}`.trim(); return SN_CN[full] || SN_WORLD_NAMES[full] || full || "待定"; };
-    const isCN = (p) => !!p && (String(p.country || "").toUpperCase() === "CHN" || SN_CN[`${(p.firstName||"").trim()} ${(p.surname||"").trim()}`.trim()] != null);
     const logo = (url, name, className = "") => url ? `<img class="${className}" src="${esc(url)}" alt="${esc(name)}" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
     const localized = (items) => (items || []).find((x) => /^en/i.test(x.Locale || ""))?.Description || items?.[0]?.Description || "";
     const stat = (entry, name, fallback = "—") => {
@@ -916,6 +1212,10 @@
       return liveCount;
     }
 
+    // 网络诊断：记录最终失败的请求（路径 + 错误码），用于加载失败时向用户展示真实原因。最多保留 40 条。
+    const NET_DIAG = [];
+    const netDiagText = (start, limit = 3) => NET_DIAG.slice(start).map((d) => `${d.msg}（${d.url}）`).slice(0, limit).join("；");
+
     async function fetchJSON(url, timeout = 18000, cacheBust = true) {
       const attempt = async (target) => {
         const controller = new AbortController();
@@ -935,8 +1235,10 @@
         // ESPN 主机被边缘节点拦截（403）或网络异常时，自动换到另一台 ESPN 主机重试一次；非 ESPN 请求照常抛错
         const isEspn = /^https:\/\/site\.[a-z]+\.api\.espn\.com\/apis/.test(url);
         const alt = isEspn ? ESPN_HOSTS.find((host) => !url.startsWith(host)) : null;
-        const blocked = error.name === "TypeError" || /HTTP (403|5\d\d)/.test(String(error.message || ""));
+        const blocked = error.name === "TypeError" || /HTTP (403|429|5\d\d)/.test(String(error.message || ""));
         if (alt && blocked) return await attempt(url.replace(/^https:\/\/site\.[a-z]+\.api\.espn\.com\/apis/, alt));
+        NET_DIAG.push({ url: String(url).replace(/^https:\/\/[^/]+/, "").slice(0, 90), msg: String(error.message || error).slice(0, 60) });
+        if (NET_DIAG.length > 40) NET_DIAG.splice(0, NET_DIAG.length - 40);
         throw error;
       }
     }
@@ -1140,12 +1442,23 @@
     }
 
     // 前六球队对阵：汇总前六球队各自联赛已赛 + 未赛全部场次，按“已赛场次 + 赛程序号”精确推算轮次。
+    // 固定并发任务池（保持结果顺序）——赛程请求分批跑，避免 24 个请求并发突发触发 ESPN 边缘节点限流。
+    async function runPool(jobs, size) {
+      const results = new Array(jobs.length);
+      let idx = 0;
+      await Promise.all(Array.from({ length: Math.min(size, jobs.length) }, async () => {
+        while (idx < jobs.length) { const i = idx++; results[i] = await jobs[i](); }
+      }));
+      return results;
+    }
     // 本轮保留到下一轮开始的前一天：整轮完赛后仍带比分展示，直到下一轮开赛当天才切换。
     async function loadTopSixFixtures(league, standings, containerId) {
+      const diagStart = NET_DIAG.length;
       const gpMap = gamesPlayedMap(standings);
       const topSix = [...standingsEntries(standings)].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank")).slice(0,6);
       const season = footballSeason();
-      const schedules = await Promise.all(topSix.flatMap((entry) => [fetchTeamSchedule(league, entry.team.id, season, false), fetchTeamSchedule(league, entry.team.id, season, true)]));
+      const jobs = topSix.flatMap((entry) => [() => fetchTeamSchedule(league, entry.team.id, season, false), () => fetchTeamSchedule(league, entry.team.id, season, true)]);
+      const schedules = await runPool(jobs, 6);
       // 已赛场次按时间排序第 k 场（0 起）即第 k+1 轮；未赛第 k 场即第 GP+k+1 轮；两队同场取较大轮次兜底
       const roundById = new Map();
       topSix.forEach((entry, i) => {
@@ -1185,10 +1498,35 @@
       }
       if (curIdx < 0) curIdx = nextIdx;
       const current = ordered[curIdx], next = ordered[curIdx + 1];
-      if (!current) { $(containerId).innerHTML = emptyHTML("前六球队联赛对阵尚未公布。"); return 0; }
+      if (!current) {
+        const diag = netDiagText(diagStart);
+        $(containerId).innerHTML = diag ? `<div class="error-box">赛程加载失败<br>${esc(diag)}<br>请检查网络后点击“立即刷新”。</div>` : emptyHTML("前六球队联赛对阵尚未公布。");
+        return 0;
+      }
       $(containerId).innerHTML = roundGroupHTML(current[0],current[1],"本轮") + (next ? roundGroupHTML(next[0],next[1],"下一轮") : emptyHTML("下一轮赛程尚未公布。"));
       return current[1].length + (next ? next[1].length : 0);
     }
+    // 五大联赛公共加载：对阵与射手 / 助攻榜各自独立报错，互不连带；对阵失败 6 秒后自动重试一次（应对 ESPN 边缘节点瞬时 403 / 抖动）。
+    // 返回是否部分失败（供状态条标注；积分榜失败走外层 catch，不受此影响）。
+    async function loadLeagueParts(code, standings, key, season) {
+      let partial = false;
+      const diagStart = NET_DIAG.length;
+      const fixturesError = () => {
+        const diag = netDiagText(diagStart);
+        $(`${key}-fixtures`).innerHTML = `<div class="error-box">赛程加载失败${diag ? `<br>${esc(diag)}` : ""}<br>请检查网络后点击“立即刷新”。</div>`;
+      };
+      await Promise.all([
+        loadTopSixFixtures(code, standings, `${key}-fixtures`).catch(() => {
+          fixturesError();
+          return new Promise((resolve) => setTimeout(() => {
+            loadTopSixFixtures(code, standings, `${key}-fixtures`).then(resolve).catch(() => { fixturesError(); partial = true; resolve(); });
+          }, 6000));
+        }),
+        loadScorers(code, season, `${key}-scorers`).catch(() => { $(`${key}-scorers`).innerHTML = errorHTML("榜单加载失败"); partial = true; })
+      ]);
+      return partial;
+    }
+    const seasonLabel = (season) => `${season}/${String(season + 1).slice(-2)} 赛季`;
     async function loadEPL() {
       setStatus("epl-status","ESPN · 正在更新");
       try {
@@ -1196,8 +1534,8 @@
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/eng.1/standings?season=${season}`);
         $("epl-table").innerHTML = footballTable(standings,"eng.1","英超");
         $("epl-table").onclick = () => openStandingsModal("eng.1");
-        await Promise.all([loadTopSixFixtures("eng.1",standings,"epl-fixtures"),loadScorers("eng.1",season,"epl-scorers")]);
-        setStatus("epl-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+        const partial = await loadLeagueParts("eng.1",standings,"epl",season);
+        setStatus("epl-status", partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
         $("epl-table").innerHTML = errorHTML("英超数据加载失败"); $("epl-fixtures").innerHTML = errorHTML("赛程加载失败"); setStatus("epl-status","ESPN · 更新失败","error"); throw error;
       }
@@ -1209,8 +1547,8 @@
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/ita.1/standings?season=${season}`);
         $("serie-table").innerHTML = footballTable(standings,"ita.1","意甲");
         $("serie-table").onclick = () => openStandingsModal("ita.1");
-        await Promise.all([loadTopSixFixtures("ita.1",standings,"serie-fixtures"),loadScorers("ita.1",season,"serie-scorers")]);
-        setStatus("serie-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+        const partial = await loadLeagueParts("ita.1",standings,"serie",season);
+        setStatus("serie-status", partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
         $("serie-table").innerHTML = errorHTML("意甲数据加载失败"); $("serie-fixtures").innerHTML = errorHTML("赛程加载失败"); setStatus("serie-status","ESPN · 更新失败","error"); throw error;
       }
@@ -1224,8 +1562,8 @@
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/esp.1/standings?season=${season}`);
         $("laliga-table").innerHTML = footballTable(standings,"esp.1","西甲");
         $("laliga-table").onclick = () => openStandingsModal("esp.1");
-        await Promise.all([loadTopSixFixtures("esp.1",standings,"laliga-fixtures"),loadScorers("esp.1",season,"laliga-scorers")]);
-        setStatus("laliga-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+        const partial = await loadLeagueParts("esp.1",standings,"laliga",season);
+        setStatus("laliga-status", partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
         $("laliga-table").innerHTML = errorHTML("西甲数据加载失败"); $("laliga-fixtures").innerHTML = errorHTML("赛程加载失败"); setStatus("laliga-status","ESPN · 更新失败","error"); throw error;
       }
@@ -1239,8 +1577,8 @@
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/${code}/standings?season=${season}`);
         $(`${key}-table`).innerHTML = footballTable(standings,code,label);
         $(`${key}-table`).onclick = () => openStandingsModal(code);
-        await Promise.all([loadTopSixFixtures(`${code}`,standings,`${key}-fixtures`),loadScorers(code,season,`${key}-scorers`)]);
-        setStatus(`${key}-status`,`ESPN · ${season}/${String(season + 1).slice(-2)} 赛季已更新`,"ok");
+        const partial = await loadLeagueParts(code,standings,key,season);
+        setStatus(`${key}-status`, partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
         $(`${key}-table`).innerHTML = errorHTML(`${label}数据加载失败`);
         $(`${key}-fixtures`).innerHTML = errorHTML("赛程加载失败");
@@ -1519,27 +1857,54 @@
       const min = Math.min(80e6, Math.floor(total / 1e7) * 1e7 - 1e7), max = 235e6;
       const pos = (v) => Math.max(0, Math.min(100, ((v - min) / (max - min)) * 100));
       const bar = `linear-gradient(90deg, #bfe8d4 0% ${pos(NBA_CAPS.cap)}%, #f6e7ab ${pos(NBA_CAPS.cap)}% ${pos(NBA_CAPS.tax)}%, #f6d9a8 ${pos(NBA_CAPS.tax)}% ${pos(NBA_CAPS.apron1)}%, #f2c49a ${pos(NBA_CAPS.apron1)}% ${pos(NBA_CAPS.apron2)}%, #eeb0a0 ${pos(NBA_CAPS.apron2)}% 100%)`;
-      const marks = [["工资帽",NBA_CAPS.cap],["奢侈税线",NBA_CAPS.tax],["第一土豪线",NBA_CAPS.apron1],["第二土豪线",NBA_CAPS.apron2]].map(([label,v]) => `<span class="mark" style="left:${pos(v)}%"><small>${label}<br>${nbaMoneyM(v)}</small></span>`).join("");
-      return `<div class="sm-scale" style="background:${bar}">${marks}<span class="total-pin" style="left:${pos(total)}%"><small>本队 ${nbaMoneyM(total)}</small></span></div>`;
+      // 阈值只在色带上留刻度线，名称与金额放入下方图例卡片，避免标线文字在窄区间内互相重叠
+      const defs = [["工资帽", NBA_CAPS.cap, "#f6e7ab"], ["奢侈税线", NBA_CAPS.tax, "#f6d9a8"], ["第一土豪线", NBA_CAPS.apron1, "#f2c49a"], ["第二土豪线", NBA_CAPS.apron2, "#eeb0a0"]];
+      const marks = defs.map(([, v]) => `<span class="mark" style="left:${pos(v)}%"></span>`).join("");
+      const chips = defs.map(([label, v, color]) => {
+        const over = total >= v;
+        return `<div class="sm-cap-chip"><div class="cap-name"><i style="background:${color}"></i>${label}${over ? " · 已超" : ""}</div><div class="cap-val${over ? " over" : ""}">${nbaMoneyM(v)}</div></div>`;
+      }).join("");
+      return `<div class="sm-scale" style="background:${bar}">${marks}<span class="total-pin" style="left:${pos(total)}%"><small>本队 ${nbaMoneyM(total)}</small></span></div><div class="sm-cap-grid">${chips}</div>`;
+    }
+    // ESPN displayName -> 快照 slug：小写、去重音、去撇号/句点、空格转连字符；Jr/II/III 后缀生成变体（公开数据站处理不一致）
+    const salDeacc = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const salSlug = (name) => salDeacc(String(name || "")).toLowerCase().replace(/[^a-z0-9\-\s]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    function salVariants(name) {
+      const base = salSlug(name); const set = new Set([base]);
+      for (const suf of ["jr","ii","iii","iv"]) {
+        if (base.endsWith("-" + suf)) set.add(base.slice(0, -(suf.length + 1)));
+        else if (!base.includes("-" + suf + "-") && !base.endsWith(suf)) set.add(base + "-" + suf);
+      }
+      return [...set];
+    }
+    // 工资合并：公开快照优先（补全 ESPN 缺口），无快照时用 ESPN 合同工资，两者皆无视为无公开数据
+    function salaryOf(athlete) {
+      const esp = (athlete.contract || {}).salary || 0;
+      const snapData = NBA_SALARY_SNAPSHOT.data;
+      for (const s of salVariants(athlete.displayName)) {
+        if (snapData[s] != null) return { salary: snapData[s], from: "snapshot" };
+      }
+      return { salary: esp, from: esp ? "espn" : "none" };
     }
     function renderNBASalaryModal(roster, entry) {
-      const rows = (roster.athletes || []).map((a) => ({ a, salary:(a.contract || {}).salary || 0 })).sort((x,y) => y.salary - x.salary);
+      const rows = (roster.athletes || []).map((a) => ({ a, ...salaryOf(a) })).sort((x,y) => y.salary - x.salary);
       if (!rows.length) { $("sm-body").innerHTML = errorHTML("该队暂无在册球员数据。"); return; }
       const total = rows.reduce((s,x) => s + x.salary, 0);
       const missing = rows.filter((x) => !x.salary).length;
+      const fromSnap = rows.filter((x) => x.from === "snapshot").length;
       const overCap = total - NBA_CAPS.cap, overTax = total - NBA_CAPS.tax;
       const deltaCap = overCap >= 0 ? `<span class="cap-delta over">超工资帽 ${nbaMoneyM(Math.abs(overCap))}</span>` : `<span class="cap-delta under">低于工资帽 ${nbaMoneyM(Math.abs(overCap))}</span>`;
       const deltaTax = overTax >= 0 ? `<span class="cap-delta over">已超奢侈税线 ${nbaMoneyM(Math.abs(overTax))}</span>` : `<span class="cap-delta under">距奢侈税线 ${nbaMoneyM(Math.abs(overTax))}</span>`;
       const tableRows = rows.map((x) => {
         const a = x.a, c = a.contract || null;
-        return `<tr><td>${esc(String(a.jersey || "—"))}</td><td><div class="player-cell">${logo(a.headshot?.href,a.displayName)}<span>${esc(a.displayName || "—")}</span></div></td><td>${esc((a.position || {}).abbreviation || "—")}</td><td>${a.age ?? "—"}</td><td class="points">${c?.salary ? nbaMoney(c.salary) : "未公布"}</td><td>${nbaContractTags(c)}</td></tr>`;
+        return `<tr><td>${esc(String(a.jersey || "—"))}</td><td><div class="player-cell">${logo(a.headshot?.href,a.displayName)}<span>${esc(a.displayName || "—")}</span></div></td><td>${esc((a.position || {}).abbreviation || "—")}</td><td>${a.age ?? "—"}</td><td class="points">${x.salary ? nbaMoney(x.salary) : "无公开数据"}</td><td>${nbaContractTags(c)}</td></tr>`;
       }).join("");
       $("sm-body").innerHTML = `
         <div class="sm-summary">
           <div class="sm-total">
             <div class="eyebrow">TEAM SALARY · 2026-27</div>
             <div class="num">${nbaMoney(total)}</div>
-            <div class="cap-line">在册 ${rows.length} 人${missing ? ` · ${missing} 人工资未公布` : " · 合同数据完整"}<br>${deltaCap}　${deltaTax}</div>
+            <div class="cap-line">在册 ${rows.length} 人 · 快照补全 ${fromSnap} 人${missing ? ` · ${missing} 人无公开工资` : " · 工资数据完整"}<br>${deltaCap}　${deltaTax}</div>
           </div>
           <div class="sm-scale-wrap">
             ${nbaScaleHTML(total)}
@@ -1547,7 +1912,7 @@
           </div>
         </div>
         <div class="table-wrap sm-table"><table><thead><tr><th>#</th><th>球员</th><th>位置</th><th>年龄</th><th>2026-27 工资</th><th>合同</th></tr></thead><tbody>${tableRows}</tbody></table></div>
-        <p class="sm-note">薪资与合同数据来自 ESPN 公开接口（${rows.length} 名在册球员）；未公布工资的球员不计入总额，球队实际薪资支出可能更高，且不含已离队球员的延伸工资。合同标签中的"量级"按本季工资金额划分，仅供参考，具体合同类型以官方合同登记为准。工资帽与土豪线数据来源：${esc(NBA_CAPS.note)}。</p>`;
+        <p class="sm-note">工资总额由公开薪资快照（${esc(NBA_SALARY_SNAPSHOT.source)}，全量 ${Object.keys(NBA_SALARY_SNAPSHOT.data).length} 人，核实于 ${esc(NBA_SALARY_SNAPSHOT.verifiedAt)}）与 ESPN 合同接口合并核算：快照收录的球员按快照工资计入（${fromSnap} 人），其余按 ESPN 合同工资计入；两者均无时标注「无公开数据」且不计入总额。球队实际支出可能另含延伸工资、交易保证金与签约奖金摊销。合同标签中的"量级"按本季工资金额划分，仅供参考，具体合同类型以官方合同登记为准。工资帽与土豪线数据来源：${esc(NBA_CAPS.note)}。</p>`;
     }
     async function openNBASalary(teamId) {
       const entry = NBA_TEAM_INDEX[teamId];
@@ -1925,8 +2290,20 @@
       renderChinaNext();
     });
     $("manual-clear").addEventListener("click",() => { try { localStorage.removeItem(MANUAL_KEY); } catch {} $("manual-form").reset(); renderChinaNext(); });
+    // ---------- 分区页签：足球联赛 / NBA / 综合体育 / 杯赛 ----------
+    const TAB_NAMES = ["football","nba","comprehensive","cups"];
+    function switchTab(name) {
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.dataset.tab === name));
+      document.querySelectorAll(".tab-btn").forEach((b) => { const on = b.dataset.tab === name; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      try { localStorage.setItem("dash-active-tab", name); } catch {}
+    }
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click",() => switchTab(btn.dataset.tab)));
+    let initialTab = "football";
+    try { const saved = localStorage.getItem("dash-active-tab"); if (TAB_NAMES.includes(saved)) initialTab = saved; } catch {}
+    switchTab(initialTab);
+
     const updateClock = () => updateCountdown();
-    updateClock(); setInterval(updateClock,1000); renderChinaNext(); refreshAll();
+    updateClock(); setInterval(updateClock,1000); renderChinaNext(); renderSnooker(); refreshAll();
   </script>
 </body>
 </html>
