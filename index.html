@@ -285,7 +285,7 @@
     .watch-link { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #cddbd3; border-radius: 7px; padding: 4px 8px; color: var(--green); background: #f5faf7; text-decoration: none; font-size: 13px; font-weight: 750; line-height: 1.4; }
     .watch-link::after { content: "↗"; font-size: 13px; }
     .watch-link:hover, .watch-link:focus-visible { border-color: var(--green); background: var(--green-soft); outline: none; }
-    /* NBA 固定观赛入口条：固定放在「今日对阵」面板下方，链接后续填入 NBA_WATCH_LINKS */
+    /* NBA 固定观赛入口条：固定放在「今日对阵」面板下方，链接来自 NBA_WATCH_LINKS（空时显示虚线占位） */
     .watch-actions.strip { margin: -10px 0 22px; padding: 11px 16px; border: 1px solid #cddbd3; border-radius: 10px; background: #fbfdfc; }
     .watch-actions.strip.pending { border-style: dashed; }
     .watch-link.pending { border-style: dashed; color: var(--muted); background: transparent; cursor: default; }
@@ -758,7 +758,7 @@
 
     <footer class="footer">
       <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。看板分为「足球联赛 / NBA / 综合体育」三个分区页签，默认显示足球联赛，上次停留的页签会在下次打开时自动恢复；各分区数据在打开页面时统一后台加载，切换页签无需重新请求。观赛入口固定显示在 NBA「今日对阵」面板下方，链接为固定配置（后续补充正式链接）。NBA 球队薪资由公开薪资快照（nbasalaries.com，全量 526 人含双向合同，核实于 2026-12-06）与 ESPN 合同接口合并核算，快照缺失时回退 ESPN 数据，两者均无的球员标注「无公开数据」且不计入总额；薪资快照为静态数据，实际签约变动以官方公告为准。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.0</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.1</span></div>
     </footer>
   </div>
 
@@ -854,7 +854,7 @@
     const playerCN = (name) => FOOTBALL_PLAYER_CN[name] || name || "—";
     // NBA 固定观赛入口：固定放在「今日对阵」面板下方，不再按场次条件显示。
     // 正式链接确定后在此数组填入 { label:"平台名", url:"https://…" } 即可，可填多个；为空时显示虚线占位。
-    const NBA_WATCH_LINKS = [];
+    const NBA_WATCH_LINKS = [{ label: "CCTV5 直播", url: "https://tv.cctv.com/live/cctv5/" }];
     function renderNBAWatch() {
       const box = $("nba-watch");
       const links = NBA_WATCH_LINKS.map((item) => `<a class="watch-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="打开${esc(item.label)}观赛平台（新窗口）">${esc(item.label)}</a>`).join("");
