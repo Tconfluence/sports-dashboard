@@ -164,7 +164,23 @@
     .rel-row.como-row { background: #f0f7ff; outline: 1.5px solid #bcd4ee; }
     .europe-table td { padding: 5px 8px; }
     .europe-table .team-cell { min-width: 150px; }
-    .club-block { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--line); }
+    /* 欧战积分榜球队可点击：查看该队全部比赛记录 */
+    .europe-table .team-cell.euro-click { cursor: pointer; padding: 2px 7px 2px 0; border-radius: 7px; transition: background .15s; }
+    .europe-table .team-cell.euro-click:hover, .europe-table .team-cell.euro-click:focus-visible { background: var(--green-soft); outline: none; }
+    .euro-tip { color: var(--muted); font-size: 13px; margin: 14px 2px 0; }
+    .euro-summary { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 0 12px; }
+    .euro-summary b { color: var(--ink); }
+    .euro-res { flex: none; font-size: 12px; font-weight: 800; border-radius: 6px; padding: 2px 9px; white-space: nowrap; }
+    .euro-res.win { background: var(--green-soft); color: var(--green); }
+    .euro-res.draw { background: #f0f2f1; color: var(--muted); }
+    .euro-res.loss { background: #fdeeee; color: var(--red); }
+    .euro-res.pending { background: #f0f2f1; color: var(--muted); }
+    /* 欧战比赛记录行：围绕比分对称分布——主客标签 | 对手(右对齐) | 比分(居中) | 胜负徽章(左对齐) | 轮次日期(右对齐) */
+    .euro-mrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #e1e8e4; }
+    .euro-mrow:last-child { border-bottom: 0; }
+    .euro-mrow .rm-opp { justify-content: flex-end; text-align: right; }
+    .euro-mrow .rm-score { text-align: center; }
+    .euro-when { color: var(--muted); font-size: 12.5px; font-weight: 700; white-space: nowrap; text-align: right; }
     .rm-round { color: var(--muted); font-size: 13px; font-weight: 750; white-space: nowrap; }
     .china-row { background: #f0f8f3; }
     /* 前六球队本轮 / 下一轮对阵：与左侧积分榜同款圆角框 + 相近行高，视觉对齐 */
@@ -597,13 +613,10 @@
           </div>
           <div class="section-body">
             <div class="conferences">
-              <div class="league-col"><div class="panel-title"><h3 class="conference-tag">欧冠联赛阶段</h3></div><div id="ucl-table"><div class="loading-box">正在读取欧冠排名…</div></div>
-                <div class="club-block"><div class="panel-title"><h3 class="conference-tag">科莫 · 欧冠全部场次</h3></div><div id="como-ucl"><div class="loading-box">正在读取科莫欧冠赛程…</div></div></div>
-              </div>
-              <div class="league-col"><div class="panel-title"><h3 class="conference-tag west">欧联杯联赛阶段</h3></div><div id="uel-table"><div class="loading-box">正在读取欧联杯排名…</div></div>
-                <div class="club-block"><div class="panel-title"><h3 class="conference-tag west">AC 米兰 · 欧联杯全部场次</h3></div><div id="milan-uel"><div class="loading-box">正在读取米兰欧联赛程…</div></div></div>
-              </div>
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag">欧冠联赛阶段</h3></div><div id="ucl-table"><div class="loading-box">正在读取欧冠排名…</div></div></div>
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag west">欧联杯联赛阶段</h3></div><div id="uel-table"><div class="loading-box">正在读取欧联杯排名…</div></div></div>
             </div>
+            <p class="euro-tip">点击积分榜中任意球队，可查看该队本赛季欧战联赛阶段全部比赛记录（区分主客场，含比分与胜负结果）。</p>
           </div>
         </section>
         </div>
@@ -757,8 +770,8 @@
   </main>
 
     <footer class="footer">
-      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。看板分为「足球联赛 / NBA / 综合体育」三个分区页签，默认显示足球联赛，上次停留的页签会在下次打开时自动恢复；各分区数据在打开页面时统一后台加载，切换页签无需重新请求。观赛入口固定显示在 NBA「今日对阵」面板下方，链接为固定配置（后续补充正式链接）。NBA 球队薪资由公开薪资快照（nbasalaries.com，全量 526 人含双向合同，核实于 2026-12-06）与 ESPN 合同接口合并核算，快照缺失时回退 ESPN 数据，两者均无的球员标注「无公开数据」且不计入总额；薪资快照为静态数据，实际签约变动以官方公告为准。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.1</span></div>
+      <div class="footer-note">数据每次加载实时请求公开接口，接口异常仅影响对应模块；请检查网络后刷新。U17 积分由 FIFA 官方赛程中的已结束比赛计算，淘汰赛对阵与比分来自 FIFA 官方数据，签位未确定时显示"待定"；德甲乒乓球来自 TTBL 官方结构化数据，若官方站点跨域限制导致实时请求失败，模块将回退到最近一次已核实的逐盘快照并明确标注；TTBL 积分榜与个人单盘胜率榜取自官方排名接口，胜率按单盘胜场 / 出战盘数计算，榜单至少出战 3 盘；向鹏、黄友政（巴特柯尼希斯霍芬）与方博（富尔达-马伯采尔）为 2026 年 11 月官宣的本赛季下半程新援，官宣信息来自俱乐部公告及央视新闻 / 五星体育 / 北青体育（2026-11-27、2026-11-30），尚无官方单盘数据时只标注所属球队与官宣日期，不虚构战绩。足球联赛积分榜与欧冠 / 欧联杯联赛阶段排名均只显示前六（来源 ESPN）；欧冠 / 欧联杯积分榜中的球队可点击查看该队本赛季欧战联赛阶段全部比赛记录（区分主客场与胜负）；比赛预告仅覆盖积分榜前六球队；意大利国家队赛程来自 ESPN 国家队赛事数据，官方尚未公布下一场时显示近期赛果。所有时间均为北京时间（UTC+8）。看板分为「足球联赛 / NBA / 综合体育 / 杯赛」四个分区页签，默认显示足球联赛，上次停留的页签会在下次打开时自动恢复；各分区数据在打开页面时统一后台加载，切换页签无需重新请求。观赛入口固定显示在 NBA「今日对阵」面板下方，链接为固定配置（后续补充正式链接）。NBA 球队薪资由公开薪资快照（nbasalaries.com，全量 526 人含双向合同，核实于 2026-12-06）与 ESPN 合同接口合并核算，快照缺失时回退 ESPN 数据，两者均无的球员标注「无公开数据」且不计入总额；薪资快照为静态数据，实际签约变动以官方公告为准。天气数据来自 wttr.in，接口不可用（网络或限流）时回退到最近一次核实快照并明确标注；下班倒计时按北京时间每天 17:30 计算，卡片底部实时显示当天日期与时间。</div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.2</span></div>
     </footer>
   </div>
 
@@ -1389,7 +1402,8 @@
       return `<div class="table-wrap league-table standings-click" title="点击查看全部排名"><table>${tableHeadHTML}<tbody>${rows}</tbody></table></div>`;
     }
     // 欧战联赛阶段全量积分榜（36 队）：1–8 直接晋级十六强 / 9–24 附加赛 / 25–36 淘汰，三档着色。
-    function europeTableHTML(data) {
+    // 球队单元格可点击 → 弹窗查看该队本赛季欧战全部比赛记录（区分主客场）。
+    function europeTableHTML(data, league) {
       const entries = standingsEntries(data);
       if (!entries.length) return emptyHTML("联赛阶段积分尚未发布。");
       const sorted = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
@@ -1399,27 +1413,66 @@
         const bar = rank <= 8 ? "ucl" : rank <= 24 ? "euro" : "drop";
         const name = entry.team?.displayName;
         const highlight = entry.team?.id === "103" ? " milan-row" : entry.team?.id === COMO_TEAM_ID ? " como-row" : "";
-        return `<tr class="zone-${zone}${highlight}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+        return `<tr class="zone-${zone}${highlight}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
       }).join("");
       return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
-    // 俱乐部欧战全部场次（米兰欧联 / 科莫欧冠通用）：合并已赛（无 fixture 参数）与未赛（fixture=true）两个变体，按时间序对应第 1–8 轮。
-    function clubEuroList(past, future, teamLabel) {
-      const seen = new Set(); const events = [];
-      [past, future].forEach((data) => (data?.events || []).forEach((raw) => {
-        if (!raw || seen.has(String(raw.id))) return;
-        seen.add(String(raw.id)); events.push(parseEvent(raw));
-      }));
-      events.sort((a,b) => new Date(a.date) - new Date(b.date));
-      if (!events.length) return emptyHTML(`${teamLabel}本赛季欧战联赛阶段尚未开赛。`);
+    // 点击欧战积分榜球队 → 弹窗显示该队本赛季全部比赛记录（按时间序，区分主客场，含比分与胜负结果）。
+    // 合并已赛（无 fixture 参数）与未赛（fixture=true）两个变体，按 id 去重；结果按弹窗打开时实时请求，同队同赛季结果缓存。
+    const EURO_SCHEDULE_CACHE = {};
+    const EURO_COMP_LABEL = { "uefa.champions": "欧冠", "uefa.europa": "欧联杯" };
+    function euroEventRows(teamId, events) {
+      const id = String(teamId);
+      const tally = { home: { w:0, d:0, l:0, p:0 }, away: { w:0, d:0, l:0, p:0 } };
       const rows = events.map((ev, index) => {
-        const round = `第 ${index + 1} 轮`;
-        const mid = ev.state === "pre"
-          ? `<span class="rm-score vs">vs</span><span>${round} · ${esc(formatTime(ev.date))}</span>`
-          : `<span class="rm-score">${esc(String(ev.home.score ?? "0"))} : ${esc(String(ev.away.score ?? "0"))}</span><span>${round} · ${ev.state === "in" ? "进行中" : "完场"} · ${esc(formatTime(ev.date))}</span>`;
-        return `<div class="round-match"><div class="rm-team rm-home"><span>${esc(zh(ev.home.name))}</span>${logo(ev.home.logo,ev.home.name)}</div><div class="rm-mid">${mid}</div><div class="rm-team">${logo(ev.away.logo,ev.away.name)}<span>${esc(zh(ev.away.name))}</span></div></div>`;
+        const isHome = String(ev.home.id) === id;
+        const my = isHome ? ev.home : ev.away, opp = isHome ? ev.away : ev.home;
+        const myScore = parseInt(my.score, 10), oppScore = parseInt(opp.score, 10);
+        const played = ev.state !== "pre" && Number.isFinite(myScore) && Number.isFinite(oppScore);
+        let res = "";
+        if (played) {
+          const t = tally[isHome ? "home" : "away"]; t.p++;
+          if (myScore > oppScore) { res = "win"; t.w++; }
+          else if (myScore === oppScore) { res = "draw"; t.d++; }
+          else { res = "loss"; t.l++; }
+        }
+        const badge = res ? `<span class="euro-res ${res}">${res === "win" ? "胜" : res === "draw" ? "平" : "负"}</span>` : `<span class="euro-res pending">未赛</span>`;
+        const score = ev.state === "pre" ? `<span class="rm-score vs">vs</span>` : `<span class="rm-score">${esc(String(my.score || "0"))} : ${esc(String(opp.score || "0"))}</span>`;
+        const when = `<div class="euro-when">第 ${index + 1} 轮 · ${ev.state === "in" ? "进行中" : ev.state === "pre" ? "未赛" : "完场"} · ${esc(formatTime(ev.date))}</div>`;
+        return `<div class="euro-mrow"><span class="venue-tag${isHome ? " home" : ""}" title="${isHome ? "本场该队为主场" : "本场该队为客场"}">${isHome ? "主" : "客"}</span><div class="rm-team rm-opp">${logo(opp.logo,opp.name)}<span>${esc(zh(opp.name))}</span></div>${score}${badge}${when}</div>`;
       }).join("");
-      return `<div class="round-groups milan-list">${rows}</div>`;
+      const fmt = (t) => `${t.p ? `${t.w}胜${t.d}平${t.l}负` : "暂无"}`;
+      const summary = `<p class="euro-summary">共 <b>${events.length}</b> 场（第 1–${events.length} 轮对应联赛阶段赛程序）· 主场 <b>${fmt(tally.home)}</b> · 客场 <b>${fmt(tally.away)}</b></p>`;
+      return `${summary}<div class="round-groups">${rows}</div>`;
+    }
+    async function openEuroTeamModal(league, teamId, teamName) {
+      const compLabel = EURO_COMP_LABEL[league] || "欧战";
+      $("st-title").textContent = `${teamName} · ${compLabel}比赛记录`;
+      $("standings-modal").hidden = false; document.body.classList.add("modal-open");
+      $("st-body").innerHTML = `<div class="loading-box">正在读取${teamName}${compLabel}比赛记录…</div>`;
+      const season = footballSeason();
+      const cacheKey = `${league}:${teamId}:${season}`;
+      try {
+        if (!EURO_SCHEDULE_CACHE[cacheKey]) {
+          const [past, future] = await Promise.all([
+            fetchTeamSchedule(league, teamId, season, false),
+            fetchTeamSchedule(league, teamId, season, true)
+          ]);
+          EURO_SCHEDULE_CACHE[cacheKey] = { past, future };
+        }
+        const { past, future } = EURO_SCHEDULE_CACHE[cacheKey];
+        const seen = new Set(); const events = [];
+        [past, future].forEach((data) => (data?.events || []).forEach((raw) => {
+          if (!raw || seen.has(String(raw.id))) return;
+          seen.add(String(raw.id)); events.push(parseEvent(raw));
+        }));
+        events.sort((a,b) => new Date(a.date) - new Date(b.date));
+        $("st-body").innerHTML = events.length
+          ? euroEventRows(teamId, events)
+          : emptyHTML(`${teamName}本赛季${compLabel}联赛阶段暂无比赛记录。`);
+      } catch (error) {
+        $("st-body").innerHTML = errorHTML(`${teamName} ${compLabel}比赛记录加载失败，请稍后重试。`);
+      }
     }
     function roundMatchRow(event) {
       const started = event.state !== "pre";
@@ -1590,28 +1643,31 @@
     const loadLigue1 = () => loadFootballLeague("ligue1","fra.1","法甲");
 
     // ---------- 欧冠 / 欧联杯 ----------
-    const MILAN_TEAM_ID = "103";
+    // 米兰（意甲+欧联）/ 科莫（意甲+欧冠）为关注球队，榜单中持续高亮
     const COMO_TEAM_ID = "2572";
     async function loadUEFA() {
       setStatus("uefa-status","ESPN · 正在更新");
       try {
         const season = footballSeason();
-        const [ucl,uel,milanPast,milanFuture,comoPast,comoFuture] = await Promise.all([
+        const [ucl,uel] = await Promise.all([
           fetchJSON(`${ESPN}/v2/sports/soccer/uefa.champions/standings?season=${season}`),
-          fetchJSON(`${ESPN}/v2/sports/soccer/uefa.europa/standings?season=${season}`),
-          fetchTeamSchedule("uefa.europa",MILAN_TEAM_ID,season,false),
-          fetchTeamSchedule("uefa.europa",MILAN_TEAM_ID,season,true),
-          fetchTeamSchedule("uefa.champions",COMO_TEAM_ID,season,false),
-          fetchTeamSchedule("uefa.champions",COMO_TEAM_ID,season,true)
+          fetchJSON(`${ESPN}/v2/sports/soccer/uefa.europa/standings?season=${season}`)
         ]);
         const uclCount = standingsEntries(ucl).length, uelCount = standingsEntries(uel).length;
-        $("ucl-table").innerHTML = uclCount ? europeTableHTML(ucl) : emptyHTML("欧冠联赛阶段积分尚未发布。");
-        $("uel-table").innerHTML = uelCount ? europeTableHTML(uel) : emptyHTML("欧联杯联赛阶段积分尚未发布。");
-        $("milan-uel").innerHTML = clubEuroList(milanPast,milanFuture,"AC 米兰");
-        $("como-ucl").innerHTML = clubEuroList(comoPast,comoFuture,"科莫");
+        $("ucl-table").innerHTML = uclCount ? europeTableHTML(ucl,"uefa.champions") : emptyHTML("欧冠联赛阶段积分尚未发布。");
+        $("uel-table").innerHTML = uelCount ? europeTableHTML(uel,"uefa.europa") : emptyHTML("欧联杯联赛阶段积分尚未发布。");
+        // 点击积分榜球队 → 查看该队欧战全部比赛记录（事件委托，整表一个监听）
+        const bindEuroClick = (containerId, league) => {
+          $(containerId).onclick = (event) => {
+            const cell = event.target.closest(".euro-click");
+            if (cell && cell.dataset.team) openEuroTeamModal(league, cell.dataset.team, cell.dataset.name || cell.textContent.trim());
+          };
+        };
+        bindEuroClick("ucl-table","uefa.champions");
+        bindEuroClick("uel-table","uefa.europa");
         setStatus("uefa-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 联赛阶段已更新`,"ok");
       } catch (error) {
-        $("ucl-table").innerHTML = errorHTML("欧冠排名加载失败"); $("uel-table").innerHTML = errorHTML("欧联排名加载失败"); $("milan-uel").innerHTML = errorHTML("米兰欧联赛程加载失败"); $("como-ucl").innerHTML = errorHTML("科莫欧冠赛程加载失败"); setStatus("uefa-status","ESPN · 更新失败","error"); throw error;
+        $("ucl-table").innerHTML = errorHTML("欧冠排名加载失败"); $("uel-table").innerHTML = errorHTML("欧联排名加载失败"); setStatus("uefa-status","ESPN · 更新失败","error"); throw error;
       }
     }
 
