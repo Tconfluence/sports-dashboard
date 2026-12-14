@@ -130,8 +130,6 @@
     .league-table th { padding: 7px 4px; font-size: 13px; }
     .league-table td { padding: 6px 4px; }
     .league-table th:first-child, .league-table td:first-child { width: 30px; }
-    .league-table .mv-cell, .europe-table .mv-cell { width: 44px; text-align: center; }
-    .league-table .mv-cell { padding-left: 0; padding-right: 8px; }
     .league-table .team-cell { min-width: 94px; gap: 5px; }
     .league-table .team-cell img { width: 19px; height: 19px; }
     /* 联赛连胜 / 连负信息条（替代原射手榜 / 助攻榜） */
@@ -145,16 +143,12 @@
     .streak-badge { font-size: 13px; font-weight: 800; border-radius: 7px; padding: 3px 10px; white-space: nowrap; }
     .streak-badge.win { background: var(--green-soft); color: var(--green); }
     .streak-badge.loss { background: var(--green); color: #fff; }
-    /* 排名升降箭头（较上一轮完赛快照）：红升绿降 */
-    .mv-cell { white-space: nowrap; }
+    /* 排名升降箭头（较上一轮完赛快照）：内联在球队列队名前，红升绿降；固定宽度保证各行队名对齐 */
+    .mv-tag { display: inline-block; min-width: 32px; flex: none; text-align: left; }
     .mv-arrow { font-size: 13px; font-weight: 800; }
     .mv-arrow.up { color: #c73a2e; }
     .mv-arrow.down { color: #1d8a4e; }
     .mv-arrow.flat { color: #b9c4bf; font-weight: 600; }
-    /* 对阵模块表头：主客场信息只在顶部出现一次 */
-    .fixtures-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, auto) minmax(0, 1fr); gap: 9px; padding: 4px 2px 10px; color: var(--muted); font-size: 13px; font-weight: 750; letter-spacing: .05em; }
-    .fixtures-head .fh-mid { text-align: center; white-space: nowrap; }
-    .fixtures-head .fh-home { text-align: right; }
     /* 欧战 36 队全量榜：三档分区着色（1–8 直接晋级 / 9–24 附加赛 / 25–36 淘汰） */
     .zone-direct { background: #eaf2fb; }
     .zone-playoff { background: #fdf5e4; }
@@ -514,7 +508,7 @@
             <div class="source-status" id="epl-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计英超连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计英超连胜连负…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
@@ -525,7 +519,7 @@
             <div class="source-status" id="laliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计西甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计西甲连胜连负…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
@@ -536,7 +530,7 @@
             <div class="source-status" id="serie-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split serie">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计意甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计意甲连胜连负…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
@@ -547,7 +541,7 @@
             <div class="source-status" id="bundesliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计德甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计德甲连胜连负…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
@@ -558,7 +552,7 @@
             <div class="source-status" id="ligue1-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计法甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计法甲连胜连负…</div></div></div>
             <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
@@ -706,7 +700,7 @@
 
     <footer class="footer">
 
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.5</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.6</span></div>
     </footer>
   </div>
 
@@ -1316,11 +1310,11 @@
       saveMoveState(league, { season, minGp: ctx.minGp, ranks: midRound && sim ? sim : ctx.ranks, moves });
       return moves;
     }
-    // 表格已按名次序渲染，行上带 data-team：回填后就地替换升降单元格，无需重渲染整表。
+    // 表格已按名次序渲染，行上带 data-team：回填后就地替换球队列内的升降箭头，无需重渲染整表。
     function patchTableArrows(containerId, moves) {
       const table = $(containerId); if (!table) return;
       table.querySelectorAll("tr[data-team]").forEach((tr) => {
-        const cell = tr.querySelector(".mv-cell");
+        const cell = tr.querySelector(".mv-tag");
         if (cell) cell.innerHTML = moveArrowHTML(moves[tr.dataset.team] ?? 0);
       });
     }
@@ -1329,13 +1323,13 @@
       : delta < 0
         ? `<span class="mv-arrow down" title="较上一轮完赛下降 ${-delta} 位">▼${-delta}</span>`
         : `<span class="mv-arrow flat" title="与上一轮完赛持平">—</span>`;
-    const tableHeadHTML = `<thead><tr><th>#</th><th>升降</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead>`;
+    const tableHeadHTML = `<thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead>`;
     const standingRowHTML = (entry, opts = {}) => {
       const rank = Number(numericStat(entry,"rank"));
       const name = entry.team?.displayName;
       // AC 米兰在意甲 / 欧战任何榜单中出现都高亮
       const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
-      return `<tr class="${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td class="mv-cell">${moveArrowHTML(opts.move)}</td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+      return `<tr class="${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td><div class="team-cell"><span class="mv-tag">${moveArrowHTML(opts.move)}</span>${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
     };
     // 积分榜：页面内直接展示全部球队（替代原前六 + 点击浮窗）；升降列基于本地轮次快照。
     function footballTable(data, league, label) {
@@ -1360,9 +1354,9 @@
         const bar = rank <= 8 ? "ucl" : rank <= 24 ? "euro" : "drop";
         const name = entry.team?.displayName;
         const highlight = entry.team?.id === "103" ? " milan-row" : entry.team?.id === COMO_TEAM_ID ? " como-row" : "";
-        return `<tr class="zone-${zone}${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${bar}">${rank}</span></td><td class="mv-cell">${moveArrowHTML(moves[String(entry.team?.id)])}</td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+        return `<tr class="zone-${zone}${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录"><span class="mv-tag">${moveArrowHTML(moves[String(entry.team?.id)])}</span>${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
       }).join("");
-      return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>升降</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
     // 点击欧战积分榜球队 → 弹窗显示该队本赛季全部比赛记录（按时间序，区分主客场，含比分与胜负结果）。
     // 合并已赛（无 fixture 参数）与未赛（fixture=true）两个变体，按 id 去重；结果按弹窗打开时实时请求，同队同赛季结果缓存。
@@ -1531,7 +1525,7 @@
       }).join("");
       $(containerId).innerHTML = `<div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div>` + (items ? `<div class="streak-list">${items}</div>` : emptyHTML("当前没有球队达成 3 场以上连胜或连负。"));
     }
-    // 本轮 / 下一轮全量对阵：主队居左、客队居右，主客场说明只在模块顶部出现一次。
+    // 本轮 / 下一轮全量对阵：无顶部表头，主队默认居左、客队居右。
     function renderLeagueFixtures(containerId, diagStart, gpMap, pastByTeam, upcoming) {
       // 已赛：每队时间序第 k 场（0 起）即第 k+1 轮，两队同场取较大轮次兜底
       const roundById = new Map();
@@ -1595,8 +1589,8 @@
         $(containerId).innerHTML = diag ? `<div class="error-box">赛程加载失败<br>${esc(diag)}<br>请检查网络后点击“立即刷新”。</div>` : emptyHTML("本轮联赛对阵尚未公布。");
         return;
       }
-      const head = `<div class="fixtures-head"><span class="fh-home">主队</span><span class="fh-mid">比分 / 开赛时间</span><span>客队</span></div>`;
-      $(containerId).innerHTML = head + roundGroupHTML(current[0], current[1], "本轮") + (next ? roundGroupHTML(next[0], next[1], "下一轮") : emptyHTML("下一轮赛程尚未公布。"));
+      // 主队默认居左、客队居右（对阵行自身已带布局，无需顶部表头说明）
+      $(containerId).innerHTML = roundGroupHTML(current[0], current[1], "本轮") + (next ? roundGroupHTML(next[0], next[1], "下一轮") : emptyHTML("下一轮赛程尚未公布。"));
     }
     // 五大联赛公共加载：连胜连负与对阵各自独立报错，互不连带；对阵失败 6 秒后自动重试一次（应对 ESPN 边缘节点瞬时 403 / 抖动）。
     // 返回是否部分失败（供状态条标注；积分榜失败走外层 catch，不受此影响）。
