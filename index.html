@@ -143,8 +143,8 @@
     .streak-badge { font-size: 13px; font-weight: 800; border-radius: 7px; padding: 3px 10px; white-space: nowrap; }
     .streak-badge.win { background: var(--green-soft); color: var(--green); }
     .streak-badge.loss { background: var(--green); color: #fff; }
-    /* 排名升降箭头（较上一轮完赛快照）：内联在球队列队名前，红升绿降；固定宽度保证各行队名对齐 */
-    .mv-tag { display: inline-block; min-width: 32px; flex: none; text-align: left; }
+    /* 排名升降箭头（较上一轮完赛快照）：跟随在队名之后，红升绿降；「球队」表头与 logo+队名左对齐 */
+    .mv-tag { margin-left: 6px; flex: none; }
     .mv-arrow { font-size: 13px; font-weight: 800; }
     .mv-arrow.up { color: #c73a2e; }
     .mv-arrow.down { color: #1d8a4e; }
@@ -700,7 +700,7 @@
 
     <footer class="footer">
 
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.6</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.7</span></div>
     </footer>
   </div>
 
@@ -1329,7 +1329,7 @@
       const name = entry.team?.displayName;
       // AC 米兰在意甲 / 欧战任何榜单中出现都高亮
       const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
-      return `<tr class="${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td><div class="team-cell"><span class="mv-tag">${moveArrowHTML(opts.move)}</span>${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+      return `<tr class="${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span><span class="mv-tag">${moveArrowHTML(opts.move)}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
     };
     // 积分榜：页面内直接展示全部球队（替代原前六 + 点击浮窗）；升降列基于本地轮次快照。
     function footballTable(data, league, label) {
@@ -1354,7 +1354,7 @@
         const bar = rank <= 8 ? "ucl" : rank <= 24 ? "euro" : "drop";
         const name = entry.team?.displayName;
         const highlight = entry.team?.id === "103" ? " milan-row" : entry.team?.id === COMO_TEAM_ID ? " como-row" : "";
-        return `<tr class="zone-${zone}${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录"><span class="mv-tag">${moveArrowHTML(moves[String(entry.team?.id)])}</span>${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+        return `<tr class="zone-${zone}${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span><span class="mv-tag">${moveArrowHTML(moves[String(entry.team?.id)])}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
       }).join("");
       return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
