@@ -130,20 +130,31 @@
     .league-table th { padding: 7px 4px; font-size: 13px; }
     .league-table td { padding: 6px 4px; }
     .league-table th:first-child, .league-table td:first-child { width: 30px; }
+    .league-table .mv-cell, .europe-table .mv-cell { width: 44px; text-align: center; }
+    .league-table .mv-cell { padding-left: 0; padding-right: 8px; }
     .league-table .team-cell { min-width: 94px; gap: 5px; }
     .league-table .team-cell img { width: 19px; height: 19px; }
-    /* 联赛射手榜 / 助攻榜：与积分榜同款表格模式，字号一致（数据 16px / 表头 13px） */
+    /* 联赛连胜 / 连负信息条（替代原射手榜 / 助攻榜） */
     .scorers-block { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
     .scorers-title { color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
-    /* 助攻榜：与射手榜拉开间距 */
-    .assists-sep { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 16px; }
-    /* 积分榜可点击查看全量 */
-    .standings-click { cursor: pointer; }
-    .standings-click:hover { box-shadow: 0 0 0 2px var(--green-soft); border-radius: 10px; }
-    .scorers-table th:nth-child(3), .scorers-table td:nth-child(3) { text-align: left; }
-    .scorers-table .rank.top { color: #b07d1a; }
-    .scorer-country { color: var(--muted); font-size: 13px; font-weight: 600; margin-left: 6px; }
-    .scorer-pk { color: var(--muted); }
+    .scorers-title span { color: var(--muted); font-weight: 600; font-size: 12.5px; letter-spacing: 0; margin-left: auto; }
+    .streak-list { display: grid; gap: 7px; }
+    .streak-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; background: #fbfdfc; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 15.5px; }
+    .streak-item .team-cell { min-width: 0; font-weight: 650; }
+    .streak-item .team-cell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .streak-badge { font-size: 13px; font-weight: 800; border-radius: 7px; padding: 3px 10px; white-space: nowrap; }
+    .streak-badge.win { background: var(--green-soft); color: var(--green); }
+    .streak-badge.loss { background: var(--green); color: #fff; }
+    /* 排名升降箭头（较上一轮完赛快照）：红升绿降 */
+    .mv-cell { white-space: nowrap; }
+    .mv-arrow { font-size: 13px; font-weight: 800; }
+    .mv-arrow.up { color: #c73a2e; }
+    .mv-arrow.down { color: #1d8a4e; }
+    .mv-arrow.flat { color: #b9c4bf; font-weight: 600; }
+    /* 对阵模块表头：主客场信息只在顶部出现一次 */
+    .fixtures-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, auto) minmax(0, 1fr); gap: 9px; padding: 4px 2px 10px; color: var(--muted); font-size: 13px; font-weight: 750; letter-spacing: .05em; }
+    .fixtures-head .fh-mid { text-align: center; white-space: nowrap; }
+    .fixtures-head .fh-home { text-align: right; }
     /* 欧战 36 队全量榜：三档分区着色（1–8 直接晋级 / 9–24 附加赛 / 25–36 淘汰） */
     .zone-direct { background: #eaf2fb; }
     .zone-playoff { background: #fdf5e4; }
@@ -151,17 +162,6 @@
     tr.milan-row { background: #fff8f7; }
     .como-row { background: #f0f7ff; }
     tr.como-row { background: #f0f7ff; }
-    /* 降级区：积分榜下方倒数三名 */
-    .rel-title { color: var(--navy); font-size: 14px; font-weight: 800; letter-spacing: .06em; margin-bottom: 8px; display: flex; align-items: baseline; gap: 8px; }
-    .rel-title span { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: 0; margin-left: auto; }
-    .rel-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto auto; align-items: center; gap: 9px; background: #fdf0ef; border-radius: 9px; padding: 7px 10px; margin-bottom: 6px; font-size: 16px; }
-    .rel-row:last-child { margin-bottom: 0; }
-    .rel-row .team-cell { min-width: 0; font-weight: 650; }
-    .rel-row .team-cell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .rel-gp { color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .rel-pts { font-weight: 800; color: #b04a44; white-space: nowrap; }
-    .rel-row.milan-row { background: #fff8f7; outline: 1.5px solid #ecc8c8; }
-    .rel-row.como-row { background: #f0f7ff; outline: 1.5px solid #bcd4ee; }
     .europe-table td { padding: 5px 8px; }
     .europe-table .team-cell { min-width: 150px; }
     /* 欧战积分榜球队可点击：查看该队全部比赛记录 */
@@ -514,8 +514,8 @@
             <div class="source-status" id="epl-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取英超射手榜…</div></div></div>
-            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计英超连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
 
@@ -525,8 +525,8 @@
             <div class="source-status" id="laliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取西甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计西甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
 
@@ -536,8 +536,8 @@
             <div class="source-status" id="serie-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split serie">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取意甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计意甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
 
@@ -547,8 +547,8 @@
             <div class="source-status" id="bundesliga-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取德甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计德甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
 
@@ -558,8 +558,8 @@
             <div class="source-status" id="ligue1-status">ESPN · 等待加载</div>
           </div>
           <div class="section-body split">
-            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-scorers"><div class="scorers-title">射手榜</div><div class="loading-box">正在读取法甲射手榜…</div></div></div>
-            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取前六球队赛程…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">积分榜（全部球队）</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-streak"><div class="scorers-title">连胜 / 连负<span>≥5 场 · 每轮更新</span></div><div class="loading-box">正在统计法甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
           </div>
         </section>
 
@@ -706,7 +706,7 @@
 
     <footer class="footer">
 
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.3</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.4</span></div>
     </footer>
   </div>
 
@@ -776,36 +776,6 @@
       "Jagiellonia Bialystok":"亚盖隆尼亚","Lech Poznan":"波兹南莱赫","SK Sturm Graz":"格拉茨风暴","Lillestrom":"利勒斯特罗姆","Hapoel Be'er":"贝尔谢巴夏普尔"
     };
     const zh = (name) => TEAM_NAMES[name] || name || "—";
-    // 联赛射手榜常用译名（ESPN 原文 -> 中文），未收录球员保留原文。
-    const FOOTBALL_PLAYER_CN = {
-      // 英超
-      "Erling Haaland":"埃尔林·哈兰德","Alexander Isak":"亚历山大·伊萨克","Marcus Tavernier":"马库斯·塔维尼尔",
-      "Evanilson":"埃万尼尔森","Thierno Barry":"蒂耶诺·巴里","Nicolas Jackson":"尼古拉斯·杰克逊",
-      "Florian Wirtz":"弗洛里安·维尔茨","Declan Rice":"德克兰·赖斯","Pascal Gross":"帕斯卡尔·格罗斯","Pascal Groß":"帕斯卡尔·格罗斯",
-      "John McGinn":"约翰·麦金","Josko Gvardiol":"约什科·格瓦迪奥尔",
-      // 西甲
-      "Raphinha":"拉菲尼亚","Kylian Mbappé":"基利安·姆巴佩","Kylian Mbappe":"基利安·姆巴佩","Yassir Zabiri":"亚西尔·扎比里",
-      "Lamine Yamal":"拉明·亚马尔","Ante Budimir":"安特·布迪米尔","Fermín López":"费尔明·洛佩斯","Fermin Lopez":"费尔明·洛佩斯",
-      "Javi Hernandez":"哈维·埃尔南德斯","Alberto Moleiro":"阿尔贝托·莫莱罗","Mariano Díaz":"马里亚诺·迪亚斯","Mariano Diaz":"马里亚诺·迪亚斯",
-      "Anthony Gordon":"安东尼·戈登",
-      // 意甲
-      "Donyell Malen":"多尼尔·马伦","Gustavo Varela":"古斯塔沃·瓦雷拉","Marcus Thuram":"马库斯·图拉姆",
-      "Nikola Krstovic":"尼古拉·克斯托维奇","Antonio Raimondo":"安东尼奥·拉伊蒙多","Tasos Douvikas":"塔索斯·杜维卡斯",
-      "Mattia Zaccagni":"马蒂亚·扎卡尼","Nicola Zalewski":"尼古拉·扎莱夫斯基","Adrien Rabiot":"阿德里安·拉比奥",
-      "Wesley":"韦斯利","Juan Miranda":"胡安·米兰达","Giorgi Kvernadze":"吉奥尔吉·克韦尔纳泽",
-      // 德甲
-      "Niclas Füllkrug":"尼古拉斯·菲尔克鲁格","Niclas Fullkrug":"尼古拉斯·菲尔克鲁格","Patrik Schick":"帕特里克·希克","Phillip Tietz":"菲利普·蒂茨",
-      "Younes Ebnoutalib":"尤内斯·埃布努塔利布","Michael Gregoritsch":"米夏埃尔·格雷戈里奇","Jonathan Burkardt":"乔纳森·布尔卡特",
-      "Harry Kane":"哈里·凯恩","Antonio Nusa":"安东尼奥·努萨","Fabian Rieder":"法比安·里德",
-      "Marco Grüll":"马尔科·格吕尔","Marco Grull":"马尔科·格吕尔","Brajan Gruda":"布拉扬·格鲁达",
-      "Miguel Gutiérrez":"米格尔·古铁雷斯","Miguel Gutierrez":"米格尔·古铁雷斯",
-      // 法甲
-      "Amine Gouiri":"阿明·古伊里","Lassine Sinayoko":"拉西内·西纳约科","Elye Wahi":"埃利·瓦希",
-      "Esteban Lepaul":"埃斯特班·勒波尔","Louis Mafouta":"路易·马富塔","Cameron Archer":"卡梅伦·阿彻",
-      "Florian Thauvin":"弗洛里安·托万","Cristian Cásseres Jr.":"克里斯蒂安·卡塞雷斯","Cristian Casseres Jr.":"克里斯蒂安·卡塞雷斯",
-      "Jonathan Clauss":"乔纳森·克洛斯","Gessime Yassine":"格西梅·亚辛"
-    };
-    const playerCN = (name) => FOOTBALL_PLAYER_CN[name] || name || "—";
     // NBA 固定观赛入口：固定放在「今日对阵」面板下方，不再按场次条件显示。
     // 正式链接确定后在此数组填入 { label:"平台名", url:"https://…" } 即可，可填多个；为空时显示虚线占位。
     const NBA_WATCH_LINKS = [{ label: "CCTV5 直播", url: "https://tv.cctv.com/live/cctv5/" }];
@@ -1256,91 +1226,118 @@
       for (const entry of standingsEntries(data)) map[String(entry.team?.id)] = numericStat(entry, "gamesPlayed");
       return map;
     }
-    // ---------- 联赛射手榜 / 助攻榜 TOP6（ESPN core leaders，CORS 开放） ----------
-    const ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/soccer";
-    // 三个联赛的阵容映射表：联赛 -> 常用中文队名，供射手榜球员所属球队标注（可选）。
-    const SCORERS_TITLE = `<div class="scorers-title">射手榜</div>`;
-    const ASSISTS_TITLE = `<div class="scorers-title">助攻榜</div>`;
-    async function loadScorers(league, season, containerId) {
-      try {
-        const data = await fetchJSON(`${ESPN_CORE}/leagues/${league}/seasons/${season}/types/1/leaders?limit=6`);
-        const cats = data.categories || [];
-        const goalCat = cats.find((c) => c.name === "goalsLeaders") || cats[0];
-        const assistCat = cats.find((c) => c.name === "assistsLeaders");
-        const goalLeaders = (goalCat?.leaders || []).slice(0, 6);
-        if (!goalLeaders.length) { $(containerId).innerHTML = SCORERS_TITLE + emptyHTML("射手榜尚未公布。"); return 0; }
-        // 球员详情（姓名 / 国籍）与球队：并行请求，单个失败不拖垮整榜。
-        const getRef = async (ref) => { if (!ref) return null; try { return await fetchJSON(ref.replace(/^http:/,"https:")); } catch { return null; } };
-        const resolveRows = (leaders) => Promise.all(leaders.map(async (item, index) => {
-          const [ath, team] = await Promise.all([getRef(item.athlete?.$ref), getRef(item.team?.$ref)]);
-          const rawName = ath?.fullName || ath?.displayName || "—";
-          return {
-            index, rawName, cnName: playerCN(rawName),
-            country: ath?.citizenship || "",
-            teamName: team?.displayName || team?.name || ""
-          };
-        }));
-        const goals = await resolveRows(goalLeaders);
-        // 点球数来自球员个人统计（penaltyKickGoals），逐个并行获取
-        await Promise.all(goalLeaders.map(async (item, index) => {
-          try {
-            const stats = await getRef(item.statistics?.$ref);
-            const pkStat = (stats?.splits?.categories || []).flatMap((c) => c.stats || []).find((s) => s.name === "penaltyKickGoals");
-            goals[index].pens = pkStat ? Math.round(Number(pkStat.value) || 0) : "—";
-          } catch { goals[index].pens = "—"; }
-        }));
-        goals.forEach((p, i) => { p.goals = Math.round(Number(goalLeaders[i].value) || 0); });
-        // 助攻榜 TOP6（与射手榜共用同一次 leaders 请求，assistsLeaders 类别）
-        let assists = [];
-        if (assistCat && (assistCat.leaders || []).length) {
-          assists = (await resolveRows(assistCat.leaders.slice(0, 6))).map((p, i) => ({ ...p, assists: Math.round(Number(assistCat.leaders[i].value) || 0) }));
-        }
-        const goalRows = goals.map((p) => `<tr title="${esc(p.rawName)}"><td><span class="rank${p.index < 3 ? " top" : ""}">${p.index + 1}</span></td><td>${esc(p.cnName)}<small class="scorer-country">${p.country ? esc(zh(p.country)) : "—"}</small></td><td>${p.teamName ? esc(zh(p.teamName)) : "—"}</td><td class="scorer-pk">${p.pens ?? "—"}</td><td class="points">${p.goals}</td></tr>`).join("");
-        const goalsTable = `<div class="table-wrap league-table scorers-table"><table><thead><tr><th>#</th><th>球员</th><th>球队</th><th>点球</th><th>进球</th></tr></thead><tbody>${goalRows}</tbody></table></div>`;
-        const assistRows = assists.map((p) => `<tr title="${esc(p.rawName)}"><td><span class="rank${p.index < 3 ? " top" : ""}">${p.index + 1}</span></td><td>${esc(p.cnName)}<small class="scorer-country">${p.country ? esc(zh(p.country)) : "—"}</small></td><td>${p.teamName ? esc(zh(p.teamName)) : "—"}</td><td class="points">${p.assists}</td></tr>`).join("");
-        const assistsTable = assistRows ? `<div class="assists-sep">${ASSISTS_TITLE}<div class="table-wrap league-table scorers-table assists-table"><table><thead><tr><th>#</th><th>球员</th><th>球队</th><th>助攻</th></tr></thead><tbody>${assistRows}</tbody></table></div></div>` : "";
-        $(containerId).innerHTML = SCORERS_TITLE + goalsTable + assistsTable;
-        return goalLeaders.length;
-      } catch {
-        $(containerId).innerHTML = SCORERS_TITLE + emptyHTML("射手榜暂不可用（ESPN 数据接口异常）。");
-        return 0;
-      }
+    // 由积分榜生成 球队ID -> 已赛场次 映射（全部球队，用于推算轮次）。
+    function gamesPlayedMap(data) {
+      const map = {};
+      for (const entry of standingsEntries(data)) map[String(entry.team?.id)] = numericStat(entry, "gamesPlayed");
+      return map;
     }
     // 兼容联赛 / 欧战两种 standings 载荷结构：直挂 standings 或挂在第一个 children 下。
     const standingsEntries = (data) => {
       const fromChild = (data.children || []).find((item) => (item.standings || {}).entries)?.standings?.entries;
       return fromChild || data.standings?.entries || (data.children || []).flatMap((item) => (item.standings || {}).entries || []);
     };
-    // ---------- 积分榜全量浮窗：点击积分榜区域弹出全部球队排名 ----------
-    const LEAGUE_TABLES = {}; // league code -> { title, html }
-    function openStandingsModal(code) {
-      const st = LEAGUE_TABLES[code];
-      if (!st) return;
-      $("st-title").textContent = st.title;
-      $("st-body").innerHTML = st.html;
-      $("standings-modal").hidden = false; document.body.classList.add("modal-open");
-    }
     function closeStandingsModal() { $("standings-modal").hidden = true; document.body.classList.remove("modal-open"); }
-    const tableHeadHTML = `<thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead>`;
+    // ---------- 排名升降箭头：本地快照对比（ESPN 无现成数据）。每轮全部完赛（全联盟最小已赛场次增大）时，
+    // 相对上一轮完赛快照计算各队名次变化并持久化；在本轮期间持续显示，下一轮完赛后更新。红▲升 / 绿▼降。
+    // 首次访问（无快照）时：用各队前 minGp 场已赛比赛重建「上一轮完赛」积分榜，推导出当前升降，不留全"—"空窗。
+    // key 带 v2：与旧版空快照隔离，避免历史脏数据让箭头永久为"—"。
+    const moveStateKey = (league) => `fb-move2:${league}`;
+    function loadMoveState(league) { try { return JSON.parse(localStorage.getItem(moveStateKey(league)) || "null"); } catch { return null; } }
+    function saveMoveState(league, st) { try { localStorage.setItem(moveStateKey(league), JSON.stringify(st)); } catch {} }
+    function moveContext(sorted) {
+      const ranks = {}; let minGp = Infinity;
+      for (const entry of sorted) {
+        const id = String(entry.team?.id ?? ""); if (!id) continue;
+        ranks[id] = Number(numericStat(entry, "rank"));
+        minGp = Math.min(minGp, numericStat(entry, "gamesPlayed"));
+      }
+      return Number.isFinite(minGp) && Object.keys(ranks).length ? { ranks, minGp } : null;
+    }
+    // 渲染路径（表格首帧）：有快照 → 直接用；轮次推进 → 用上一轮快照名次求差并落盘；
+    // 首次访问 / 换季 → 返回空但不落盘，等待 refreshMoveState 用已赛赛程回填。
+    function moveDisplayMoves(league, season, sorted) {
+      const ctx = moveContext(sorted); if (!ctx) return {};
+      const prev = loadMoveState(league);
+      if (!prev || prev.season !== season || prev.minGp > ctx.minGp) return {}; // 不落盘，留给回填
+      if (prev.minGp === ctx.minGp) return prev.moves || {};
+      const moves = {};
+      for (const [id, rank] of Object.entries(ctx.ranks)) moves[id] = (prev.ranks[id] ?? rank) - rank;
+      saveMoveState(league, { season, minGp: ctx.minGp, ranks: ctx.ranks, moves });
+      return moves;
+    }
+    // 用各队已赛赛程重建「上一轮完赛」（每队前 minGp 场 = 第 1..minGp 轮）的积分榜名次。
+    // 任一队赛程缺失（抓取失败）则放弃重建，避免污染全部名次。积分 3/1/0，平局以净胜球、进球数排序。
+    function simulatePrevRanks(pastByTeam, minGp) {
+      if (!minGp || minGp < 1) return null;
+      const rows = [];
+      for (const [id, events] of Object.entries(pastByTeam || {})) {
+        if (!id || !Array.isArray(events) || events.length < minGp) return null;
+        let pts = 0, gf = 0, ga = 0;
+        for (const raw of events.slice(0, minGp)) {
+          const comp = raw.competitions?.[0] || {};
+          const teams = comp.competitors || [];
+          const home = teams.find((x) => x.homeAway === "home"), away = teams.find((x) => x.homeAway === "away");
+          if (!home || !away) return null;
+          const hs = parseInt(home.score, 10), as = parseInt(away.score, 10);
+          if (!Number.isFinite(hs) || !Number.isFinite(as)) return null;
+          const isHome = String(home.team?.id) === id;
+          const my = isHome ? hs : as, opp = isHome ? as : hs;
+          gf += my; ga += opp;
+          if (my > opp) pts += 3; else if (my === opp) pts += 1;
+        }
+        rows.push({ id, pts, gd: gf - ga, gf });
+      }
+      if (!rows.length) return null;
+      rows.sort((a,b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+      const ranks = {}; rows.forEach((r, i) => { ranks[r.id] = i + 1; });
+      return ranks;
+    }
+    // 权威刷新（loadLeagueParts / 欧战回填拿到已赛赛程后调用）：首次访问时重建上一轮快照，
+    // 推导「相对上一轮完赛」的升降并落盘；此后每轮推进由快照名次直接求差，不再依赖赛程重建。
+    function refreshMoveState(league, season, sorted, pastByTeam) {
+      const ctx = moveContext(sorted); if (!ctx) return {};
+      const prev = loadMoveState(league);
+      if (prev && prev.season === season && prev.minGp >= ctx.minGp) return prev.moves || {};
+      const advanced = moveDisplayMoves(league, season, sorted); // 轮次推进分支（prev.minGp < ctx.minGp）由其落盘并返回
+      if (prev && prev.season === season) return advanced;
+      // 首次访问 / 换季 / 快照异常：重建上一轮名次
+      const sim = simulatePrevRanks(pastByTeam, ctx.minGp);
+      const moves = {};
+      for (const [id, rank] of Object.entries(ctx.ranks)) moves[id] = sim ? (sim[id] ?? rank) - rank : 0;
+      saveMoveState(league, { season, minGp: ctx.minGp, ranks: ctx.ranks, moves });
+      return moves;
+    }
+    // 表格已按名次序渲染，行上带 data-team：回填后就地替换升降单元格，无需重渲染整表。
+    function patchTableArrows(containerId, moves) {
+      const table = $(containerId); if (!table) return;
+      table.querySelectorAll("tr[data-team]").forEach((tr) => {
+        const cell = tr.querySelector(".mv-cell");
+        if (cell) cell.innerHTML = moveArrowHTML(moves[tr.dataset.team] ?? 0);
+      });
+    }
+    const moveArrowHTML = (delta) => delta > 0
+      ? `<span class="mv-arrow up" title="较上一轮完赛上升 ${delta} 位">▲${delta}</span>`
+      : delta < 0
+        ? `<span class="mv-arrow down" title="较上一轮完赛下降 ${-delta} 位">▼${-delta}</span>`
+        : `<span class="mv-arrow flat" title="与上一轮完赛持平">—</span>`;
+    const tableHeadHTML = `<thead><tr><th>#</th><th>升降</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead>`;
     const standingRowHTML = (entry, opts = {}) => {
       const rank = Number(numericStat(entry,"rank"));
       const name = entry.team?.displayName;
       // AC 米兰在意甲 / 欧战任何榜单中出现都高亮
       const highlight = entry.team?.id === "103" ? "milan-row" : entry.team?.id === COMO_TEAM_ID ? "como-row" : "";
-      return `<tr class="${highlight}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+      return `<tr class="${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${opts.zone ? opts.zone(rank) : ""}">${rank}</span></td><td class="mv-cell">${moveArrowHTML(opts.move)}</td><td><div class="team-cell">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
     };
+    // 积分榜：页面内直接展示全部球队（替代原前六 + 点击浮窗）；升降列基于本地轮次快照。
     function footballTable(data, league, label) {
       const entries = standingsEntries(data);
       if (!entries.length) return emptyHTML("当前赛季积分榜尚未发布。");
       const all = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
-      const rows = all.slice(0,6).map((entry) => standingRowHTML(entry,{ zone: (r) => r <= 4 ? "ucl" : r === 5 ? "euro" : "" })).join("");
-      // 全量排名浮窗数据：与积分榜同源同列，1–4 欧冠区 / 5 欧战区 / 倒数三位以红色排名条区分
+      const moves = moveDisplayMoves(league, footballSeason(), all);
       const dropStart = all.length - 3;
-      LEAGUE_TABLES[league] = {
-        title: `${label} · 全部排名（${all.length} 队）`,
-        html: `<div class="table-wrap league-table"><table>${tableHeadHTML}<tbody>${all.map((entry,i) => standingRowHTML(entry,{ zone: (r) => r <= 4 ? "ucl" : r === 5 ? "euro" : i >= dropStart ? "drop" : "" })).join("")}</tbody></table></div>`
-      };
-      return `<div class="table-wrap league-table standings-click" title="点击查看全部排名"><table>${tableHeadHTML}<tbody>${rows}</tbody></table></div>`;
+      const rows = all.map((entry, i) => standingRowHTML(entry,{ zone: (r) => r <= 4 ? "ucl" : r === 5 ? "euro" : i >= dropStart ? "drop" : "", move: moves[String(entry.team?.id)] })).join("");
+      return `<div class="table-wrap league-table"><table>${tableHeadHTML}<tbody>${rows}</tbody></table></div>`;
     }
     // 欧战联赛阶段全量积分榜（36 队）：1–8 直接晋级十六强 / 9–24 附加赛 / 25–36 淘汰，三档着色。
     // 球队单元格可点击 → 弹窗查看该队本赛季欧战全部比赛记录（区分主客场）。
@@ -1348,15 +1345,16 @@
       const entries = standingsEntries(data);
       if (!entries.length) return emptyHTML("联赛阶段积分尚未发布。");
       const sorted = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
+      const moves = moveDisplayMoves(league, footballSeason(), sorted);
       const rows = sorted.map((entry) => {
         const rank = Number(numericStat(entry,"rank"));
         const zone = rank <= 8 ? "direct" : rank <= 24 ? "playoff" : "out";
         const bar = rank <= 8 ? "ucl" : rank <= 24 ? "euro" : "drop";
         const name = entry.team?.displayName;
         const highlight = entry.team?.id === "103" ? " milan-row" : entry.team?.id === COMO_TEAM_ID ? " como-row" : "";
-        return `<tr class="zone-${zone}${highlight}"><td><span class="rank ${bar}">${rank}</span></td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
+        return `<tr class="zone-${zone}${highlight}" data-team="${esc(String(entry.team?.id || ""))}"><td><span class="rank ${bar}">${rank}</span></td><td class="mv-cell">${moveArrowHTML(moves[String(entry.team?.id)])}</td><td><div class="team-cell euro-click" data-league="${esc(league)}" data-team="${esc(String(entry.team?.id || ""))}" data-name="${esc(zh(name))}" title="点击查看该队本赛季欧战全部比赛记录">${logo(entry.team?.logos?.[0]?.href,name)}<span>${esc(zh(name))}</span></div></td><td>${esc(stat(entry,"gamesPlayed"))}</td><td>${esc(stat(entry,"wins"))}</td><td>${esc(stat(entry,"ties"))}</td><td>${esc(stat(entry,"losses"))}</td><td>${esc(stat(entry,"pointDifferential"))}</td><td class="points">${esc(stat(entry,"points"))}</td></tr>`;
       }).join("");
-      return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      return `<div class="table-wrap europe-table"><table><thead><tr><th>#</th><th>升降</th><th>球队</th><th>赛</th><th>胜</th><th>平</th><th>负</th><th>净胜</th><th>分</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     }
     // 点击欧战积分榜球队 → 弹窗显示该队本赛季全部比赛记录（按时间序，区分主客场，含比分与胜负结果）。
     // 合并已赛（无 fixture 参数）与未赛（fixture=true）两个变体，按 id 去重；结果按弹窗打开时实时请求，同队同赛季结果缓存。
@@ -1426,7 +1424,7 @@
     function roundGroupHTML(roundNo, events, tag) {
       const dates = events.map((e) => e.date).sort();
       const range = dates.length ? `${formatShortDay(dates[0])} – ${formatShortDay(dates[dates.length - 1])}` : "";
-      return `<div class="round-group"><div class="round-head"><b>第 ${roundNo} 轮</b><span class="round-tag">${esc(tag)}</span><span class="round-range">${esc(range)} · 前六球队 ${events.length} 场</span></div>${events.map(roundMatchRow).join("")}</div>`;
+      return `<div class="round-group"><div class="round-head"><b>第 ${roundNo} 轮</b><span class="round-tag">${esc(tag)}</span><span class="round-range">${esc(range)} · 共 ${events.length} 场</span></div>${events.map(roundMatchRow).join("")}</div>`;
     }
     // 统一获取某队赛程（重试一次，ESPN 偶发 TLS 抖动）。
     // futureOnly=true 仅返回未赛场次（俱乐部联赛轮次推算用）；false 返回全部（国家队与欧战全量用——国家队带 fixture=true 会返回空）。
@@ -1435,8 +1433,8 @@
       try { return await fetchJSON(url); } catch { try { return await fetchJSON(url); } catch { return null; } }
     }
 
-    // 前六球队对阵：汇总前六球队各自联赛已赛 + 未赛全部场次，按“已赛场次 + 赛程序号”精确推算轮次。
-    // 固定并发任务池（保持结果顺序）——赛程请求分批跑，避免 24 个请求并发突发触发 ESPN 边缘节点限流。
+    // ---------- 联赛数据层：全队已赛赛程（连胜/连负 + 轮次精确推算） + 未赛对阵（比赛日 scoreboard） ----------
+    // 固定并发任务池（保持结果顺序）——请求分批跑，避免并发突发触发 ESPN 边缘节点限流。
     async function runPool(jobs, size) {
       const results = new Array(jobs.length);
       let idx = 0;
@@ -1445,33 +1443,125 @@
       }));
       return results;
     }
-    // 本轮保留到下一轮开始的前一天：整轮完赛后仍带比分展示，直到下一轮开赛当天才切换。
-    async function loadTopSixFixtures(league, standings, containerId) {
-      const diagStart = NET_DIAG.length;
-      const gpMap = gamesPlayedMap(standings);
-      const topSix = [...standingsEntries(standings)].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank")).slice(0,6);
-      const season = footballSeason();
-      const jobs = topSix.flatMap((entry) => [() => fetchTeamSchedule(league, entry.team.id, season, false), () => fetchTeamSchedule(league, entry.team.id, season, true)]);
-      const schedules = await runPool(jobs, 6);
-      // 已赛场次按时间排序第 k 场（0 起）即第 k+1 轮；未赛第 k 场即第 GP+k+1 轮；两队同场取较大轮次兜底
-      const roundById = new Map();
-      topSix.forEach((entry, i) => {
-        const gp = gpMap[String(entry.team?.id)] ?? 0;
-        const past = (schedules[2 * i]?.events || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
-        const future = (schedules[2 * i + 1]?.events || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
-        past.forEach((raw, k) => { const id = String(raw.id), roundNo = k + 1; if (!roundById.has(id) || roundById.get(id) < roundNo) roundById.set(id, roundNo); });
-        future.forEach((raw, k) => { const id = String(raw.id), roundNo = gp + k + 1; if (!roundById.has(id) || roundById.get(id) < roundNo) roundById.set(id, roundNo); });
+    // 缓存键 = 联赛 + 赛季 + 全联盟最小/最大已赛场次：轮次未变化时刷新直接复用，不重复请求。
+    const LEAGUE_DATA_CACHE = {};
+    const SCOREBOARD_DAY_CACHE = {}; // league|date -> parseEvent[]（当日比赛在赛程定稿后不变）
+    // 全部球队已赛赛程（无 fixture 参数只返回已赛场次）：供连胜连负统计与轮次推算；单队失败不拖垮整体。
+    async function fetchLeaguePastSchedules(league, standings, season) {
+      const entries = standingsEntries(standings);
+      const jobs = entries.map((entry) => async () => {
+        try { return { id: String(entry.team?.id), data: await fetchTeamSchedule(league, entry.team.id, season, false) }; }
+        catch { return { id: String(entry.team?.id), data: null }; }
       });
-      const seen = new Set(); const events = [];
-      for (const sched of schedules) {
-        for (const raw of (sched?.events || [])) {
-          const id = String(raw.id);
-          if (seen.has(id)) continue;
-          seen.add(id);
-          const ev = parseEvent(raw);
-          ev.round = roundById.get(id) || (gpMap[String(ev.home.id)] ?? 0) + 1;
-          events.push(ev);
+      const results = await runPool(jobs, 6);
+      const byTeam = {}; let failed = 0;
+      for (const { id, data } of results) {
+        if (!data) { failed++; byTeam[id] = []; continue; }
+        byTeam[id] = (data.events || []).slice().sort((a,b) => new Date(a.date) - new Date(b.date));
+      }
+      return { byTeam, failed };
+    }
+    // 未赛对阵：普通 scoreboard 附带全赛季比赛日历 → 对 [今天, 今天+21 天] 内的比赛日逐日请求（约 2–6 天）。
+    // 国际比赛日等空窗期轮次顺延时，21 天窗口保证「下一轮」仍可显示。
+    async function fetchUpcomingEvents(league) {
+      const plain = await fetchJSON(`${ESPN}/site/v2/sports/soccer/${league}/scoreboard`);
+      const calendar = (((plain.leagues || [])[0] || {}).calendar || []).map((iso) => String(iso).slice(0, 10));
+      const now = new Date();
+      const days = [];
+      for (let offset = 0; offset <= 21; offset++) {
+        const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        if (calendar.includes(key)) days.push(key);
+      }
+      const jobs = days.map((day) => async () => {
+        const ck = `${league}|${day}`;
+        if (SCOREBOARD_DAY_CACHE[ck]) return SCOREBOARD_DAY_CACHE[ck];
+        try {
+          const data = await fetchJSON(`${ESPN}/site/v2/sports/soccer/${league}/scoreboard?dates=${day.replace(/-/g, "")}`);
+          const events = data.events || []; // 保留原始事件，由 renderLeagueFixtures 统一 parseEvent
+          SCOREBOARD_DAY_CACHE[ck] = events;
+          return events;
+        } catch { return []; }
+      });
+      const lists = await runPool(jobs, 6);
+      return lists.flat();
+    }
+    // 连胜 / 连负：从各队已赛赛程扫描末段连续相同结果，保留 ≥3 场。
+    function computeStreaks(pastByTeam) {
+      const out = [];
+      for (const [teamId, events] of Object.entries(pastByTeam)) {
+        const results = [];
+        for (const raw of events) {
+          const comp = raw.competitions?.[0] || {};
+          const teams = comp.competitors || [];
+          const home = teams.find((x) => x.homeAway === "home"), away = teams.find((x) => x.homeAway === "away");
+          if (!home || !away) continue;
+          const st = raw.status?.type || comp.status?.type || {};
+          if (st.state !== "post") continue;
+          const hs = parseInt(home.score, 10), as = parseInt(away.score, 10);
+          if (!Number.isFinite(hs) || !Number.isFinite(as)) continue;
+          const isHome = String(home.team?.id) === teamId;
+          const my = isHome ? hs : as, opp = isHome ? as : hs;
+          results.push(my > opp ? "win" : my < opp ? "loss" : "draw");
         }
+        if (!results.length) continue;
+        const kind = results[results.length - 1];
+        let count = 0;
+        for (let i = results.length - 1; i >= 0 && results[i] === kind; i--) count++;
+        out.push({ teamId, kind, count });
+      }
+      return out.filter((s) => s.count >= 3).sort((a,b) => b.count - a.count);
+    }
+    function renderStreaks(containerId, standings, pastByTeam) {
+      const meta = {};
+      for (const entry of standingsEntries(standings)) meta[String(entry.team?.id)] = { name: entry.team?.displayName, logoHref: entry.team?.logos?.[0]?.href };
+      const streaks = computeStreaks(pastByTeam);
+      const items = streaks.map((s) => {
+        const m = meta[s.teamId] || {};
+        const label = s.kind === "win" ? "连胜" : s.kind === "loss" ? "连负" : "连平";
+        return `<div class="streak-item"><div class="team-cell">${logo(m.logoHref, m.name)}<span>${esc(zh(m.name))}</span></div><span class="streak-badge ${s.kind}">${label} <b>${s.count}</b> 场</span></div>`;
+      }).join("");
+      $(containerId).innerHTML = `<div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div>` + (items ? `<div class="streak-list">${items}</div>` : emptyHTML("当前没有球队达成 3 场以上连胜或连负。"));
+    }
+    // 本轮 / 下一轮全量对阵：主队居左、客队居右，主客场说明只在模块顶部出现一次。
+    function renderLeagueFixtures(containerId, diagStart, gpMap, pastByTeam, upcoming) {
+      // 已赛：每队时间序第 k 场（0 起）即第 k+1 轮，两队同场取较大轮次兜底
+      const roundById = new Map();
+      for (const eventsOfTeam of Object.values(pastByTeam)) eventsOfTeam.forEach((raw, k) => { const id = String(raw.id); if (!roundById.has(id) || roundById.get(id) < k + 1) roundById.set(id, k + 1); });
+      const seen = new Set(); const events = [];
+      const ingest = (raw, fallbackRound) => {
+        const id = String(raw.id); if (seen.has(id)) return;
+        seen.add(id);
+        const ev = parseEvent(raw);
+        ev.round = roundById.get(id) || fallbackRound;
+        events.push(ev);
+      };
+      for (const eventsOfTeam of Object.values(pastByTeam)) eventsOfTeam.forEach((raw, k) => ingest(raw, k + 1));
+      // 未赛：每队按日期排序的第 k 场未赛 = 该队已赛场次 + k + 1 轮（与已赛「第 k 场 = k+1 轮」推法衔接，
+      // 本轮打到一半（各队已赛场次不齐）时依然准确，不受 max(gp) 混淆）。
+      const futureByTeam = {}; const futureSeen = new Set();
+      for (const raw of upcoming) {
+        const id = String(raw.id); if (futureSeen.has(id)) continue; // 比赛日 scoreboard 同日多次返回，先去重再按队重组
+        futureSeen.add(id);
+        const state = raw.status?.type?.state || raw.competitions?.[0]?.status?.type?.state || "pre";
+        if (state !== "pre") continue;
+        for (const side of (raw.competitions?.[0]?.competitors || [])) {
+          const tid = String(side.team?.id ?? ""); if (!tid) continue;
+          (futureByTeam[tid] = futureByTeam[tid] || []).push(raw);
+        }
+      }
+      for (const [tid, list] of Object.entries(futureByTeam)) {
+        list.sort((a,b) => new Date(a.date) - new Date(b.date));
+        const gp = gpMap[tid] ?? 0;
+        list.forEach((raw, k) => { const id = String(raw.id), roundNo = gp + k + 1; if (!roundById.has(id) || roundById.get(id) < roundNo) roundById.set(id, roundNo); });
+      }
+      // 未赛 / 进行中：两队已赛场次都不含该场 → 轮次 = 较大值 + 1；已赛：已含 → 较大值
+      for (const raw of upcoming) {
+        const teams = raw.competitions?.[0]?.competitors || [];
+        const gpH = gpMap[String(teams.find((x) => x.homeAway === "home")?.team?.id)] ?? 0;
+        const gpA = gpMap[String(teams.find((x) => x.homeAway === "away")?.team?.id)] ?? 0;
+        const state = raw.status?.type?.state || raw.competitions?.[0]?.status?.type?.state || "pre";
+        ingest(raw, state === "post" ? Math.max(gpH, gpA) : Math.max(gpH, gpA) + 1);
       }
       const groups = new Map();
       for (const ev of events) {
@@ -1494,13 +1584,13 @@
       const current = ordered[curIdx], next = ordered[curIdx + 1];
       if (!current) {
         const diag = netDiagText(diagStart);
-        $(containerId).innerHTML = diag ? `<div class="error-box">赛程加载失败<br>${esc(diag)}<br>请检查网络后点击“立即刷新”。</div>` : emptyHTML("前六球队联赛对阵尚未公布。");
-        return 0;
+        $(containerId).innerHTML = diag ? `<div class="error-box">赛程加载失败<br>${esc(diag)}<br>请检查网络后点击“立即刷新”。</div>` : emptyHTML("本轮联赛对阵尚未公布。");
+        return;
       }
-      $(containerId).innerHTML = roundGroupHTML(current[0],current[1],"本轮") + (next ? roundGroupHTML(next[0],next[1],"下一轮") : emptyHTML("下一轮赛程尚未公布。"));
-      return current[1].length + (next ? next[1].length : 0);
+      const head = `<div class="fixtures-head"><span class="fh-home">主队</span><span class="fh-mid">比分 / 开赛时间</span><span>客队</span></div>`;
+      $(containerId).innerHTML = head + roundGroupHTML(current[0], current[1], "本轮") + (next ? roundGroupHTML(next[0], next[1], "下一轮") : emptyHTML("下一轮赛程尚未公布。"));
     }
-    // 五大联赛公共加载：对阵与射手 / 助攻榜各自独立报错，互不连带；对阵失败 6 秒后自动重试一次（应对 ESPN 边缘节点瞬时 403 / 抖动）。
+    // 五大联赛公共加载：连胜连负与对阵各自独立报错，互不连带；对阵失败 6 秒后自动重试一次（应对 ESPN 边缘节点瞬时 403 / 抖动）。
     // 返回是否部分失败（供状态条标注；积分榜失败走外层 catch，不受此影响）。
     async function loadLeagueParts(code, standings, key, season) {
       let partial = false;
@@ -1509,15 +1599,40 @@
         const diag = netDiagText(diagStart);
         $(`${key}-fixtures`).innerHTML = `<div class="error-box">赛程加载失败${diag ? `<br>${esc(diag)}` : ""}<br>请检查网络后点击“立即刷新”。</div>`;
       };
-      await Promise.all([
-        loadTopSixFixtures(code, standings, `${key}-fixtures`).catch(() => {
-          fixturesError();
-          return new Promise((resolve) => setTimeout(() => {
-            loadTopSixFixtures(code, standings, `${key}-fixtures`).then(resolve).catch(() => { fixturesError(); partial = true; resolve(); });
-          }, 6000));
-        }),
-        loadScorers(code, season, `${key}-scorers`).catch(() => { $(`${key}-scorers`).innerHTML = errorHTML("榜单加载失败"); partial = true; })
-      ]);
+      const gpMap = gamesPlayedMap(standings);
+      const gpValues = Object.values(gpMap);
+      const minGp = gpValues.length ? Math.min(...gpValues) : 0;
+      const maxGp = gpValues.length ? Math.max(...gpValues) : 0;
+      // 数据层：轮次未变化时直接复用缓存
+      const cacheKey = `${code}:${season}`;
+      let data = (LEAGUE_DATA_CACHE[cacheKey] || {}).minGp === minGp && (LEAGUE_DATA_CACHE[cacheKey] || {}).maxGp === maxGp ? LEAGUE_DATA_CACHE[cacheKey] : null;
+      let schedFailed = 0, upcomingFailed = false;
+      if (!data) {
+        const [pastRes, upRes] = await Promise.allSettled([
+          fetchLeaguePastSchedules(code, standings, season),
+          fetchUpcomingEvents(code)
+        ]);
+        if (pastRes.status === "fulfilled") { schedFailed = pastRes.value.failed; }
+        else { schedFailed = gpValues.length; }
+        upcomingFailed = upRes.status === "rejected";
+        data = {
+          minGp, maxGp,
+          pastByTeam: pastRes.status === "fulfilled" ? pastRes.value.byTeam : {},
+          upcoming: upRes.status === "fulfilled" ? upRes.value : []
+        };
+        LEAGUE_DATA_CACHE[cacheKey] = data;
+      }
+      // 升降箭头权威刷新：首次访问时用已赛赛程重建「上一轮完赛」快照，回填箭头（此后各轮走快照求差，无需赛程）
+      try { patchTableArrows(`${key}-table`, refreshMoveState(code, season, standingsEntries(standings).slice().sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank")), data.pastByTeam)); }
+      catch {}
+      // 连胜 / 连负（依赖已赛赛程；失败独立标注，不拖垮对阵）
+      try { renderStreaks(`${key}-streak`, standings, data.pastByTeam); }
+      catch { $(`${key}-streak`).innerHTML = errorHTML("连胜连负统计失败"); partial = true; }
+      if (schedFailed > 0 || upcomingFailed) partial = true;
+      // 对阵（失败自动重试一次）
+      const runFixtures = () => renderLeagueFixtures(`${key}-fixtures`, diagStart, gpMap, data.pastByTeam, data.upcoming);
+      try { runFixtures(); }
+      catch { fixturesError(); await new Promise((resolve) => setTimeout(resolve, 6000)); try { runFixtures(); } catch { fixturesError(); partial = true; } }
       return partial;
     }
     const seasonLabel = (season) => `${season}/${String(season + 1).slice(-2)} 赛季`;
@@ -1527,7 +1642,6 @@
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/eng.1/standings?season=${season}`);
         $("epl-table").innerHTML = footballTable(standings,"eng.1","英超");
-        $("epl-table").onclick = () => openStandingsModal("eng.1");
         const partial = await loadLeagueParts("eng.1",standings,"epl",season);
         setStatus("epl-status", partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
@@ -1540,7 +1654,6 @@
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/ita.1/standings?season=${season}`);
         $("serie-table").innerHTML = footballTable(standings,"ita.1","意甲");
-        $("serie-table").onclick = () => openStandingsModal("ita.1");
         const partial = await loadLeagueParts("ita.1",standings,"serie",season);
         setStatus("serie-status", partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
@@ -1555,7 +1668,6 @@
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/esp.1/standings?season=${season}`);
         $("laliga-table").innerHTML = footballTable(standings,"esp.1","西甲");
-        $("laliga-table").onclick = () => openStandingsModal("esp.1");
         const partial = await loadLeagueParts("esp.1",standings,"laliga",season);
         setStatus("laliga-status", partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
@@ -1570,7 +1682,6 @@
         const season = footballSeason();
         const standings = await fetchJSON(`${ESPN}/v2/sports/soccer/${code}/standings?season=${season}`);
         $(`${key}-table`).innerHTML = footballTable(standings,code,label);
-        $(`${key}-table`).onclick = () => openStandingsModal(code);
         const partial = await loadLeagueParts(code,standings,key,season);
         setStatus(`${key}-status`, partial ? `ESPN · ${seasonLabel(season)}部分失败` : `ESPN · ${seasonLabel(season)}已更新`, partial ? "error" : "ok");
       } catch (error) {
@@ -1606,6 +1717,20 @@
         };
         bindEuroClick("ucl-table","uefa.champions");
         bindEuroClick("uel-table","uefa.europa");
+        // 欧战首次访问回填升降箭头：仅当本地无快照时拉一次全队已赛赛程重建上一轮名次（之后各轮走快照求差）
+        const backfillEuro = async (comp, containerId, data) => {
+          try {
+            const entries = standingsEntries(data);
+            if (!entries.length || loadMoveState(comp)) return;
+            const sorted = [...entries].sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank"));
+            const { byTeam } = await fetchLeaguePastSchedules(comp, data, season);
+            patchTableArrows(containerId, refreshMoveState(comp, season, sorted, byTeam));
+          } catch {}
+        };
+        await Promise.allSettled([
+          backfillEuro("uefa.champions","ucl-table",ucl),
+          backfillEuro("uefa.europa","uel-table",uel)
+        ]);
         setStatus("uefa-status",`ESPN · ${season}/${String(season + 1).slice(-2)} 联赛阶段已更新`,"ok");
       } catch (error) {
         $("ucl-table").innerHTML = errorHTML("欧冠排名加载失败"); $("uel-table").innerHTML = errorHTML("欧联排名加载失败"); setStatus("uefa-status","ESPN · 更新失败","error"); throw error;
