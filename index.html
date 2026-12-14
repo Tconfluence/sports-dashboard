@@ -706,7 +706,7 @@
 
     <footer class="footer">
 
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.4</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.5</span></div>
     </footer>
   </div>
 
@@ -1226,12 +1226,12 @@
       for (const entry of standingsEntries(data)) map[String(entry.team?.id)] = numericStat(entry, "gamesPlayed");
       return map;
     }
-    // 由积分榜生成 球队ID -> 已赛场次 映射（全部球队，用于推算轮次）。
-    function gamesPlayedMap(data) {
-      const map = {};
-      for (const entry of standingsEntries(data)) map[String(entry.team?.id)] = numericStat(entry, "gamesPlayed");
-      return map;
-    }
+    // 原始比赛数据比分归一化：site.api 主机返回字符串，site.web.api 主机返回 {value, displayValue} 对象，统一成数值。
+    const rawScoreNum = (v) => {
+      const s = v && typeof v === "object" ? (v.displayValue ?? v.value) : v;
+      const n = parseInt(s, 10);
+      return Number.isFinite(n) ? n : NaN;
+    };
     // 兼容联赛 / 欧战两种 standings 载荷结构：直挂 standings 或挂在第一个 children 下。
     const standingsEntries = (data) => {
       const fromChild = (data.children || []).find((item) => (item.standings || {}).entries)?.standings?.entries;
@@ -1241,18 +1241,19 @@
     // ---------- 排名升降箭头：本地快照对比（ESPN 无现成数据）。每轮全部完赛（全联盟最小已赛场次增大）时，
     // 相对上一轮完赛快照计算各队名次变化并持久化；在本轮期间持续显示，下一轮完赛后更新。红▲升 / 绿▼降。
     // 首次访问（无快照）时：用各队前 minGp 场已赛比赛重建「上一轮完赛」积分榜，推导出当前升降，不留全"—"空窗。
-    // key 带 v2：与旧版空快照隔离，避免历史脏数据让箭头永久为"—"。
-    const moveStateKey = (league) => `fb-move2:${league}`;
+    // key 带 v3：与旧版空快照隔离（v1 首版全"—"脏数据 / v2 比分对象不兼容产生的全持平快照），避免历史脏数据让箭头永久为"—"。
+    const moveStateKey = (league) => `fb-move3:${league}`;
     function loadMoveState(league) { try { return JSON.parse(localStorage.getItem(moveStateKey(league)) || "null"); } catch { return null; } }
     function saveMoveState(league, st) { try { localStorage.setItem(moveStateKey(league), JSON.stringify(st)); } catch {} }
     function moveContext(sorted) {
-      const ranks = {}; let minGp = Infinity;
+      const ranks = {}; let minGp = Infinity, maxGp = 0;
       for (const entry of sorted) {
         const id = String(entry.team?.id ?? ""); if (!id) continue;
+        const gpn = numericStat(entry, "gamesPlayed");
         ranks[id] = Number(numericStat(entry, "rank"));
-        minGp = Math.min(minGp, numericStat(entry, "gamesPlayed"));
+        minGp = Math.min(minGp, gpn); maxGp = Math.max(maxGp, gpn);
       }
-      return Number.isFinite(minGp) && Object.keys(ranks).length ? { ranks, minGp } : null;
+      return Number.isFinite(minGp) && Object.keys(ranks).length ? { ranks, minGp, maxGp } : null;
     }
     // 渲染路径（表格首帧）：有快照 → 直接用；轮次推进 → 用上一轮快照名次求差并落盘；
     // 首次访问 / 换季 → 返回空但不落盘，等待 refreshMoveState 用已赛赛程回填。
@@ -1272,14 +1273,17 @@
       if (!minGp || minGp < 1) return null;
       const rows = [];
       for (const [id, events] of Object.entries(pastByTeam || {})) {
-        if (!id || !Array.isArray(events) || events.length < minGp) return null;
+        if (!id || !Array.isArray(events)) return null;
+        // 只统计完赛场次（进行中 / 未赛 / 延期场次可能无比分），取时间序前 minGp 场 = 第 1..minGp 轮
+        const played = events.filter((raw) => (raw.status?.type?.state || raw.competitions?.[0]?.status?.type?.state) === "post");
+        if (played.length < minGp) return null;
         let pts = 0, gf = 0, ga = 0;
-        for (const raw of events.slice(0, minGp)) {
+        for (const raw of played.slice(0, minGp)) {
           const comp = raw.competitions?.[0] || {};
           const teams = comp.competitors || [];
           const home = teams.find((x) => x.homeAway === "home"), away = teams.find((x) => x.homeAway === "away");
           if (!home || !away) return null;
-          const hs = parseInt(home.score, 10), as = parseInt(away.score, 10);
+          const hs = rawScoreNum(home.score), as = rawScoreNum(away.score);
           if (!Number.isFinite(hs) || !Number.isFinite(as)) return null;
           const isHome = String(home.team?.id) === id;
           const my = isHome ? hs : as, opp = isHome ? as : hs;
@@ -1301,11 +1305,15 @@
       if (prev && prev.season === season && prev.minGp >= ctx.minGp) return prev.moves || {};
       const advanced = moveDisplayMoves(league, season, sorted); // 轮次推进分支（prev.minGp < ctx.minGp）由其落盘并返回
       if (prev && prev.season === season) return advanced;
-      // 首次访问 / 换季 / 快照异常：重建上一轮名次
-      const sim = simulatePrevRanks(pastByTeam, ctx.minGp);
+      // 首次访问 / 换季 / 快照异常：重建「上一轮完赛」名次。
+      // 场次不齐（新一轮已开打）→ 对比上一完整轮（每队前 minGp 场）；场次一致（上一轮刚完赛、下一轮未开打）→
+      // 若仍对比前 minGp 场，重建结果与当前榜完全相同而全"—"，需对比再上一轮（前 minGp-1 场）才能体现刚结束轮次的升降。
+      const midRound = ctx.maxGp > ctx.minGp;
+      const sim = simulatePrevRanks(pastByTeam, midRound ? ctx.minGp : ctx.minGp - 1);
       const moves = {};
       for (const [id, rank] of Object.entries(ctx.ranks)) moves[id] = sim ? (sim[id] ?? rank) - rank : 0;
-      saveMoveState(league, { season, minGp: ctx.minGp, ranks: ctx.ranks, moves });
+      // 快照名次存「上一轮完赛时」基准：进行中 → 存重建名次（下一轮完赛后可对比出完整轮次变化）；刚完赛 → 存当前名次
+      saveMoveState(league, { season, minGp: ctx.minGp, ranks: midRound && sim ? sim : ctx.ranks, moves });
       return moves;
     }
     // 表格已按名次序渲染，行上带 data-team：回填后就地替换升降单元格，无需重渲染整表。
@@ -1498,7 +1506,7 @@
           if (!home || !away) continue;
           const st = raw.status?.type || comp.status?.type || {};
           if (st.state !== "post") continue;
-          const hs = parseInt(home.score, 10), as = parseInt(away.score, 10);
+          const hs = rawScoreNum(home.score), as = rawScoreNum(away.score);
           if (!Number.isFinite(hs) || !Number.isFinite(as)) continue;
           const isHome = String(home.team?.id) === teamId;
           const my = isHome ? hs : as, opp = isHome ? as : hs;
