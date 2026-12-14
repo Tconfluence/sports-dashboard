@@ -700,7 +700,7 @@
 
     <footer class="footer">
 
-      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.7</span></div>
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.6.8</span></div>
     </footer>
   </div>
 
@@ -1420,7 +1420,7 @@
       const milan = event.home.id === "103" || event.away.id === "103";
       const mid = started
         ? `<span class="rm-score">${esc(String(event.home.score ?? "0"))} : ${esc(String(event.away.score ?? "0"))}</span><span>${event.state === "in" ? "进行中 · " : "完场 · "}${esc(formatTime(event.date))}</span>`
-        : `<span class="rm-score vs">vs</span><span>${esc(formatTime(event.date))}</span>`;
+        : `<span class="rm-score vs">vs</span><span>未开赛 · ${esc(formatTime(event.date))}</span>`;
       return `<div class="round-match${milan ? " milan-row" : ""}"><div class="rm-team rm-home"><span>${esc(zh(event.home.name))}</span>${logo(event.home.logo,event.home.name)}</div><div class="rm-mid">${mid}</div><div class="rm-team">${logo(event.away.logo,event.away.name)}<span>${esc(zh(event.away.name))}</span></div></div>`;
     }
     function roundGroupHTML(roundNo, events, tag) {
@@ -1478,12 +1478,15 @@
       const jobs = days.map((day) => async () => {
         const ck = `${league}|${day}`;
         if (SCOREBOARD_DAY_CACHE[ck]) return SCOREBOARD_DAY_CACHE[ck];
-        try {
-          const data = await fetchJSON(`${ESPN}/site/v2/sports/soccer/${league}/scoreboard?dates=${day.replace(/-/g, "")}`);
-          const events = data.events || []; // 保留原始事件，由 renderLeagueFixtures 统一 parseEvent
-          SCOREBOARD_DAY_CACHE[ck] = events;
-          return events;
-        } catch { return []; }
+        // 单日失败重试一次：某天请求失败会静默丢掉当天全部比赛（如补赛当天仅一场时表现为「少一场」），必须重试
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const data = await fetchJSON(`${ESPN}/site/v2/sports/soccer/${league}/scoreboard?dates=${day.replace(/-/g, "")}`);
+            const events = data.events || []; // 保留原始事件，由 renderLeagueFixtures 统一 parseEvent
+            SCOREBOARD_DAY_CACHE[ck] = events;
+            return events;
+          } catch (e) { if (attempt) throw e; }
+        }
       });
       const lists = await runPool(jobs, 6);
       return lists.flat();
@@ -1609,6 +1612,7 @@
       const cacheKey = `${code}:${season}`;
       let data = (LEAGUE_DATA_CACHE[cacheKey] || {}).minGp === minGp && (LEAGUE_DATA_CACHE[cacheKey] || {}).maxGp === maxGp ? LEAGUE_DATA_CACHE[cacheKey] : null;
       let schedFailed = 0, upcomingFailed = false;
+      let upcoming = [];
       if (!data) {
         const [pastRes, upRes] = await Promise.allSettled([
           fetchLeaguePastSchedules(code, standings, season),
@@ -1616,13 +1620,19 @@
         ]);
         if (pastRes.status === "fulfilled") { schedFailed = pastRes.value.failed; }
         else { schedFailed = gpValues.length; }
-        upcomingFailed = upRes.status === "rejected";
+        upcoming = upRes.status === "fulfilled" ? upRes.value : [];
+        // 未赛对阵拉取失败：等 6 秒整体重拉一次（单日请求失败会漏掉当天全部比赛）；仍失败才放弃并标注部分失败
+        if (upRes.status === "rejected") {
+          await new Promise((resolve) => setTimeout(resolve, 6000));
+          try { upcoming = await fetchUpcomingEvents(code); } catch { upcomingFailed = true; }
+        }
         data = {
           minGp, maxGp,
           pastByTeam: pastRes.status === "fulfilled" ? pastRes.value.byTeam : {},
-          upcoming: upRes.status === "fulfilled" ? upRes.value : []
+          upcoming
         };
-        LEAGUE_DATA_CACHE[cacheKey] = data;
+        // 未赛数据残缺时不写缓存：否则本轮内刷新会一直复用缺场次的旧数据
+        if (!upcomingFailed) LEAGUE_DATA_CACHE[cacheKey] = data;
       }
       // 升降箭头权威刷新：首次访问时用已赛赛程重建「上一轮完赛」快照，回填箭头（此后各轮走快照求差，无需赛程）
       try { patchTableArrows(`${key}-table`, refreshMoveState(code, season, standingsEntries(standings).slice().sort((a,b) => numericStat(a,"rank") - numericStat(b,"rank")), data.pastByTeam)); }
