@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>赛事中枢 · 足球 / 乒乓球 / NBA 实时看板</title>
+  <style>
+<!-- CSS_PLACEHOLDER -->
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>赛事中枢<small>MATCHDAY PULSE</small></div>
+        </div>
+        <div class="topbar-status">
+          <span><i class="live-dot"></i><b id="global-status" role="status" aria-live="polite" aria-atomic="true">等待检查</b></span>
+          <span>最近检查 <b id="last-updated">--</b></span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="utility-btn reminder-toggle" id="reminder-toggle" type="button" aria-pressed="false" title="只在你点击开启后申请浏览器通知权限">开启关注提醒</button>
+        <button class="refresh-btn topbar-refresh" id="refresh-all" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg>
+          <span>立即刷新</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="top-tools">
+        <section class="countdown-card" aria-label="下班倒计时">
+          <div class="cd-head"><span class="cd-badge">⏱ 下班倒计时</span></div>
+          <div class="cd-time" id="countdown-time">--:--:--</div>
+          <div class="cd-foot">
+            <div class="cd-when">
+              <b id="cd-date">—</b><b id="cd-week">—</b><span id="cd-lunar">—</span>
+            </div>
+            <b id="cd-clock">--</b>
+          </div>
+        </section>
+        <section class="weather-card" aria-label="三城市天气">
+          <div class="weather-head"><h2>城市天气</h2><span id="weather-status" role="status" aria-live="polite">wttr.in · 等待加载</span></div>
+          <div class="weather-grid" id="weather-grid">
+            <div class="weather-item"><div class="wi-city">哈尔滨</div><div class="wi-temp">--°</div><div class="wi-desc">正在读取…</div></div>
+            <div class="weather-item"><div class="wi-city">三亚</div><div class="wi-temp">--°</div><div class="wi-desc">正在读取…</div></div>
+            <div class="weather-item"><div class="wi-city">荣成</div><div class="wi-temp">--°</div><div class="wi-desc">正在读取…</div></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="dashboard">
+        <div class="tab-controls">
+          <div class="tab-bar" role="tablist" aria-label="看板分区">
+            <button class="tab-btn active" id="tab-football" data-tab="football" aria-controls="panel-football" type="button" role="tab" aria-selected="true">⚽ 足球联赛</button>
+            <button class="tab-btn" id="tab-nba" data-tab="nba" aria-controls="panel-nba" type="button" role="tab" aria-selected="false">🏀 NBA</button>
+            <button class="tab-btn" id="tab-comprehensive" data-tab="comprehensive" aria-controls="panel-comprehensive" type="button" role="tab" aria-selected="false">🌐 综合体育</button>
+            <button class="tab-btn" id="tab-cups" data-tab="cups" aria-controls="panel-cups" type="button" role="tab" aria-selected="false">🇮🇹 Azzurri</button>
+          </div>
+          <button class="utility-btn favorites-filter" id="favorites-filter" type="button" aria-pressed="false" title="从积分榜「关注」列的星标添加关注球队">☆ 仅看关注</button>
+        </div>
+        <div class="tab-pane active" id="panel-football" data-tab="football" role="tabpanel" aria-labelledby="tab-football" tabindex="0">
+        <section class="section" id="epl">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge purple">EN</span><div><h2>英格兰超级联赛</h2></div></div>
+            <div class="source-status" id="epl-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split">
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="epl-table"><div class="loading-box">正在读取英超积分榜…</div></div><div class="scorers-block" id="epl-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计英超连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="epl-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="laliga">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge gold">ES</span><div><h2>西班牙甲级联赛</h2></div></div>
+            <div class="source-status" id="laliga-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split">
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="laliga-table"><div class="loading-box">正在读取西甲积分榜…</div></div><div class="scorers-block" id="laliga-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计西甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="laliga-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="serie-a">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge">IT</span><div><h2>意大利甲级联赛</h2></div></div>
+            <div class="source-status" id="serie-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split serie">
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="serie-table"><div class="loading-box">正在读取意甲积分榜…</div></div><div class="scorers-block" id="serie-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计意甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="serie-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="bundesliga">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge red">DE</span><div><h2>德国甲级联赛</h2></div></div>
+            <div class="source-status" id="bundesliga-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split">
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="bundesliga-table"><div class="loading-box">正在读取德甲积分榜…</div></div><div class="scorers-block" id="bundesliga-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计德甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="bundesliga-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="ligue-1">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">FR</span><div><h2>法国甲级联赛</h2></div></div>
+            <div class="source-status" id="ligue1-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split">
+            <div><div class="panel-title"><h3 class="h-sm">积分榜</h3></div><div id="ligue1-table"><div class="loading-box">正在读取法甲积分榜…</div></div><div class="scorers-block" id="ligue1-streak"><div class="scorers-title">连胜 / 连负<span>≥3 场 · 每轮更新</span></div><div class="loading-box">正在统计法甲连胜连负…</div></div></div>
+            <div><div class="panel-title"><h3 class="h-sm">对阵</h3></div><div class="round-groups" id="ligue1-fixtures"><div class="loading-box">正在读取本轮对阵…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="uefa">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">UCL</span><div><h2>欧冠 · 欧联杯联赛阶段</h2></div></div>
+            <div class="source-status" id="uefa-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body">
+            <div class="conferences">
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag">欧冠联赛阶段</h3></div><div id="ucl-table"><div class="loading-box">正在读取欧冠排名…</div></div></div>
+              <div class="league-col"><div class="panel-title"><h3 class="conference-tag west">欧联杯联赛阶段</h3></div><div id="uel-table"><div class="loading-box">正在读取欧联杯排名…</div></div></div>
+            </div>
+            <p class="euro-tip">点击积分榜中任意球队，可查看该队本赛季欧战联赛阶段全部比赛记录（区分主客场，含比分与胜负结果）。</p>
+          </div>
+        </section>
+        </div>
+        <div class="tab-pane" id="panel-comprehensive" data-tab="comprehensive" role="tabpanel" aria-labelledby="tab-comprehensive" tabindex="0" hidden>
+
+        <section class="section" id="snooker">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">SNK</span><div><h2>斯诺克 · 世界排名与英锦赛</h2></div></div>
+            <div class="source-status" id="snooker-status">公开数据快照 · 2026-12-07 更新</div>
+          </div>
+          <div class="section-body snooker-split">
+            <div>
+              <div class="panel-title"><h3>世界排名 · TOP16</h3><span>官方排名 · 英锦赛后更新</span></div>
+              <div id="snooker-top16"></div>
+            </div>
+            <div>
+              <div class="panel-title"><h3>2026 年主要赛事冠亚军</h3><span>三大赛 + 大型排名赛 / 邀请赛</span></div>
+              <div id="snooker-events"></div>
+              <div class="panel-title sn-cn-title"><h3>中国球员排名</h3><span>TOP16 之外的全部中国球员</span></div>
+              <div id="snooker-china"></div>
+            </div>
+          </div>
+          <div class="ko-section">
+            <div class="panel-title"><h3>英锦赛对阵图 · 已完赛</h3><span id="snooker-bracket-label">特鲁姆普 10-6 吴宜泽 夺冠 · 12-06 约克</span></div>
+            <div class="snooker-bracket" id="snooker-bracket"></div>
+            <div class="panel-title sn-r32-title"><h3>32 强赛果</h3><span>正赛首轮 · 11-28 至 12-01</span></div>
+            <div class="sn-r32-grid" id="snooker-r32"></div>
+          </div>
+        </section>
+
+        <section class="section" id="ttbl">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge tt">TTBL</span><div><h2>德甲乒乓球 · 杜塞尔多夫 / 樊振东</h2></div></div>
+            <div class="source-status" id="ttbl-status">TTBL · 等待加载</div>
+          </div>
+          <div class="section-body ttbl-split">
+            <div>
+              <div class="panel-title"><h3>下一场联赛</h3><span id="ttbl-next-label">Borussia Düsseldorf</span></div>
+              <div id="ttbl-next"><div class="loading-box">正在读取杜塞尔多夫赛程…</div></div>
+              <div class="panel-title ttbl-following"><h3>下一轮对阵</h3><span id="ttbl-upcoming-label">全部球队 · 等待加载</span></div>
+              <div id="ttbl-upcoming"><div class="loading-box">正在读取下一轮对阵…</div></div>
+            </div>
+            <div>
+              <div class="panel-title"><h3>上一场 · 逐盘明细</h3><span id="ttbl-last-label">樊振东出场高亮</span></div>
+              <div id="ttbl-last"><div class="loading-box">正在读取上一场逐盘比分…</div></div>
+            </div>
+          </div>
+          <div class="ttbl-rank-area">
+            <div class="panel-title"><h3>联赛积分榜 · 个人胜率榜</h3><span id="ttbl-rank-label">TTBL 官方数据 · 等待加载</span></div>
+            <div class="ttbl-rank-split">
+              <div>
+                <div class="panel-title"><h3>德甲乒乓球积分榜</h3></div>
+                <div id="ttbl-table"><div class="loading-box">正在读取 TTBL 积分榜…</div></div>
+              </div>
+              <div>
+                <div class="panel-title"><h3>个人单盘胜率榜 TOP10</h3></div>
+                <div id="ttbl-players"><div class="loading-box">正在读取 TTBL 球员排名…</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        </div>
+        <div class="tab-pane" id="panel-cups" data-tab="cups" role="tabpanel" aria-labelledby="tab-cups" tabindex="0" hidden>
+
+        <section class="section" id="italy">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge gold">ITA</span><div><h2>意大利国家队 · 近期比赛</h2></div></div>
+            <div class="source-status" id="italy-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body split serie">
+            <div><div class="panel-title"><h3>下一场比赛</h3></div><div id="italy-next"><div class="loading-box">正在读取意大利国家队赛程…</div></div></div>
+            <div><div class="panel-title"><h3>近期赛果</h3></div><div id="italy-results"><div class="loading-box">正在读取近期赛果…</div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="u17">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge red">U17</span><div><h2>意大利 U17 · 世界杯征程</h2></div></div>
+            <div class="source-status" id="u17-status">FIFA · 等待加载</div>
+          </div>
+          <div class="section-body">
+            <div class="panel-title"><h3>比赛记录</h3><span id="u17-italy-label">2026 卡塔尔 U17 世界杯</span></div>
+            <div id="u17-table"><div class="loading-box">正在读取 FIFA 意大利队比赛记录…</div></div>
+            <div class="panel-title u17-players-title"><h3>关键球员</h3><span id="u17-snapshot-label">半决赛后人工快照</span></div>
+            <div id="u17-players"></div>
+          </div>
+        </section>
+        </div>
+        <div class="tab-pane" id="panel-nba" data-tab="nba" role="tabpanel" aria-labelledby="tab-nba" tabindex="0" hidden>
+
+        <section class="section" id="nba">
+          <div class="section-head">
+            <div class="section-title"><span class="league-badge blue">NBA</span><div><h2>NBA 美国职业篮球联赛</h2></div></div>
+            <div class="source-status" id="nba-status">ESPN · 等待加载</div>
+          </div>
+          <div class="section-body">
+            <div class="nba-games"><div class="panel-title nba-date-head"><h3>所选日期对阵</h3><div class="nba-date-controls"><button class="day-nav" id="nba-prev-day" type="button" aria-label="查看前一天 NBA 赛程">‹</button><span id="nba-date-label">北京时间</span><button class="day-nav" id="nba-next-day" type="button" aria-label="查看后一天 NBA 赛程">›</button><button class="day-today" id="nba-today" type="button">今天</button></div></div><div id="nba-games"><div class="loading-box">正在读取 NBA 对阵…</div></div><p class="live-note" id="nba-live-note">NBA 比赛进行中每 60 秒、足球进行中每 120 秒检查比分；页面切到后台时暂停。</p></div>
+            <div class="watch-actions strip" id="nba-watch" hidden></div>
+            <div class="nba-games"><div class="panel-title"><h3>明日对阵</h3><span id="nba-tomorrow-label">北京时间</span></div><div id="nba-tomorrow"><div class="loading-box">正在读取明日 NBA 对阵…</div></div></div>
+            <div class="conferences">
+              <div><div class="panel-title"><h3 class="conference-tag">东部联盟</h3></div><div id="nba-east"><div class="loading-box">正在读取东部排名…</div></div></div>
+              <div><div class="panel-title"><h3 class="conference-tag west">西部联盟</h3></div><div id="nba-west"><div class="loading-box">正在读取西部排名…</div></div></div>
+            </div>
+            <p class="auto-note">NBA 总冠军统计至 2026 年总决赛，按 franchise 历史沿革合并搬迁 / 更名前的冠军；不含 ABA 冠军。NBA Cup 冠军统计至 2026 年杯赛。</p>
+          </div>
+        </section>
+        </div>
+      </div>
+      <div class="salary-modal" id="standings-modal" hidden role="dialog" aria-modal="true" aria-labelledby="st-title">
+      <div class="sm-backdrop" id="st-backdrop"></div>
+      <div class="sm-card">
+        <div class="sm-head">
+          <div><h3 id="st-title">全部排名</h3></div>
+          <button class="sm-close" id="st-close" type="button" aria-label="关闭排名浮窗">×</button>
+        </div>
+        <div class="sm-body" id="st-body"></div>
+      </div>
+    </div>
+      <div class="salary-modal" id="salary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sm-title">
+      <div class="sm-backdrop" id="sm-backdrop"></div>
+      <div class="sm-card">
+        <div class="sm-head">
+          <img id="sm-logo" alt="" hidden>
+          <div><h3 id="sm-title">球队薪资</h3><p class="sm-sub" id="sm-sub">点击东部 / 西部排名中的球队名称查看</p></div>
+          <button class="sm-close" id="sm-close" type="button" aria-label="关闭薪资浮框">×</button>
+        </div>
+        <div class="sm-body" id="sm-body"><div class="loading-box">点击排名表中的球队名称，查看球员薪资、合同与工资帽对比。</div></div>
+      </div>
+    </div>
+  </main>
+
+    <footer class="footer">
+
+      <div class="footer-sources">数据来源：<a href="https://www.espn.com/" target="_blank" rel="noopener noreferrer">ESPN</a> · <a href="https://www.fifa.com/" target="_blank" rel="noopener noreferrer">FIFA</a> · <a href="https://www.ttbl.de/" target="_blank" rel="noopener noreferrer">TTBL</a> · <a href="https://wttr.in/" target="_blank" rel="noopener noreferrer">wttr.in</a><br>本地单文件看板 · 无需安装 · <span class="ver">v1.7.2</span></div>
+    </footer>
+  </div>
+
+  <script>
+<!-- JS_PLACEHOLDER -->
+  </script>
+</body>
+</html>
