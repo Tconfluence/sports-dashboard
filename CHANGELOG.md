@@ -3,6 +3,11 @@
 本文件记录赛事看板的所有版本变更。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.7.3] - 2026-12-22
+
+### 修复
+- **NBA 球员数据弹窗标题多余代码**：标题用 `textContent` 赋值，状态徽章的 HTML 标签（`<span class="box-done">完场</span>`）被当作纯文本原样显示。改用 `innerHTML` 渲染，徽章恢复为绿色「完场」/「进行中」样式；队名同步补上 HTML 转义。在 `src/js/06-nba.js` 源码修复并经 `build.py` 重新构建。
+
 ## [1.7.2] - 2026-12-15
 
 ### 变更

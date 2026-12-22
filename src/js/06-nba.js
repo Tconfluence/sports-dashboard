@@ -69,7 +69,7 @@
         if (!homeC || !awayC) throw new Error("无对阵数据");
         const gameState = data.header?.competitions?.[0]?.status?.type?.state;
         const stateTag = gameState === "in" ? `<span class="box-live">进行中</span>` : `<span class="box-done">完场</span>`;
-        const title = `${zh(awayC.team?.displayName)} ${esc(awayC.score ?? "")} : ${esc(homeC.score ?? "")} ${zh(homeC.team?.displayName)} ${stateTag}`;
+        const title = `${esc(zh(awayC.team?.displayName))} ${esc(awayC.score ?? "")} : ${esc(homeC.score ?? "")} ${esc(zh(homeC.team?.displayName))} ${stateTag}`;
         const box = data.boxscore?.players || [];
         if (!box.length) throw new Error("无球员数据");
         const teamHTML = box.map((side) => {
@@ -83,7 +83,7 @@
           const dnp = dnps.length ? `<p class="dnp-line">未出场：${esc(dnps.join("、"))}</p>` : "";
           return `<div class="box-team"><div class="panel-title"><h3>${esc(zh(side.team?.displayName))}</h3></div><div class="table-wrap box-table"><table><thead><tr><th>球员</th><th>时间</th><th>得分</th><th>篮板</th><th>助攻</th><th>投篮</th><th>三分</th><th>罚球</th><th>+/-</th></tr></thead><tbody>${rows}</tbody></table></div>${dnp}</div>`;
         }).join("");
-        $("st-title").textContent = title;
+        $("st-title").innerHTML = title; // title 含状态徽章 HTML（队名/比分已 esc），textContent 会把标签当文本显示
         $("st-body").innerHTML = `${teamHTML}<p class="auto-note">数据来源 ESPN 实时技术统计；按得分排序，首发行加粗显示。</p>`;
       } catch (error) {
         $("st-body").innerHTML = errorHTML("球员数据加载失败，请稍后重试（未开赛场次暂无数据）。");
