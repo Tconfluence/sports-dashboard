@@ -1,0 +1,961 @@
+{
+ "generatedAt": "2026-12-28T09:24:22+08:00",
+ "season": "2026-2027",
+ "next": {
+  "home": "Borussia Düsseldorf",
+  "away": "TTC OE Clarity-Tel.Syst.Bad Homburg",
+  "homeId": "51a2bbfe-4158-447c-8515-53c830df44a8",
+  "awayId": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+  "timeStamp": 1799172000,
+  "gameday": 12,
+  "venue": "ARAG Centercourt",
+  "matchState": "Inactive",
+  "homeGames": 0,
+  "awayGames": 0
+ },
+ "upcoming": [
+  {
+   "home": "TSV Bad Königshofen",
+   "away": "Post SV Mühlhausen",
+   "homeId": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+   "awayId": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+   "timeStamp": 1799168400,
+   "gameday": 12,
+   "venue": "Shakehands-Arena ",
+   "matchState": "Inactive",
+   "homeGames": 0,
+   "awayGames": 0
+  },
+  {
+   "home": "BV Borussia 09 Dortmund",
+   "away": "TTC Schwalbe Bergneustadt",
+   "homeId": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+   "awayId": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+   "timeStamp": 1799170200,
+   "gameday": 12,
+   "venue": "Brügmann Sporthalle",
+   "matchState": "Inactive",
+   "homeGames": 0,
+   "awayGames": 0
+  },
+  {
+   "home": "Borussia Düsseldorf",
+   "away": "TTC OE Clarity-Tel.Syst.Bad Homburg",
+   "homeId": "51a2bbfe-4158-447c-8515-53c830df44a8",
+   "awayId": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+   "timeStamp": 1799172000,
+   "gameday": 12,
+   "venue": "ARAG Centercourt",
+   "matchState": "Inactive",
+   "homeGames": 0,
+   "awayGames": 0
+  },
+  {
+   "home": "TTF Liebherr Ochsenhausen",
+   "away": "ASC Grünwettersbach",
+   "homeId": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+   "awayId": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+   "timeStamp": 1799254800,
+   "gameday": 12,
+   "venue": "Dr.-Hans-Liebherr-Sporthalle ",
+   "matchState": "Inactive",
+   "homeGames": 0,
+   "awayGames": 0
+  },
+  {
+   "home": "TTC Zugbrücke Grenzau",
+   "away": "1. FC Saarbrücken-TT",
+   "homeId": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+   "awayId": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+   "timeStamp": 1799256600,
+   "gameday": 12,
+   "venue": "Zugbrückenhalle Grenzau ",
+   "matchState": "Inactive",
+   "homeGames": 0,
+   "awayGames": 0
+  },
+  {
+   "home": "TTC RhönSprudel Fulda-Maberzell",
+   "away": "SV Werder Bremen",
+   "homeId": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+   "awayId": "7b035960-6002-4e57-94e6-f73a057a3fe4",
+   "timeStamp": 1799343000,
+   "gameday": 12,
+   "venue": "Hubtex-Arena ",
+   "matchState": "Inactive",
+   "homeGames": 0,
+   "awayGames": 0
+  }
+ ],
+ "last": {
+  "home": "Borussia Düsseldorf",
+  "away": "TTF Liebherr Ochsenhausen",
+  "homeId": "51a2bbfe-4158-447c-8515-53c830df44a8",
+  "awayId": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+  "timeStamp": 1797771600,
+  "venue": "",
+  "homeGames": 3,
+  "awayGames": 0,
+  "homeSets": 9,
+  "awaySets": 3,
+  "homeBalls": 133,
+  "awayBalls": 97,
+  "games": [
+   {
+    "index": 1,
+    "inactive": false,
+    "homePlayer": "Zhendong Fan",
+    "awayPlayer": "Daniel Berzosa",
+    "homeSets": 3,
+    "awaySets": 0,
+    "sets": [
+     [
+      13,
+      11
+     ],
+     [
+      11,
+      4
+     ],
+     [
+      11,
+      5
+     ]
+    ]
+   },
+   {
+    "index": 2,
+    "inactive": false,
+    "homePlayer": "Dang Qiu",
+    "awayPlayer": "Iulian Chirita",
+    "homeSets": 3,
+    "awaySets": 2,
+    "sets": [
+     [
+      16,
+      14
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      11,
+      2
+     ]
+    ]
+   },
+   {
+    "index": 3,
+    "inactive": false,
+    "homePlayer": "Anton Källberg",
+    "awayPlayer": "Darius Movileanu",
+    "homeSets": 3,
+    "awaySets": 1,
+    "sets": [
+     [
+      11,
+      13
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      12,
+      10
+     ]
+    ]
+   },
+   {
+    "index": 4,
+    "inactive": true,
+    "homePlayer": "双打",
+    "awayPlayer": "未进行",
+    "homeSets": 0,
+    "awaySets": 0,
+    "sets": []
+   },
+   {
+    "index": 5,
+    "inactive": true,
+    "homePlayer": "双打",
+    "awayPlayer": "未进行",
+    "homeSets": 0,
+    "awaySets": 0,
+    "sets": []
+   }
+  ]
+ },
+ "ranks": {
+  "gameday": 11,
+  "teams": [
+   {
+    "id": "51a2bbfe-4158-447c-8515-53c830df44a8",
+    "name": "Borussia Düsseldorf",
+    "rank": 1,
+    "plusPoints": 22,
+    "minusPoints": 0,
+    "matchCount": 11,
+    "matchWins": 11,
+    "matchLosses": 0,
+    "gameWins": 33,
+    "gameLosses": 7
+   },
+   {
+    "id": "7b035960-6002-4e57-94e6-f73a057a3fe4",
+    "name": "SV Werder Bremen",
+    "rank": 2,
+    "plusPoints": 16,
+    "minusPoints": 6,
+    "matchCount": 11,
+    "matchWins": 8,
+    "matchLosses": 3,
+    "gameWins": 27,
+    "gameLosses": 17
+   },
+   {
+    "id": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "name": "1. FC Saarbrücken-TT",
+    "rank": 3,
+    "plusPoints": 14,
+    "minusPoints": 8,
+    "matchCount": 11,
+    "matchWins": 7,
+    "matchLosses": 4,
+    "gameWins": 25,
+    "gameLosses": 18
+   },
+   {
+    "id": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+    "name": "TTF Liebherr Ochsenhausen",
+    "rank": 4,
+    "plusPoints": 14,
+    "minusPoints": 8,
+    "matchCount": 11,
+    "matchWins": 7,
+    "matchLosses": 4,
+    "gameWins": 22,
+    "gameLosses": 19
+   },
+   {
+    "id": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "name": "BV Borussia 09 Dortmund",
+    "rank": 5,
+    "plusPoints": 12,
+    "minusPoints": 10,
+    "matchCount": 11,
+    "matchWins": 6,
+    "matchLosses": 5,
+    "gameWins": 23,
+    "gameLosses": 22
+   },
+   {
+    "id": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "name": "TTC OE Clarity-Tel.Syst.Bad Homburg",
+    "rank": 6,
+    "plusPoints": 12,
+    "minusPoints": 10,
+    "matchCount": 11,
+    "matchWins": 6,
+    "matchLosses": 5,
+    "gameWins": 23,
+    "gameLosses": 23
+   },
+   {
+    "id": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "name": "Post SV Mühlhausen",
+    "rank": 7,
+    "plusPoints": 10,
+    "minusPoints": 12,
+    "matchCount": 11,
+    "matchWins": 5,
+    "matchLosses": 6,
+    "gameWins": 20,
+    "gameLosses": 25
+   },
+   {
+    "id": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+    "name": "TTC Schwalbe Bergneustadt",
+    "rank": 8,
+    "plusPoints": 8,
+    "minusPoints": 14,
+    "matchCount": 11,
+    "matchWins": 4,
+    "matchLosses": 7,
+    "gameWins": 24,
+    "gameLosses": 27
+   },
+   {
+    "id": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "name": "TTC Zugbrücke Grenzau",
+    "rank": 9,
+    "plusPoints": 8,
+    "minusPoints": 14,
+    "matchCount": 11,
+    "matchWins": 4,
+    "matchLosses": 7,
+    "gameWins": 21,
+    "gameLosses": 28
+   },
+   {
+    "id": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "name": "TTC RhönSprudel Fulda-Maberzell",
+    "rank": 10,
+    "plusPoints": 6,
+    "minusPoints": 16,
+    "matchCount": 11,
+    "matchWins": 3,
+    "matchLosses": 8,
+    "gameWins": 21,
+    "gameLosses": 26
+   },
+   {
+    "id": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "name": "ASC Grünwettersbach",
+    "rank": 11,
+    "plusPoints": 6,
+    "minusPoints": 16,
+    "matchCount": 11,
+    "matchWins": 3,
+    "matchLosses": 8,
+    "gameWins": 15,
+    "gameLosses": 30
+   },
+   {
+    "id": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "name": "TSV Bad Königshofen",
+    "rank": 12,
+    "plusPoints": 4,
+    "minusPoints": 18,
+    "matchCount": 11,
+    "matchWins": 2,
+    "matchLosses": 9,
+    "gameWins": 18,
+    "gameLosses": 30
+   }
+  ],
+  "players": [
+   {
+    "n": "Zhendong Fan",
+    "c": "CHN",
+    "t": "51a2bbfe-4158-447c-8515-53c830df44a8",
+    "w": 10,
+    "l": 1,
+    "r": 1
+   },
+   {
+    "n": "Csaba Andras",
+    "c": "HUN",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 13,
+    "l": 6,
+    "r": 2
+   },
+   {
+    "n": "Wim Verdonschot",
+    "c": "DEU",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 11,
+    "l": 4,
+    "r": 3
+   },
+   {
+    "n": "Hugo Calderano",
+    "c": "PRT",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 7,
+    "l": 0,
+    "r": 4
+   },
+   {
+    "n": "Dimitrij Ovtcharov",
+    "c": "DEU",
+    "t": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "w": 9,
+    "l": 3,
+    "r": 5
+   },
+   {
+    "n": "Anton Källberg",
+    "c": "SWE",
+    "t": "51a2bbfe-4158-447c-8515-53c830df44a8",
+    "w": 8,
+    "l": 2,
+    "r": 6
+   },
+   {
+    "n": "Yi-Hsin Feng",
+    "c": "TWN",
+    "t": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "w": 9,
+    "l": 4,
+    "r": 7
+   },
+   {
+    "n": "Patrick Franziska",
+    "c": "DEU",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 8,
+    "l": 3,
+    "r": 8
+   },
+   {
+    "n": "Filip Zeljko",
+    "c": "HRV",
+    "t": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "w": 8,
+    "l": 3,
+    "r": 9
+   },
+   {
+    "n": "Irvin Bertrand",
+    "c": "FRA",
+    "t": "7b035960-6002-4e57-94e6-f73a057a3fe4",
+    "w": 8,
+    "l": 3,
+    "r": 10
+   },
+   {
+    "n": "Kanak Jha",
+    "c": "DEU",
+    "t": "51a2bbfe-4158-447c-8515-53c830df44a8",
+    "w": 7,
+    "l": 2,
+    "r": 11
+   },
+   {
+    "n": "Dang Qiu",
+    "c": "DEU",
+    "t": "51a2bbfe-4158-447c-8515-53c830df44a8",
+    "w": 5,
+    "l": 0,
+    "r": 12
+   },
+   {
+    "n": "Kirill Gerassimenko",
+    "c": "KAZ",
+    "t": "7b035960-6002-4e57-94e6-f73a057a3fe4",
+    "w": 10,
+    "l": 6,
+    "r": 13
+   },
+   {
+    "n": "Liam Pitchford",
+    "c": "GBR",
+    "t": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "w": 6,
+    "l": 3,
+    "r": 14
+   },
+   {
+    "n": "Shunsuke Togami",
+    "c": "JPN",
+    "t": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+    "w": 5,
+    "l": 2,
+    "r": 15
+   },
+   {
+    "n": "Alvaro Robles",
+    "c": "ESP",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 5,
+    "l": 2,
+    "r": 16
+   },
+   {
+    "n": "Ovidiu Ionescu",
+    "c": "ROU",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 7,
+    "l": 5,
+    "r": 17
+   },
+   {
+    "n": "Cedric Meissner",
+    "c": "DEU",
+    "t": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+    "w": 5,
+    "l": 3,
+    "r": 18
+   },
+   {
+    "n": "Ruwen Filus",
+    "c": "DEU",
+    "t": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "w": 5,
+    "l": 3,
+    "r": 19
+   },
+   {
+    "n": "Darius Movileanu",
+    "c": "ROU",
+    "t": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+    "w": 4,
+    "l": 2,
+    "r": 20
+   },
+   {
+    "n": "Benedikt Duda",
+    "c": "DEU",
+    "t": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+    "w": 9,
+    "l": 8,
+    "r": 21
+   },
+   {
+    "n": "Mattias Karlsson",
+    "c": "SWE",
+    "t": "7b035960-6002-4e57-94e6-f73a057a3fe4",
+    "w": 6,
+    "l": 5,
+    "r": 22
+   },
+   {
+    "n": "Kristian Karlsson",
+    "c": "SWE",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 3,
+    "l": 2,
+    "r": 23
+   },
+   {
+    "n": "Iulian Chirita",
+    "c": "ROU",
+    "t": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+    "w": 6,
+    "l": 6,
+    "r": 24
+   },
+   {
+    "n": "Romain Ruiz",
+    "c": "FRA",
+    "t": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+    "w": 5,
+    "l": 5,
+    "r": 25
+   },
+   {
+    "n": "Juan Perez",
+    "c": "ESP",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 5,
+    "l": 5,
+    "r": 26
+   },
+   {
+    "n": "Eduard Ionescu",
+    "c": "ROU",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 4,
+    "l": 4,
+    "r": 27
+   },
+   {
+    "n": "Yongyin Li",
+    "c": "CHN",
+    "t": "51a2bbfe-4158-447c-8515-53c830df44a8",
+    "w": 2,
+    "l": 2,
+    "r": 28
+   },
+   {
+    "n": "Adam Szudi",
+    "c": "HUN",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 1,
+    "l": 1,
+    "r": 29
+   },
+   {
+    "n": "Tao-Yu Chang",
+    "c": "CHN",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 0,
+    "l": 0,
+    "r": 30
+   },
+   {
+    "n": "Volodymyr Nevizhyn",
+    "c": "UKR",
+    "t": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "w": 0,
+    "l": 0,
+    "r": 31
+   },
+   {
+    "n": "Robert Podar",
+    "c": "ROU",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 0,
+    "l": 0,
+    "r": 32
+   },
+   {
+    "n": "Liang Yanning",
+    "c": "CHN",
+    "t": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "w": 0,
+    "l": 0,
+    "r": 33
+   },
+   {
+    "n": "Nico Müller",
+    "c": "DEU",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 0,
+    "l": 0,
+    "r": 34
+   },
+   {
+    "n": "Phil Schweitzer",
+    "c": "DEU",
+    "t": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+    "w": 0,
+    "l": 0,
+    "r": 35
+   },
+   {
+    "n": "Max Lante",
+    "c": "DEU",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 0,
+    "l": 0,
+    "r": 36
+   },
+   {
+    "n": "Erik Bottroff",
+    "c": "DEU",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 0,
+    "l": 0,
+    "r": 37
+   },
+   {
+    "n": "Pepe Meteling",
+    "c": "DEU",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 0,
+    "l": 0,
+    "r": 38
+   },
+   {
+    "n": "Dennis Klein",
+    "c": "DEU",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 0,
+    "l": 0,
+    "r": 39
+   },
+   {
+    "n": "Lukas Vatheuer",
+    "c": "DEU",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 0,
+    "l": 0,
+    "r": 40
+   },
+   {
+    "n": "Marcos Freitas",
+    "c": "PRT",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 3,
+    "l": 4,
+    "r": 41
+   },
+   {
+    "n": "Jonathan Groth",
+    "c": "DNK",
+    "t": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "w": 3,
+    "l": 4,
+    "r": 42
+   },
+   {
+    "n": "Daniel Berzosa",
+    "c": "ESP",
+    "t": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+    "w": 2,
+    "l": 3,
+    "r": 43
+   },
+   {
+    "n": "Finn Luu",
+    "c": "AUS",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 1,
+    "l": 2,
+    "r": 44
+   },
+   {
+    "n": "Thorsten Mähner",
+    "c": "DEU",
+    "t": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "w": 0,
+    "l": 1,
+    "r": 45
+   },
+   {
+    "n": "Yi-En Yeh",
+    "c": "TWN",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 0,
+    "l": 1,
+    "r": 46
+   },
+   {
+    "n": "Samuel Arpas",
+    "c": "SVK",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 0,
+    "l": 1,
+    "r": 47
+   },
+   {
+    "n": "Damian Floro",
+    "c": "SVK",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 0,
+    "l": 1,
+    "r": 48
+   },
+   {
+    "n": "Adrian Gossow",
+    "c": "DEU",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 0,
+    "l": 1,
+    "r": 49
+   },
+   {
+    "n": "Tom Jarvis",
+    "c": "GBR",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 6,
+    "l": 8,
+    "r": 50
+   },
+   {
+    "n": "Bastian Steger",
+    "c": "DEU",
+    "t": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "w": 5,
+    "l": 7,
+    "r": 51
+   },
+   {
+    "n": "Kay Stumper",
+    "c": "DEU",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 4,
+    "l": 6,
+    "r": 52
+   },
+   {
+    "n": "Tiago Abiodun",
+    "c": "PRT",
+    "t": "966eb2c4-9970-41a8-93e9-b235eb5b2a14",
+    "w": 3,
+    "l": 5,
+    "r": 53
+   },
+   {
+    "n": "Tobias Hippler",
+    "c": "DEU",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 2,
+    "l": 4,
+    "r": 54
+   },
+   {
+    "n": "Anders Lind",
+    "c": "DNK",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 1,
+    "l": 3,
+    "r": 55
+   },
+   {
+    "n": "Benno Oehme",
+    "c": "DEU",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 0,
+    "l": 2,
+    "r": 56
+   },
+   {
+    "n": "Cedric Nuytinck",
+    "c": "BEL",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 0,
+    "l": 2,
+    "r": 57
+   },
+   {
+    "n": "Marcelo Aguirre",
+    "c": "ITA",
+    "t": "7b035960-6002-4e57-94e6-f73a057a3fe4",
+    "w": 0,
+    "l": 2,
+    "r": 58
+   },
+   {
+    "n": "Ivo Quett",
+    "c": "DEU",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 0,
+    "l": 2,
+    "r": 59
+   },
+   {
+    "n": "Steffen Mengel",
+    "c": "DEU",
+    "t": "0f6444ae-5f99-4ab3-bd1d-22fd80721530",
+    "w": 3,
+    "l": 6,
+    "r": 60
+   },
+   {
+    "n": "Adrien Rassenfosse",
+    "c": "BEL",
+    "t": "53d1dd63-865b-4d7e-aa62-49ea1c2d361b",
+    "w": 3,
+    "l": 6,
+    "r": 61
+   },
+   {
+    "n": "Martin Allegro",
+    "c": "BEL",
+    "t": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "w": 2,
+    "l": 5,
+    "r": 62
+   },
+   {
+    "n": "Tiago Apolonia",
+    "c": "PRT",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 1,
+    "l": 4,
+    "r": 63
+   },
+   {
+    "n": "Albert Vilardell",
+    "c": "ESP",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 1,
+    "l": 4,
+    "r": 64
+   },
+   {
+    "n": "Florian Bluhm",
+    "c": "DEU",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 1,
+    "l": 4,
+    "r": 65
+   },
+   {
+    "n": "Cheng-Ting Liao",
+    "c": "TWN",
+    "t": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "w": 0,
+    "l": 3,
+    "r": 66
+   },
+   {
+    "n": "Danilo Faso",
+    "c": "FRA",
+    "t": "3146fcf3-b731-4639-9b3a-d24f010ad613",
+    "w": 0,
+    "l": 3,
+    "r": 67
+   },
+   {
+    "n": "Andrei Istrate",
+    "c": "ROU",
+    "t": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "w": 0,
+    "l": 3,
+    "r": 68
+   },
+   {
+    "n": "Joao Geraldo",
+    "c": "PRT",
+    "t": "55803118-289f-416c-92cc-61c1b5cfcd3f",
+    "w": 4,
+    "l": 8,
+    "r": 69
+   },
+   {
+    "n": "Fanbo Meng",
+    "c": "DEU",
+    "t": "5f1971dd-48d5-4810-9fdf-d817005ec9b0",
+    "w": 3,
+    "l": 7,
+    "r": 70
+   },
+   {
+    "n": "Ricardo Walther",
+    "c": "DEU",
+    "t": "8eb9b359-8255-4e48-b543-ab5b243d6c51",
+    "w": 2,
+    "l": 6,
+    "r": 71
+   },
+   {
+    "n": "Daniel Habesohn",
+    "c": "AUT",
+    "t": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "w": 1,
+    "l": 5,
+    "r": 72
+   },
+   {
+    "n": "Andre Bertelsmeier",
+    "c": "DEU",
+    "t": "a5251614-e7fb-4ef0-8645-8d6005d9c6e1",
+    "w": 3,
+    "l": 8,
+    "r": 73
+   },
+   {
+    "n": "Ivor Ban",
+    "c": "HRV",
+    "t": "3df1bc6d-0f85-42a4-8438-624359e5e479",
+    "w": 1,
+    "l": 7,
+    "r": 74
+   },
+   {
+    "n": "Maciej Kubik",
+    "c": "POL",
+    "t": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "w": 1,
+    "l": 7,
+    "r": 75
+   },
+   {
+    "n": "Samuel Walker",
+    "c": "GBR",
+    "t": "368d37d9-46a2-43a3-9d29-eb783e0de592",
+    "w": 0,
+    "l": 6,
+    "r": 76
+   }
+  ]
+ }
+}

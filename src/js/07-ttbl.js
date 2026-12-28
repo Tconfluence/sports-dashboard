@@ -102,23 +102,21 @@
     }
     const TTBL_RANK_SNAPSHOT = { verifiedAt:"2026-12-01", gameday:9, teams:[{"id":"51a2bbfe-4158-447c-8515-53c830df44a8","rank":1,"plusPoints":18,"minusPoints":0,"matchCount":9,"matchWins":9,"matchLosses":0,"gameWins":27,"gameLosses":6},{"id":"3146fcf3-b731-4639-9b3a-d24f010ad613","rank":2,"plusPoints":12,"minusPoints":6,"matchCount":9,"matchWins":6,"matchLosses":3,"gameWins":20,"gameLosses":14},{"id":"7b035960-6002-4e57-94e6-f73a057a3fe4","rank":3,"plusPoints":12,"minusPoints":6,"matchCount":9,"matchWins":6,"matchLosses":3,"gameWins":21,"gameLosses":16},{"id":"966eb2c4-9970-41a8-93e9-b235eb5b2a14","rank":4,"plusPoints":12,"minusPoints":6,"matchCount":9,"matchWins":6,"matchLosses":3,"gameWins":19,"gameLosses":15},{"id":"0f6444ae-5f99-4ab3-bd1d-22fd80721530","rank":5,"plusPoints":10,"minusPoints":8,"matchCount":9,"matchWins":5,"matchLosses":4,"gameWins":19,"gameLosses":19},{"id":"3df1bc6d-0f85-42a4-8438-624359e5e479","rank":6,"plusPoints":10,"minusPoints":8,"matchCount":9,"matchWins":5,"matchLosses":4,"gameWins":19,"gameLosses":20},{"id":"55803118-289f-416c-92cc-61c1b5cfcd3f","rank":7,"plusPoints":8,"minusPoints":10,"matchCount":9,"matchWins":4,"matchLosses":5,"gameWins":17,"gameLosses":18},{"id":"5f1971dd-48d5-4810-9fdf-d817005ec9b0","rank":8,"plusPoints":6,"minusPoints":12,"matchCount":9,"matchWins":3,"matchLosses":6,"gameWins":19,"gameLosses":20},{"id":"53d1dd63-865b-4d7e-aa62-49ea1c2d361b","rank":9,"plusPoints":6,"minusPoints":12,"matchCount":9,"matchWins":3,"matchLosses":6,"gameWins":19,"gameLosses":22},{"id":"368d37d9-46a2-43a3-9d29-eb783e0de592","rank":10,"plusPoints":6,"minusPoints":12,"matchCount":9,"matchWins":3,"matchLosses":6,"gameWins":16,"gameLosses":24},{"id":"a5251614-e7fb-4ef0-8645-8d6005d9c6e1","rank":11,"plusPoints":4,"minusPoints":14,"matchCount":9,"matchWins":2,"matchLosses":7,"gameWins":15,"gameLosses":24},{"id":"8eb9b359-8255-4e48-b543-ab5b243d6c51","rank":12,"plusPoints":4,"minusPoints":14,"matchCount":9,"matchWins":2,"matchLosses":7,"gameWins":12,"gameLosses":25}], players:[{"n":"Csaba Andras","c":"HUN","t":"3df1bc6d-0f85-42a4-8438-624359e5e479","w":12,"l":4,"r":1},{"n":"Zhendong Fan","c":"CHN","t":"51a2bbfe-4158-447c-8515-53c830df44a8","w":9,"l":1,"r":2},{"n":"Dimitrij Ovtcharov","c":"DEU","t":"5f1971dd-48d5-4810-9fdf-d817005ec9b0","w":8,"l":3,"r":3},{"n":"Wim Verdonschot","c":"DEU","t":"55803118-289f-416c-92cc-61c1b5cfcd3f","w":8,"l":3,"r":4},{"n":"Liam Pitchford","c":"GBR","t":"368d37d9-46a2-43a3-9d29-eb783e0de592","w":6,"l":1,"r":5},{"n":"Hugo Calderano","c":"PRT","t":"3146fcf3-b731-4639-9b3a-d24f010ad613","w":5,"l":0,"r":6},{"n":"Kanak Jha","c":"DEU","t":"51a2bbfe-4158-447c-8515-53c830df44a8","w":6,"l":2,"r":7},{"n":"Filip Zeljko","c":"HRV","t":"a5251614-e7fb-4ef0-8645-8d6005d9c6e1","w":6,"l":2,"r":8},{"n":"Dang Qiu","c":"DEU","t":"51a2bbfe-4158-447c-8515-53c830df44a8","w":4,"l":0,"r":9},{"n":"Patrick Franziska","c":"DEU","t":"3146fcf3-b731-4639-9b3a-d24f010ad613","w":6,"l":3,"r":10},{"n":"Ovidiu Ionescu","c":"ROU","t":"0f6444ae-5f99-4ab3-bd1d-22fd80721530","w":6,"l":3,"r":11},{"n":"Irvin Bertrand","c":"FRA","t":"7b035960-6002-4e57-94e6-f73a057a3fe4","w":6,"l":3,"r":12},{"n":"Alvaro Robles","c":"ESP","t":"3146fcf3-b731-4639-9b3a-d24f010ad613","w":5,"l":2,"r":13},{"n":"Anton Källberg","c":"SWE","t":"51a2bbfe-4158-447c-8515-53c830df44a8","w":5,"l":2,"r":14},{"n":"Shunsuke Togami","c":"JPN","t":"966eb2c4-9970-41a8-93e9-b235eb5b2a14","w":4,"l":2,"r":15},{"n":"Ruwen Filus","c":"DEU","t":"5f1971dd-48d5-4810-9fdf-d817005ec9b0","w":4,"l":2,"r":16},{"n":"Benedikt Duda","c":"DEU","t":"53d1dd63-865b-4d7e-aa62-49ea1c2d361b","w":9,"l":8,"r":17},{"n":"Kirill Gerassimenko","c":"KAZ","t":"7b035960-6002-4e57-94e6-f73a057a3fe4","w":7,"l":6,"r":18},{"n":"Iulian Chirita","c":"ROU","t":"966eb2c4-9970-41a8-93e9-b235eb5b2a14","w":6,"l":5,"r":19},{"n":"Yi-Hsin Feng","c":"TWN","t":"368d37d9-46a2-43a3-9d29-eb783e0de592","w":5,"l":4,"r":20},{"n":"Mattias Karlsson","c":"SWE","t":"7b035960-6002-4e57-94e6-f73a057a3fe4","w":5,"l":4,"r":21},{"n":"Eduard Ionescu","c":"ROU","t":"3146fcf3-b731-4639-9b3a-d24f010ad613","w":4,"l":3,"r":22},{"n":"Kristian Karlsson","c":"SWE","t":"55803118-289f-416c-92cc-61c1b5cfcd3f","w":3,"l":2,"r":23},{"n":"Yongyin Li","c":"CHN","t":"51a2bbfe-4158-447c-8515-53c830df44a8","w":2,"l":1,"r":24},{"n":"Darius Movileanu","c":"ROU","t":"966eb2c4-9970-41a8-93e9-b235eb5b2a14","w":2,"l":1,"r":25},{"n":"Bastian Steger","c":"DEU","t":"a5251614-e7fb-4ef0-8645-8d6005d9c6e1","w":5,"l":5,"r":26},{"n":"Romain Ruiz","c":"FRA","t":"53d1dd63-865b-4d7e-aa62-49ea1c2d361b","w":4,"l":4,"r":27},{"n":"Cedric Meissner","c":"DEU","t":"53d1dd63-865b-4d7e-aa62-49ea1c2d361b","w":3,"l":3,"r":28},{"n":"Daniel Berzosa","c":"ESP","t":"966eb2c4-9970-41a8-93e9-b235eb5b2a14","w":2,"l":2,"r":29},{"n":"Anders Lind","c":"DNK","t":"55803118-289f-416c-92cc-61c1b5cfcd3f","w":1,"l":1,"r":30},{"n":"Adam Szudi","c":"HUN","t":"55803118-289f-416c-92cc-61c1b5cfcd3f","w":1,"l":1,"r":31},{"n":"Liang Yanning","c":"CHN","t":"368d37d9-46a2-43a3-9d29-eb783e0de592","w":0,"l":0,"r":38},{"n":"Tao-Yu Chang","c":"CHN","t":"8eb9b359-8255-4e48-b543-ab5b243d6c51","w":0,"l":0,"r":39},{"n":"Tom Jarvis","c":"GBR","t":"8eb9b359-8255-4e48-b543-ab5b243d6c51","w":5,"l":6,"r":43},{"n":"Kay Stumper","c":"DEU","t":"0f6444ae-5f99-4ab3-bd1d-22fd80721530","w":4,"l":5,"r":44},{"n":"Tiago Abiodun","c":"PRT","t":"966eb2c4-9970-41a8-93e9-b235eb5b2a14","w":3,"l":4,"r":45},{"n":"Marcos Freitas","c":"PRT","t":"0f6444ae-5f99-4ab3-bd1d-22fd80721530","w":3,"l":4,"r":46},{"n":"Jonathan Groth","c":"DNK","t":"5f1971dd-48d5-4810-9fdf-d817005ec9b0","w":3,"l":4,"r":47},{"n":"Steffen Mengel","c":"DEU","t":"0f6444ae-5f99-4ab3-bd1d-22fd80721530","w":3,"l":4,"r":48},{"n":"Adrien Rassenfosse","c":"BEL","t":"53d1dd63-865b-4d7e-aa62-49ea1c2d361b","w":2,"l":3,"r":49},{"n":"Finn Luu","c":"AUS","t":"3df1bc6d-0f85-42a4-8438-624359e5e479","w":1,"l":2,"r":50},{"n":"Florian Bluhm","c":"DEU","t":"8eb9b359-8255-4e48-b543-ab5b243d6c51","w":1,"l":2,"r":51},{"n":"Juan Perez","c":"ESP","t":"3df1bc6d-0f85-42a4-8438-624359e5e479","w":3,"l":5,"r":58},{"n":"Fanbo Meng","c":"DEU","t":"5f1971dd-48d5-4810-9fdf-d817005ec9b0","w":3,"l":5,"r":59},{"n":"Tobias Hippler","c":"DEU","t":"8eb9b359-8255-4e48-b543-ab5b243d6c51","w":1,"l":3,"r":60},{"n":"Danilo Faso","c":"FRA","t":"3146fcf3-b731-4639-9b3a-d24f010ad613","w":0,"l":2,"r":61},{"n":"Benno Oehme","c":"DEU","t":"3df1bc6d-0f85-42a4-8438-624359e5e479","w":0,"l":2,"r":62},{"n":"Cedric Nuytinck","c":"BEL","t":"55803118-289f-416c-92cc-61c1b5cfcd3f","w":0,"l":2,"r":63},{"n":"Marcelo Aguirre","c":"ITA","t":"7b035960-6002-4e57-94e6-f73a057a3fe4","w":0,"l":2,"r":64},{"n":"Tiago Apolonia","c":"PRT","t":"8eb9b359-8255-4e48-b543-ab5b243d6c51","w":1,"l":4,"r":65},{"n":"Daniel Habesohn","c":"AUT","t":"a5251614-e7fb-4ef0-8645-8d6005d9c6e1","w":1,"l":4,"r":66},{"n":"Cheng-Ting Liao","c":"TWN","t":"a5251614-e7fb-4ef0-8645-8d6005d9c6e1","w":0,"l":3,"r":67},{"n":"Albert Vilardell","c":"ESP","t":"3146fcf3-b731-4639-9b3a-d24f010ad613","w":0,"l":3,"r":68},{"n":"Joao Geraldo","c":"PRT","t":"55803118-289f-416c-92cc-61c1b5cfcd3f","w":3,"l":7,"r":69},{"n":"Ricardo Walther","c":"DEU","t":"8eb9b359-8255-4e48-b543-ab5b243d6c51","w":2,"l":6,"r":70},{"n":"Martin Allegro","c":"BEL","t":"368d37d9-46a2-43a3-9d29-eb783e0de592","w":1,"l":5,"r":71},{"n":"Andre Bertelsmeier","c":"DEU","t":"a5251614-e7fb-4ef0-8645-8d6005d9c6e1","w":2,"l":7,"r":72},{"n":"Maciej Kubik","c":"POL","t":"368d37d9-46a2-43a3-9d29-eb783e0de592","w":1,"l":6,"r":73},{"n":"Samuel Walker","c":"GBR","t":"368d37d9-46a2-43a3-9d29-eb783e0de592","w":0,"l":6,"r":74},{"n":"Ivor Ban","c":"HRV","t":"3df1bc6d-0f85-42a4-8438-624359e5e479","w":0,"l":6,"r":75}] };
 
-    // 读取 TTBL 官方积分榜 + 球员单盘排名（根路径会 307 到当前赛季 / 轮次）。
-    async function loadTTBLRankings(buildId = ttblBuildIdCache.id) {
-      const target = `${TTBL}/_next/data/${buildId}/bundesliga/ranking/all/single.json`;
-      const data = await fetchTTBLJson(target, true);
-      const pp = data.pageProps || data.props?.pageProps || {};
-      const teams = (pp.teams || []).map((t) => ({
-        id:t.id, name:(t.seasonTeam || {}).name || t.name || "", rank:t.rank,
-        plusPoints:t.plusPoints, minusPoints:t.minusPoints, matchCount:t.matchCount,
-        matchWins:t.matchWins, matchLosses:t.matchLosses, gameWins:t.gameWins, gameLosses:t.gameLosses
-      }));
-      const players = (pp.players || []).map((x) => {
-        const sp = x.seasonPlayer || {};
-        return { n:String(`${sp.firstName || ""} ${sp.lastName || ""}`.replace(/\s+/g," ").trim()), c:sp.nationality,
-          t:x.leagueTeamId, w:x.gameWins, l:x.gameLosses, r:x.rank };
-      });
-      if (!teams.length || !players.length) throw new Error("TTBL 排名数据为空");
-      return { teams, players, gameday:pp.selectedGameday || null, verifiedAt:null };
+    // 数据源（2026-12-28 起）：仓库内 ttbl-data.json——由 GitHub Actions 每 2 小时直连 TTBL 官网
+    // 解析页面 __NEXT_DATA__ 生成（scripts/fetch_ttbl.py），页面同源读取，无 CORS 限制。
+    // 旧「公共代理直读 TTBL」方案因代理全部失效/限流弃用；内置快照仅作数据缺失时的兜底。
+    async function loadTTBLLive() {
+      const data = await fetchJSON("ttbl-data.json", 15000);
+      if (!data || (!data.next && !data.last && !data.ranks)) throw new Error("TTBL 数据为空");
+      const emptyMatch = (m) => !m || (!m.homeId && !m.awayId) || !m.timeStamp;
+      return {
+        next: emptyMatch(data.next) ? null : data.next,
+        upcoming: Array.isArray(data.upcoming) ? data.upcoming.filter((m) => m && m.timeStamp) : [],
+        last: data.last && data.last.games ? data.last : null,
+        ranks: data.ranks && (data.ranks.teams || []).length && (data.ranks.players || []).length ? data.ranks : null,
+        season: data.season || null,
+        verifiedAt: data.generatedAt || null,
+      };
     }
     function isFan(nameOrId) { return /Zhendong Fan|樊振东/i.test(String(nameOrId || "")) || String(nameOrId) === FAN_ID; }
     function renderTTBL(data, snapshotMode) {
@@ -172,81 +170,6 @@
       $("ttbl-last").innerHTML = head + summary + games;
       $("ttbl-last-label").textContent = `樊振东 ${fanWins} 胜 ${fanLosses} 负 · 逐局小分`;
     }
-    // 实时解析 TTBL _next/data JSON：并行探测赛程轮次 + 上一场逐盘详情。
-    // 全部请求走公共代理，超时短、失败即跳过，整体控制在数秒内。
-    async function loadTTBLLive() {
-      const {year,month} = beijingYearMonth();
-      const seasonStart = month >= 8 ? year : year - 1;
-      const season = `${seasonStart}-${seasonStart + 1}`;
-      const buildId = await getTTBLBuildId();
-      const nd = (path) => `${TTBL}/_next/data/${buildId}/${path}.json`;
-      let ranks = null;
-      try { ranks = await loadTTBLRankings(buildId); } catch { /* 赛程仍可独立尝试 */ }
-      const seasonStartUTC = Date.UTC(seasonStart,7,1);
-      const approxRound = Math.max(1,Math.min(22,Math.floor((Date.now() - seasonStartUTC) / (12 * 86400000)) + 1));
-      const centerRound = Number(ranks?.gameday) || approxRound;
-      const gds = Array.from({length:6},(_,i) => centerRound - 2 + i).filter((n) => n >= 1 && n <= 22);
-      const settled = await Promise.allSettled(gds.map((gd) => fetchTTBLJson(nd(`bundesliga/gameschedule/${season}/${gd}/all`), true)));
-      let next = null; let lastMatchId = null, lastGameday = null;
-      const teamNames = {};
-      const roundMap = new Map();
-      const cutoff = Date.now() - 3 * 3600 * 1000;
-      settled.forEach((res, i) => {
-        if (res.status !== "fulfilled") return;
-        const pp = res.value.pageProps || res.value.props?.pageProps || {};
-        (pp.tableTeams || pp.teams || []).forEach((t) => { if (t.id) teamNames[t.id] = t.seasonTeam?.name || t.name; });
-        (pp.matches || []).forEach((m) => {
-          const item = {
-            home:m.homeTeamId, away:m.awayTeamId, homeId:m.homeTeamId, awayId:m.awayTeamId,
-            homeName:teamNames[m.homeTeamId] || m.homeTeam?.name, awayName:teamNames[m.awayTeamId] || m.awayTeam?.name,
-            timeStamp:m.timeStamp, gameday:gds[i], matchState:m.matchState, venue:m.venue?.name || ""
-          };
-          item.home = item.homeName || item.home; item.away = item.awayName || item.away;
-          if (!roundMap.has(gds[i])) roundMap.set(gds[i], []);
-          roundMap.get(gds[i]).push(item);
-          if (m.homeTeamId !== DUS_ID && m.awayTeamId !== DUS_ID) return;
-          if (/Finished|Completed/i.test(String(m.matchState))) {
-            if (!lastMatchId || (m.timeStamp || 0) > (lastMatchId.timeStamp || 0)) { lastMatchId = { ...item, id:m.id }; lastGameday = gds[i]; }
-          } else if (m.timeStamp && m.timeStamp * 1000 > cutoff) {
-            if (!next || (m.timeStamp || 0) < (next.timeStamp || 0)) next = item;
-          }
-        });
-      });
-      // 最近的未来轮次即「下一轮」，返回该轮全部对阵（12 队 / 6 场），不再只取杜塞尔多夫
-      const futureRounds = [...roundMap.entries()]
-        .filter(([, ms]) => ms.some((m) => m.timeStamp && m.timeStamp * 1000 > cutoff))
-        .sort((a,b) => a[0] - b[0]);
-      const upcoming = futureRounds.length ? [...futureRounds[0][1]].sort((a,b) => (a.timeStamp||0) - (b.timeStamp||0)) : [];
-      // 上一场逐盘明细
-      let last = null;
-      if (lastMatchId && lastMatchId.id && lastGameday) {
-        try {
-          const detail = await fetchTTBLJson(nd(`bundesliga/gameday/${season}/${lastGameday}/${lastMatchId.id}`), true);
-          const sm = (detail.pageProps || detail.props?.pageProps || {}).selectedMatch;
-          if (sm && sm.games) {
-            last = {
-              home:sm.homeTeam?.name || lastMatchId.home, away:sm.awayTeam?.name || lastMatchId.away,
-              homeId:lastMatchId.homeId, awayId:lastMatchId.awayId,
-              timeStamp:sm.timeStamp || lastMatchId.timeStamp, venue:lastMatchId.venue || "",
-              homeGames:sm.homeGames, awayGames:sm.awayGames, homeSets:sm.homeSets, awaySets:sm.awaySets,
-              homeBalls:sm.homeBalls, awayBalls:sm.awayBalls,
-              games:sm.games.map((g) => {
-                const inactive = g.gameState === "Inactive" || (!g.homePlayer && !g.awayPlayer);
-                return {
-                  index:g.index, inactive,
-                  homePlayer:inactive ? "双打" : `${(g.homePlayer?.firstName||"").trim()} ${(g.homePlayer?.lastName||"").trim()}`.trim(),
-                  awayPlayer:inactive ? "未进行" : `${(g.awayPlayer?.firstName||"").trim()} ${(g.awayPlayer?.lastName||"").trim()}`.trim(),
-                  homeSets:g.homeSets, awaySets:g.awaySets,
-                  sets:[1,2,3,4,5].map((j) => [g[`set${j}HomeScore`],g[`set${j}AwayScore`]]).filter((s) => s[0] != null || s[1] != null)
-                };
-              })
-            };
-          }
-        } catch {}
-      }
-      if (!next && !last) throw new Error("TTBL 实时数据为空");
-      return { next, upcoming, last, ranks, season, verifiedAt:null };
-    }
     let ttblLivePending = false;
     async function refreshTTBLLive() {
       if (ttblLivePending) return;
@@ -264,12 +187,14 @@
         fix(mergedNext); fix(mergedLast);
         mergedUpcoming.forEach(fix);
         const snapshotMode = !live.next || !live.upcoming?.length || !live.last;
-        renderTTBL({ next:mergedNext, upcoming:mergedUpcoming, last:mergedLast, verifiedAt:snapshotMode ? TTBL_SNAPSHOT.verifiedAt : null },snapshotMode);
+        renderTTBL({ next:mergedNext, upcoming:mergedUpcoming, last:mergedLast, verifiedAt:snapshotMode ? TTBL_SNAPSHOT.verifiedAt : live.verifiedAt },snapshotMode);
         renderTTBLRankings(ranks || TTBL_RANK_SNAPSHOT,!ranks);
         const fallbackLabels = [!live.next || !live.upcoming?.length || !live.last ? "部分赛程/赛果使用快照" : "",!ranks ? "排名使用快照" : ""].filter(Boolean);
-        setStatus("ttbl-status",fallbackLabels.length ? `TTBL · 实时赛程已读（公共代理），${fallbackLabels.join("；")}（${snapshotAgeLabel(TTBL_SNAPSHOT.verifiedAt)}）` : "TTBL · 官方数据已更新（公共代理）","ok");
+        // live.verifiedAt = 数据泵生成时间（GitHub Actions 每 2 小时刷新一次 ttbl-data.json）
+        const genLabel = live.verifiedAt ? snapshotAgeLabel(String(live.verifiedAt).slice(0, 10)) : "";
+        setStatus("ttbl-status",fallbackLabels.length ? `TTBL · 数据已读（泵更新 ${genLabel}），${fallbackLabels.join("；")}（快照 ${snapshotAgeLabel(TTBL_SNAPSHOT.verifiedAt)}）` : `TTBL · 官方数据已更新（泵更新 ${genLabel}）`,"ok");
       } catch {
-        setStatus("ttbl-status",`TTBL · 快照（${snapshotAgeLabel(TTBL_SNAPSHOT.verifiedAt)}；实时源受限）`,"error");
+        setStatus("ttbl-status",`TTBL · 快照（${snapshotAgeLabel(TTBL_SNAPSHOT.verifiedAt)}；数据文件读取失败）`,"error");
       } finally { ttblLivePending = false; markLastChecked?.(); updateGlobalSummary?.(); }
     }
     function loadTTBL() {
@@ -280,7 +205,7 @@
       const freshUpcoming = TTBL_SNAPSHOT.upcoming.filter((m) => Number(m.timeStamp) * 1000 > cutoff);
       renderTTBL({ ...TTBL_SNAPSHOT, next:freshNext, upcoming:freshUpcoming },true);
       renderTTBLRankings(TTBL_RANK_SNAPSHOT,true);
-      setStatus("ttbl-status",`TTBL · 快照（${snapshotAgeLabel(TTBL_SNAPSHOT.verifiedAt)}）· 正在尝试实时更新`);
+      setStatus("ttbl-status",`TTBL · 快照（${snapshotAgeLabel(TTBL_SNAPSHOT.verifiedAt)}）· 正在读取 ttbl-data.json`);
       refreshTTBLLive();
       return { snapshot:true, pending:true };
     }

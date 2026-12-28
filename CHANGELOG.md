@@ -3,6 +3,13 @@
 本文件记录赛事看板的所有版本变更。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.7.4] - 2026-12-28
+
+### 变更
+- **德甲乒乓球数据源更换**：原「公共代理直读 TTBL 官网」方案因全部公共代理失效/限流（2026-12 实测 9 个代理无一可用），导致数据长期停留在 12-01 快照。改为 **GitHub Actions 数据泵**：每 2 小时服务端直连 TTBL 官网解析页面 `__NEXT_DATA__`（`scripts/fetch_ttbl.py`，纯标准库），生成 `ttbl-data.json` 自动提交进仓库，页面同源读取（无 CORS 限制）。
+- 数据全面更新：积分榜（杜塞尔多夫 11 轮后 22 分居首）、球员单盘榜（樊振东 10 胜 1 负）、下一轮（第 12 轮）全量对阵、上一场逐盘明细。
+- 移除废弃的代理链代码（`fetchTTBLJson`/`getTTBLBuildId`/`TTBL_PROXIES` 等），构建体积 -8KB。
+
 ## [1.7.3] - 2026-12-22
 
 ### 修复

@@ -140,9 +140,6 @@
       }
     };
     const NBA_TEAM_INDEX = {};
-    const TTBL = "https://www.ttbl.de";
-    const TTBL_BUILD_ID_FALLBACK = "hc7kBATE-_DwLE4jGFy68";
-    let ttblBuildIdCache = { id: TTBL_BUILD_ID_FALLBACK, checkedAt: 0 };
     const logo = (url, name, className = "") => url ? `<img class="${className}" src="${esc(url)}" alt="${esc(name)}" loading="lazy" onerror="this.style.visibility='hidden'">` : "";
     const localized = (items) => (items || []).find((x) => /^en/i.test(x.Locale || ""))?.Description || items?.[0]?.Description || "";
     const stat = (entry, name, fallback = "—") => {

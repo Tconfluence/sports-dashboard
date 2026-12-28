@@ -144,50 +144,6 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return await response.text();
     }
-    // 依次尝试多个公共只读代理；TTBL 官网未开放 CORS，需借助代理读取其 _next/data JSON。
-    // 任一代理成功即返回；全部失败时由调用方回退到内置快照。
-    const TTBL_LOCAL_PROXY_AVAILABLE = location.protocol === "http:" && ["localhost","127.0.0.1"].includes(location.hostname);
-    const TTBL_PROXIES = [
-      ...(TTBL_LOCAL_PROXY_AVAILABLE ? [(target) => `/ttbl-proxy?url=${encodeURIComponent(target)}`] : []),
-      (target) => `https://api.cors.lol/?url=${encodeURIComponent(target)}`,
-      (target) => `https://api.allorigins.win/get?url=${encodeURIComponent(target)}`,
-      (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-      (target) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`
-    ];
-    async function getTTBLBuildId() {
-      if (Date.now() - ttblBuildIdCache.checkedAt < 6 * 3600_000) return ttblBuildIdCache.id;
-      const discoveryProxies = TTBL_LOCAL_PROXY_AVAILABLE ? [TTBL_PROXIES[0],TTBL_PROXIES[1]] : [TTBL_PROXIES[1],TTBL_PROXIES[0]];
-      for (const makeURL of discoveryProxies) {
-        try {
-          let body = await fetchText(makeURL(`${TTBL}/bundesliga`),6000);
-          try { const wrapper = JSON.parse(body); if (typeof wrapper.contents === "string") body = wrapper.contents; } catch {}
-          const id = body.match(/"buildId"\s*:\s*"([A-Za-z0-9_-]+)"/)?.[1] || body.match(/\/_next\/data\/([A-Za-z0-9_-]+)\//)?.[1];
-          if (id) { ttblBuildIdCache = { id, checkedAt:Date.now() }; return id; }
-        } catch { /* 继续尝试另一个代理，最后回退到内置 build ID */ }
-      }
-      ttblBuildIdCache = { ...ttblBuildIdCache, checkedAt:Date.now() };
-      return ttblBuildIdCache.id || TTBL_BUILD_ID_FALLBACK;
-    }
-    async function fetchTTBLJson(target, fast = false) {
-      const timeout = fast ? 7000 : 15000;
-      const proxies = fast
-        ? (TTBL_LOCAL_PROXY_AVAILABLE ? [TTBL_PROXIES[0],TTBL_PROXIES[1],TTBL_PROXIES[2]] : [TTBL_PROXIES[1],TTBL_PROXIES[0],TTBL_PROXIES[2]])
-        : TTBL_PROXIES;
-      let lastError;
-      for (const makeURL of proxies) {
-        try {
-          const text = await fetchText(makeURL(target), timeout);
-          if (!text || /rate limit|error code|forbidden|corsfix_error/i.test(text.slice(0, 80))) throw new Error("proxy unavailable");
-          let data;
-          try { data = JSON.parse(text); } catch { throw new Error("bad json"); }
-          // allorigins /get 把内容包在 contents 字符串里
-          if (data && typeof data.contents === "string") data = JSON.parse(data.contents);
-          if (data && (data.pageProps || data.props)) return data;
-          throw new Error("unexpected payload");
-        } catch (error) { lastError = error; }
-      }
-      throw lastError || new Error("all proxies failed");
-    }
     function setStatus(id, text, state = "") {
       const el = $(id); el.textContent = text; el.className = `source-status ${state}`;
     }
